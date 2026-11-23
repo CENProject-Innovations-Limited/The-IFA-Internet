@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="yo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IfaPython · IFA Code Lab</title>
+<meta name="description" content="IfaPython — real Python in the browser, learned through the 16 General Laws of Ifa (SIDECHRX and their duals), in Yorùbá and English. Part of Ibùdó Ìdánkanwò Odùfá, the IFA Code Lab.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:wght@400;600&family=Noto+Sans+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<style>
+:root{--bg:#040810;--ink:#eef0f4;--muted:#9aa6b8;--line:#1d2b40;--gold:#e9b949;--panel:rgba(10,18,32,.92);--code:#070e1b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans',system-ui,sans-serif}
+body{min-height:100vh;background:radial-gradient(ellipse 90% 50% at 50% 0%,#0f2036 0%,#060c18 60%,#03060c 100%)}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line)}
+.crumbs{font-size:13px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--ink)}
+.crumbs span{margin:0 6px;opacity:.6}
+.brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.brand h1{font-family:'Noto Serif',serif;font-weight:600;font-size:24px;margin:0}
+.brand small{color:var(--muted);font-size:13px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--panel)}
+.seg button{background:none;border:0;color:var(--muted);font:500 13px 'Noto Sans',sans-serif;padding:8px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#1b2d46;color:var(--ink)}
+.go,.stop{border:0;border-radius:10px;font:600 14px 'Noto Sans',sans-serif;padding:9px 16px;cursor:pointer}
+.go{background:#2f9e5b;color:#fff}
+.go:hover{background:#37b268}
+.go:disabled{opacity:.55;cursor:wait}
+.stop{background:#3a1c22;color:#ffb3b8;border:1px solid #6b2a33}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+main{display:grid;grid-template-columns:360px minmax(0,1fr);gap:16px;padding:16px 20px 24px;max-width:1600px;margin:0 auto}
+@media (max-width:1000px){main{grid-template-columns:1fr}.lessonside{order:2}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h2{font:600 12px 'Noto Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+.lessonside{display:flex;flex-direction:column;gap:14px;min-width:0}
+.lesson-title{display:flex;align-items:center;gap:10px;margin:0 0 4px}
+.lesson-title p{font-family:'Noto Serif',serif;font-size:20px;font-weight:600;margin:0;line-height:1.3}
+.lesson-meta{color:var(--muted);font-size:13px;margin:0 0 10px}
+.lesson-text{font-size:14px;line-height:1.65;margin:0 0 10px}
+.challenge{border-left:3px solid var(--lc,#e9b949);padding:8px 12px;background:rgba(255,255,255,.03);border-radius:0 8px 8px 0;font-size:14px;line-height:1.6;margin:0 0 12px}
+.challenge code,.lesson-text code{font-family:'Noto Sans Mono',monospace;font-size:13px;background:rgba(255,255,255,.06);padding:1px 5px;border-radius:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.small{background:none;border:1px solid var(--line);color:var(--muted);font:500 13px 'Noto Sans',sans-serif;padding:7px 12px;border-radius:8px;cursor:pointer}
+.small:hover{color:var(--ink);border-color:#2c4061}
+.lessons{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.lessons button{display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:9px;padding:7px 2px;cursor:pointer;color:var(--muted);font:500 11px 'Noto Sans',sans-serif}
+.lessons button[aria-pressed="true"]{border-color:var(--gold);color:var(--ink);background:rgba(233,185,73,.08)}
+.lessons .grp{grid-column:1/-1;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:6px 0 0}
+.work{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:0;min-width:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--code)}
+.tabbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);background:#0b1626;font-size:13px;color:var(--muted)}
+.tabbar b{color:var(--ink);font-family:'Noto Sans Mono',monospace;font-weight:600}
+.CodeMirror{height:calc(60vh - 40px);min-height:300px;background:var(--code);color:#dbe6f3;font:14px/1.6 'Noto Sans Mono',ui-monospace,Menlo,Consolas,monospace}
+.CodeMirror-gutters{background:#0a1322;border-right:1px solid var(--line)}
+.CodeMirror-linenumber{color:#4b5d78}
+.CodeMirror-cursor{border-left:2px solid #e9b949}
+.CodeMirror-selected,.CodeMirror-focused .CodeMirror-selected{background:#1d3352!important}
+.CodeMirror-activeline-background{background:#0d1a2c}
+.cm-s-default .cm-keyword{color:#c792ea}.cm-s-default .cm-def{color:#82aaff}.cm-s-default .cm-variable{color:#dbe6f3}
+.cm-s-default .cm-variable-2,.cm-s-default .cm-builtin{color:#ffcb6b}.cm-s-default .cm-string{color:#c3e88d}
+.cm-s-default .cm-number{color:#f78c6c}.cm-s-default .cm-comment{color:#7d90ad}.cm-s-default .cm-operator{color:#89ddff}
+.cm-s-default .cm-property{color:#82aaff}.cm-s-default .cm-meta{color:#89ddff}
+.outhead{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-top:1px solid var(--line);background:#0b1626;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.status{letter-spacing:0;text-transform:none;color:var(--muted);font-size:13px}
+#out{margin:0;padding:12px 14px;min-height:140px;max-height:34vh;overflow:auto;font:13.5px/1.55 'Noto Sans Mono',ui-monospace,Menlo,Consolas,monospace;color:#d8e6f3;white-space:pre-wrap;background:#02060d}
+#out .err{color:#ff9aa2}
+#out .sys{color:#6b7f9e}
+.ref{font-size:13px;line-height:1.7;color:var(--muted)}
+.ref code{font-family:'Noto Sans Mono',monospace;font-size:12.5px;color:#dbe6f3}
+footer{text-align:center;color:var(--muted);font:13px 'Noto Serif',serif;padding:10px 16px 28px}
+footer .t{color:var(--gold);font-size:16px}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="https://ifainternet.org/ifa-mathematics-toe-mathematics/ifa-code/">IFA Code</a><span>›</span>
+      <a href="../">Ibùdó Ìdánkanwò Odùfá · Code Lab</a><span>›</span>IfaPython
+    </nav>
+    <div class="brand"><h1>IfaPython</h1><small>Ọ̀yẹ̀kú · Invariance (I) · PyaaL — real Python through the 16 Laws of Ifa</small></div>
+  </div>
+  <div class="tools">
+    <div class="seg" role="group" aria-label="Interface language">
+      <button id="lyo" aria-pressed="true">Yorùbá</button>
+      <button id="len" aria-pressed="false">English</button>
+    </div>
+    <button class="go" id="run" disabled>▶ <span data-yo="Ṣiṣẹ́ · Run" data-en="Run">Ṣiṣẹ́ · Run</span></button>
+    <button class="stop" id="stop">■ <span data-yo="Dúró · Stop" data-en="Stop">Dúró · Stop</span></button>
+  </div>
+</header>
+
+<main>
+  <div class="lessonside">
+    <section class="card" id="lessonCard" aria-live="polite"></section>
+    <section class="card">
+      <h2 data-yo="Ẹ̀kọ́ · 16 Òfin" data-en="Lessons · 16 Laws">Ẹ̀kọ́ · 16 Òfin</h2>
+      <div class="lessons" id="lessons"></div>
+    </section>
+    <section class="card ref">
+      <h2 data-yo="Módù ifa" data-en="The ifa module">Módù ifa</h2>
+      <code>from ifa import *</code> gives you:<br>
+      <code>ODU</code> the 16 Odù as (name, bits) · <code>NAMES[bits]</code> · <code>BITS[name]</code><br>
+      <code>cast()</code> random Odù · <code>dual(b)</code> · <code>mirror(b)</code><br>
+      <code>name(b)</code> · <code>number(b)</code> · <code>from_number(n)</code><br>
+      <code>marks(b)</code> · <code>show(b)</code> · <code>LAWS</code> · <code>law(rank)</code><br>
+      Bits: <code>1</code> = single mark I, <code>0</code> = double mark II, top line first.
+    </section>
+  </div>
+
+  <div class="work">
+    <div class="tabbar"><b>main.py</b><span><button class="small" id="resetCode" data-yo="↺ Kóòdù àkọ́kọ́" data-en="↺ Starter code">↺ Kóòdù àkọ́kọ́</button></span></div>
+    <textarea id="code" aria-label="Python code"></textarea>
+    <div>
+      <div class="outhead"><span data-yo="Àbájáde · Output" data-en="Output">Àbájáde · Output</span><span class="status" id="status">…</span></div>
+      <pre id="out" role="log" aria-live="polite"></pre>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="t">The Ifa Binary Tree</div>
+  <div>Ibùdó Ìdánkanwò Odùfá · The IFA Code Lab · IfaPL — Programming Language</div>
+</footer>
+
+<script>
+/* ================= The ifa module (written into Python) ================= */
+const IFA_PY = String.raw`"""ifa: Ifá helpers for IfaPython (Ibùdó Ìdánkanwò Odùfá, the IFA Code Lab).
+
+Bits: '1' = single mark (I), '0' = double mark (II). Line 1 (top) comes first.
+"""
+import random as _random
+
+ODU = [
+    ("Ogbè", "1111"), ("Ọ̀yẹ̀kú", "0000"), ("Ìwòrì", "0110"), ("Òdí", "1001"),
+    ("Ìrosùn", "1100"), ("Ọ̀wọ́nrín", "0011"), ("Ọ̀bàrà", "1000"), ("Ọ̀kànràn", "0001"),
+    ("Ògúndá", "1110"), ("Ọ̀sá", "0111"), ("Ìká", "0100"), ("Òtúúrúpọ̀n", "0010"),
+    ("Òtúrá", "1011"), ("Ìrẹtẹ̀", "1101"), ("Ọ̀ṣẹ́", "1010"), ("Òfún", "0101"),
+]
+NAMES = {b: n for n, b in ODU}
+BITS = {n: b for n, b in ODU}
+
+_SIDE = ["Symmetry", "Invariance", "Duality", "Emergence", "Composition", "Holism", "Reductionism", "Simulation"]
+LAWS = [(ODU[i][0], f"{_SIDE[i]} ({_SIDE[i][0] if i < 7 else 'X'})") for i in range(8)] + \
+       [(ODU[i + 8][0], f"Anti-{_SIDE[i].lower()}") for i in range(8)]
+
+def _check(b):
+    if not (isinstance(b, str) and len(b) == 4 and set(b) <= {"0", "1"}):
+        raise ValueError(f"an Odù is 4 bits like '1111', not {b!r}")
+    return b
+
+def name(b):        return NAMES[_check(b)]
+def bits(n):        return BITS[n]
+def number(b):      return int(_check(b), 2)
+def from_number(n): return format(int(n) % 16, "04b")
+def cast():         return "".join(_random.choice("01") for _ in range(4))
+def dual(b):        return "".join("0" if c == "1" else "1" for c in _check(b))
+def mirror(b):      return _check(b)[::-1]
+def marks(b):       return ["I" if c == "1" else "II" for c in _check(b)]
+def law(rank):      return LAWS[rank - 1][1]
+def all_odu():      return [b for _, b in ODU]
+
+def show(b):
+    """Print an Odù the way it is marked: two columns, four lines."""
+    print(name(b))
+    for c in _check(b):
+        print("   I    I" if c == "1" else "  II   II")
+`;
+
+/* ================= Lessons ================= */
+const SIDE = [['S','Symmetry','#f0920c'],['I','Invariance','#6366f1'],['D','Duality','#14b8d4'],['E','Emergence','#00c87c'],
+  ['C','Composition','#ef4444'],['H','Holism','#8b5cf6'],['R','Reductionism','#3b9eff'],['X','Simulation','#ec4899']];
+const ODU_NAMES = ['Ogbè','Ọ̀yẹ̀kú','Ìwòrì','Òdí','Ìrosùn','Ọ̀wọ́nrín','Ọ̀bàrà','Ọ̀kànràn','Ògúndá','Ọ̀sá','Ìká','Òtúúrúpọ̀n','Òtúrá','Ìrẹtẹ̀','Ọ̀ṣẹ́','Òfún'];
+const L = [
+ {yo:'Ìbáramu', text:'An Odù is <b>symmetric</b> when it reads the same top-to-bottom as bottom-to-top. In code, symmetry is matching pairs: <code>(</code> and <code>)</code>, open and close.',
+  task:'Which 4 Odù are symmetric? Add a counter and print how many there are.', code:
+`# Ẹ̀kọ́ 1 · Ìbáramu · Symmetry (S) · Ogbè
+# Odù kan bá ara rẹ̀ mu bí ó bá rí bákan náà nínú dígí.
+# An Odù is symmetric when it reads the same in the mirror.
+from ifa import ODU, mirror, show
+
+for name, bits in ODU:
+    mark = "✓ symmetric" if bits == mirror(bits) else ""
+    print(bits, name, mark)
+
+print()
+show("1111")   # Èjì Ogbè
+`},
+ {yo:'Àìyípadà', text:'An <b>invariant</b> is a rule that holds on every run. Every Odù has 4 lines, so there are always 2⁴ = 16 Odù. <code>assert</code> checks an invariant.',
+  task:'Change <code>LINES</code> to 8. What is <code>TOTAL</code> now? (That is the 256 Odù.) Does the assert still pass? Why?', code:
+`# Ẹ̀kọ́ 2 · Àìyípadà · Invariance (I) · Ọ̀yẹ̀kú
+# Òfin tí kì í yí padà: gbogbo Odù ní ìlà mẹ́rin.
+# A rule that never changes: every Odù has four lines.
+from ifa import cast, name
+
+LINES = 4             # a constant
+TOTAL = 2 ** LINES    # always 16
+
+for turn in range(5):
+    odu = cast()
+    assert len(odu) == LINES    # the invariant: this never fails
+    print(turn + 1, odu, name(odu))
+
+print("Odù that can appear:", TOTAL)
+`},
+ {yo:'Ìlọ́po-méjì', text:'Every Odù has a <b>dual</b>: swap each I for II. Ogbè ⇌ Ọ̀yẹ̀kú. In code, duality is <code>True</code>/<code>False</code>, 1/0, if/else.',
+  task:'Apply <code>dual</code> twice to any Odù. What do you get back? Print a proof for all 16.', code:
+`# Ẹ̀kọ́ 3 · Ìlọ́po-méjì · Duality (D) · Ìwòrì
+# Gbogbo Odù ní ìlòdì: I di II, II di I.
+# Every Odù has a dual: I becomes II, II becomes I.
+from ifa import ODU, dual, name
+
+for n, b in ODU:
+    d = dual(b)
+    print(f"{n} {b}  ⇌  {d} {name(d)}")
+
+print(True, "⇌", not True)
+`},
+ {yo:'Ìfarahàn', text:'Simple rules repeated make something new. 16 × 16 Odù <b>emerge</b> as 256, and one XOR rule repeated draws a whole triangle of triangles.',
+  task:'Change <code>row[15] = 1</code> to also set <code>row[5] = 1</code>. What new pattern emerges?', code:
+`# Ẹ̀kọ́ 4 · Ìfarahàn · Emergence (E) · Òdí
+# Òfin kékeré, tí a tún ṣe léraléra, ń bí ohun tuntun.
+# A small rule, repeated, gives birth to something new.
+from ifa import ODU
+
+omo = [r + " " + l for r, _ in ODU for l, _ in ODU]
+print(len(ODU), "Odù →", len(omo), "Ọmọ Odù")
+print(omo[:3], "...")
+print()
+
+row = [0] * 31
+row[15] = 1
+for _ in range(16):
+    print("".join("I" if c else " " for c in row))
+    row = [row[i - 1] ^ row[(i + 1) % 31] for i in range(31)]
+`},
+ {yo:'Ìṣọ̀kan', text:'<b>Composition</b> builds big things from small ones: a function made of two functions, a 256-Odù made of two Odù.',
+  task:'Write <code>mirror_then_dual = compose(dual, mirror)</code>. Does it give the same answer as <code>dual_then_mirror</code>?', code:
+`# Ẹ̀kọ́ 5 · Ìṣọ̀kan · Composition (C) · Ìrosùn
+# Ohun ńlá ni a fi ohun kékeré kọ́.
+# Big things are built from small things.
+from ifa import dual, mirror, name
+
+def compose(f, g):
+    return lambda x: f(g(x))
+
+dual_then_mirror = compose(mirror, dual)
+
+b = "1000"   # Ọ̀bàrà
+print(name(b), "→", name(dual_then_mirror(b)))
+
+right, left = "1111", "0000"
+print("Ogbè + Ọ̀yẹ̀kú =", right + left, "(one of 256)")
+`},
+ {yo:'Gbogbo-ẹ̀ẹ̀kan', text:'<b>Holism</b> sees the whole. <code>itertools.product</code> builds every possible 4-line pattern, and the set is exactly the 16 Odù: nothing missing, nothing extra.',
+  task:'Change <code>repeat=4</code> to <code>repeat=8</code> and print only <code>len(every)</code>.', code:
+`# Ẹ̀kọ́ 6 · Gbogbo-ẹ̀ẹ̀kan · Holism (H) · Ọ̀wọ́nrín
+# Wo gbogbo rẹ̀ papọ̀.
+# See the whole, all at once.
+from itertools import product
+from ifa import NAMES
+
+every = ["".join(p) for p in product("10", repeat=4)]
+for b in every:
+    print(b, NAMES[b])
+
+print(len(every), "Odù · complete:", set(every) == set(NAMES))
+`},
+ {yo:'Ìpínsí-wẹ́wẹ́', text:'<b>Reductionism</b> breaks a thing into its smallest parts: a number into bits, an Odù into lines.',
+  task:'Loop <code>n</code> over <code>range(16)</code> and print each number with its Odù name.', code:
+`# Ẹ̀kọ́ 7 · Ìpínsí-wẹ́wẹ́ · Reductionism (R) · Ọ̀bàrà
+# Pín nǹkan sí wẹ́wẹ́ kí o lè mọ̀ ọ́.
+# Break a thing into its smallest parts to understand it.
+from ifa import from_number, name, marks
+
+n = 13
+b = from_number(n)
+print(n, "=", b, "=", name(b))
+
+for i, m in enumerate(marks(b), 1):
+    print("line", i, ":", m)
+
+parts = [int(c) * 2 ** (3 - i) for i, c in enumerate(b)]
+print(n, "=", " + ".join(map(str, parts)))
+`},
+ {yo:'Àfarawé', text:'A <b>simulation</b> imitates the world. Cast 1,600 times and count: each Odù should appear about 100 times.',
+  task:'Cast 16,000 times instead. Do the bars become more even? Why?', code:
+`# Ẹ̀kọ́ 8 · Àfarawé · Simulation (X) · Ọ̀kànràn
+# Ṣe àfarawé ayé: dá Ifá ní ìgbà 1600.
+# Imitate the world: cast 1,600 times.
+from collections import Counter
+from ifa import cast, name
+
+TIMES = 1600
+counts = Counter(name(cast()) for _ in range(TIMES))
+
+for n, c in counts.most_common():
+    print(f"{c:4} {'▮' * (c // 10)} {n}")
+
+print("Expected about", TIMES // 16, "each")
+`},
+ {yo:'Àìbáramu', dual:true, text:'<b>Anti-symmetry</b>: some things change when flipped. Ọ̀bàrà mirrored is Ọ̀kànràn. In code, order matters: <code>"ab"</code> is not <code>"ba"</code>.',
+  task:'Print the 6 mirror pairs only once each (Ọ̀bàrà ⇌ Ọ̀kànràn, not also Ọ̀kànràn ⇌ Ọ̀bàrà).', code:
+`# Ẹ̀kọ́ 9 · Àìbáramu · Anti-symmetry · Ògúndá
+# Àwọn Odù tí kò rí bákan náà nínú dígí.
+# The Odù that change in the mirror.
+from ifa import ODU, mirror, name
+
+for n, b in ODU:
+    m = mirror(b)
+    if m != b:
+        print(n, b, "→ mirror →", m, name(m))
+
+print("ifa"[::-1], "≠ ifa: order matters")
+`},
+ {yo:'Ìyípadà', dual:true, text:'<b>Anti-invariance</b> is change: variables and state. <code>ase</code> grows as each cast adds its single marks.',
+  task:'Stop the loop as soon as <code>ase</code> reaches 10 (use <code>break</code>).', code:
+`# Ẹ̀kọ́ 10 · Ìyípadà · Anti-invariance · Ọ̀sá
+# Àyípadà ń yí padà bí ètò ṣe ń ṣiṣẹ́.
+# A variable changes as the program runs.
+from ifa import cast, name
+
+history = []
+ase = 0                        # this value will change
+for step in range(6):
+    odu = cast()
+    ase += odu.count("1")      # add the single marks
+    history.append(name(odu))
+    print(step, name(odu), "àṣẹ =", ase)
+
+print(history)
+`},
+ {yo:'Ju méjì lọ', dual:true, text:'<b>Anti-duality</b> goes beyond two choices. <code>match</code> handles many cases at once, like four lines giving 16 options.',
+  task:'Add a case for exactly 2 single marks that also prints which lines they are on.', code:
+`# Ẹ̀kọ́ 11 · Ju méjì lọ · Anti-duality · Ìká
+# Kì í ṣe ọ̀nà méjì nìkan: ọ̀nà mẹ́rìndínlógún.
+# Not just two ways: sixteen ways.
+from ifa import cast, name
+
+odu = cast()
+match odu.count("1"):
+    case 4:
+        kind = "all single (Ogbè)"
+    case 0:
+        kind = "all double (Ọ̀yẹ̀kú)"
+    case 1 | 3:
+        kind = "an odd number of single marks"
+    case _:
+        kind = "two single, two double"
+
+print(name(odu), odu, "→", kind)
+print("Options:", 2 ** 4)
+`},
+ {yo:'Ìtọpa-padà', dual:true, text:'<b>Anti-emergence</b> traces a result back to its cause. Debugging asks: which small part made this happen?',
+  task:'Change one line in <code>lines</code> so the result becomes Ogbè. How many causes does the program report now?', code:
+`# Ẹ̀kọ́ 12 · Ìtọpa-padà · Anti-emergence · Òtúúrúpọ̀n
+# Tọpa àbájáde padà sí ohun tó fà á.
+# Trace a result back to its cause.
+from ifa import name
+
+def odu_from_lines(lines):
+    return "".join("1" if m == "I" else "0" for m in lines)
+
+lines = ["I", "II", "I", "I"]
+b = odu_from_lines(lines)
+print("Built:", b, name(b))
+
+for i, m in enumerate(lines, 1):
+    if m != "I":
+        print("line", i, "is", m, "← this is why it is not Ogbè")
+`},
+ {yo:'Ìtúpalẹ̀', dual:true, text:'<b>Anti-composition</b> takes apart what was built: a 256-Odù back into its right and left Odù, a list into its first item and the rest.',
+  task:'Split <code>"01101001"</code> and print both halves. Which Odù are they?', code:
+`# Ẹ̀kọ́ 13 · Ìtúpalẹ̀ · Anti-composition · Òtúrá
+# Tú ohun tí a kọ́ palẹ̀.
+# Take apart what was built.
+from ifa import name
+
+omo = "11110000"              # a 256-Odù as 8 marks
+right, left = omo[:4], omo[4:]
+print("Ọmọ Odù:", omo)
+print("Right:", right, name(right))
+print("Left: ", left, name(left))
+
+first, *rest = ["Ogbè", "Ọ̀yẹ̀kú", "Ìwòrì"]
+print(first, "|", rest)
+`},
+ {yo:'Apá kan', dual:true, text:'<b>Anti-holism</b> focuses on one part. A unit test checks a single function on its own.',
+  task:'Write <code>test_mirror()</code> with two asserts of your own, and run it.', code:
+`# Ẹ̀kọ́ 14 · Apá kan · Anti-holism · Ìrẹtẹ̀
+# Dán apá kan wò lọ́tọ̀.
+# Test one part on its own.
+from ifa import dual
+
+def test_dual():
+    assert dual("1111") == "0000"
+    assert dual(dual("0110")) == "0110"
+    print("dual() passes its tests ✓")
+
+test_dual()
+`},
+ {yo:'Ìkójọpọ̀', dual:true, text:'<b>Anti-reductionism</b> builds up from parts: four lines, one at a time, into a whole number and a whole Odù.',
+  task:'Build the number for Òfún (II I II I) the same way. What number is it?', code:
+`# Ẹ̀kọ́ 15 · Ìkójọpọ̀ · Anti-reductionism · Ọ̀ṣẹ́
+# Kó àwọn apá jọ di odindi.
+# Gather the parts into a whole.
+from ifa import name
+
+lines = [1, 0, 1, 0]          # I II I II
+n = 0
+for bit in lines:
+    n = n * 2 + bit           # build one line at a time
+    print("so far:", n)
+
+b = "".join(map(str, lines))
+print(n, b, name(b))
+`},
+ {yo:'Òtítọ́', dual:true, text:'<b>Anti-simulation</b> is the exact, repeatable thing. With the same seed, “random” casts come out the same every time.',
+  task:'Change the second seed to 17. Are the lists still identical?', code:
+`# Ẹ̀kọ́ 16 · Òtítọ́ · Anti-simulation · Òfún
+# Kò sí àfarawé: àbájáde kan náà ní gbogbo ìgbà.
+# No imitation: the same result every time.
+import random
+from ifa import cast, name
+
+random.seed(16)
+first = [name(cast()) for _ in range(4)]
+random.seed(16)
+second = [name(cast()) for _ in range(4)]
+
+print(first)
+print(second)
+print("Identical:", first == second)
+`},
+];
+
+/* ================= UI language ================= */
+let LANG = 'yo';
+try { LANG = localStorage.getItem('ifaPythonLang') || 'yo'; } catch(e) {}
+const T = (yo, en) => LANG === 'yo' ? yo : en;
+function paintLang(){
+  document.querySelectorAll('[data-yo]').forEach(el => el.textContent = LANG === 'yo' ? el.dataset.yo : el.dataset.en);
+  document.getElementById('lyo').setAttribute('aria-pressed', LANG === 'yo');
+  document.getElementById('len').setAttribute('aria-pressed', LANG === 'en');
+  document.documentElement.lang = LANG;
+}
+function setLang(l){ LANG = l; try { localStorage.setItem('ifaPythonLang', l); } catch(e) {} paintLang(); renderLesson(); renderList(); status(statusKey); }
+
+/* ================= Lessons UI ================= */
+const lawOf = i => { const s = SIDE[i % 8]; return {c:s[0], name: i < 8 ? `${s[1]} (${s[0]})` : `Anti-${s[1].toLowerCase()}`, col:s[2], dual:i >= 8}; };
+const badge = (Lw, r=14) => `<svg width="${r*2+4}" height="${r*2+4}" viewBox="0 0 ${r*2+4} ${r*2+4}" aria-hidden="true">
+  <circle cx="${r+2}" cy="${r+2}" r="${r}" fill="${Lw.dual ? '#040810' : Lw.col}" stroke="${Lw.col}" stroke-width="1.8"/>
+  <text x="${r+2}" y="${r+2+r*.38}" text-anchor="middle" font-family="Noto Sans,sans-serif" font-weight="700" font-size="${r*1.05}" fill="${Lw.dual ? Lw.col : '#040810'}">${Lw.c}</text>
+  ${Lw.dual ? `<line x1="${r-3}" y1="${r+2-r*.6}" x2="${r+7}" y2="${r+2-r*.6}" stroke="${Lw.col}" stroke-width="1.6"/>` : ''}</svg>`;
+let idx = 0;
+try { idx = Math.min(15, Math.max(0, parseInt(localStorage.getItem('ifaPythonLesson') || '0', 10) || 0)); } catch(e) {}
+const h = parseInt((location.hash.match(/lesson-(\d+)/) || [])[1], 10);
+if (h >= 1 && h <= 16) idx = h - 1;
+
+const editor = CodeMirror.fromTextArea(document.getElementById('code'), {mode:'python', lineNumbers:true, indentUnit:4, tabSize:4,
+  indentWithTabs:false, lineWrapping:false, extraKeys:{Tab: cm => cm.execCommand(cm.somethingSelected() ? 'indentMore' : 'insertSoftTab'),
+  'Ctrl-Enter': () => run(), 'Cmd-Enter': () => run()}});
+let saveTimer;
+editor.on('change', () => { clearTimeout(saveTimer); saveTimer = setTimeout(() => { try { localStorage.setItem('ifaPython:' + idx, editor.getValue()); } catch(e) {} }, 300); });
+
+function loadLesson(i, fresh){
+  idx = i; try { localStorage.setItem('ifaPythonLesson', i); } catch(e) {}
+  let saved = null; if (!fresh) try { saved = localStorage.getItem('ifaPython:' + i); } catch(e) {}
+  editor.setValue(saved || L[i].code); editor.clearHistory();
+  history.replaceState(null, '', '#lesson-' + (i+1));
+  renderLesson(); renderList();
+}
+function renderLesson(){
+  const Lw = lawOf(idx), le = L[idx], pair = idx < 8 ? idx + 8 : idx - 8, card = document.getElementById('lessonCard');
+  card.style.setProperty('--lc', Lw.col);
+  card.innerHTML = `<h2>${T('Ẹ̀kọ́','Lesson')} ${idx+1} · ${Lw.dual ? T('Ìlòdì','Dual') : 'SIDECHRX'}</h2>
+    <div class="lesson-title">${badge(Lw)}<p>${Lw.name}</p></div>
+    <p class="lesson-meta">${le.yo} · Odù ${ODU_NAMES[idx]}${Lw.dual ? ` · ${T('ìlòdì','dual of')} ${lawOf(pair).name}` : ''}</p>
+    <p class="lesson-text">${le.text}</p>
+    <p class="challenge"><b>${T('Ìpèníjà','Challenge')}:</b> ${le.task}</p>
+    <div class="row"><button class="small" id="pairBtn">⇌ ${Lw.dual ? T('Lọ sí ìlànà','Go to principle') : T('Lọ sí ìlòdì','Go to dual')}</button></div>`;
+  document.getElementById('pairBtn').onclick = () => loadLesson(pair);
+}
+function renderList(){
+  const el = document.getElementById('lessons');
+  const btn = i => `<button data-i="${i}" aria-pressed="${i === idx}" title="${lawOf(i).name}">${badge(lawOf(i), 11)}<span>${i+1}</span></button>`;
+  el.innerHTML = `<div class="grp">SIDECHRX · Ọ̀tún</div>${[0,1,2,3,4,5,6,7].map(btn).join('')}<div class="grp">${T('Ìlòdì','Duals')} · Òsì</div>${[8,9,10,11,12,13,14,15].map(btn).join('')}`;
+  el.querySelectorAll('button').forEach(b => b.onclick = () => loadLesson(+b.dataset.i));
+}
+
+/* ================= Python runtime (Pyodide in a worker) ================= */
+const PYODIDE = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
+const WORKER_SRC = `
+self.IFA_PY = ${JSON.stringify(IFA_PY)};
+importScripts('${PYODIDE}pyodide.js');
+let py;
+const ready = (async () => {
+  py = await loadPyodide({indexURL: '${PYODIDE}'});
+  py.setStdout({batched: s => postMessage({t:'out', s})});
+  py.setStderr({batched: s => postMessage({t:'err', s})});
+  py.FS.writeFile('/home/pyodide/ifa.py', self.IFA_PY);
+  await py.runPythonAsync(\`
+import sys, traceback, builtins
+sys.path.insert(0, '/home/pyodide')
+def _no_input(prompt=''):
+    raise RuntimeError("input() is not available in the Lab yet: put the value in your code instead")
+builtins.input = _no_input
+def _run(src):
+    for m in [k for k in sys.modules if k == 'ifa']:
+        del sys.modules[m]
+    g = {'__name__': '__main__'}
+    try:
+        exec(compile(src, 'main.py', 'exec'), g)
+    except SystemExit:
+        pass
+    except BaseException:
+        t, e, tb = sys.exc_info()
+        print(''.join(traceback.format_exception(t, e, tb.tb_next)), file=sys.stderr, end='')
+\`);
+  postMessage({t:'ready'});
+})().catch(e => postMessage({t:'fatal', s: String(e)}));
+onmessage = async e => {
+  await ready;
+  py.globals.set('_src', e.data.code);
+  try { await py.runPythonAsync('_run(_src)'); } catch(err){ postMessage({t:'err', s: String(err.message || err)}); }
+  postMessage({t:'done'});
+};`;
+let worker = null, running = false, statusKey = 'loading';
+const out = document.getElementById('out'), runBtn = document.getElementById('run');
+function write(s, cls){ const span = document.createElement('span'); if (cls) span.className = cls; span.textContent = s + '\n'; out.appendChild(span); out.scrollTop = out.scrollHeight; }
+const STATUS = {
+  loading:['Ń gbé Python wọlé… (ìgbà àkọ́kọ́ lè pẹ́ díẹ̀)','Loading Python… (the first time can take a moment)'],
+  ready:['Ó ti ṣe tán · Ctrl+Enter láti ṣiṣẹ́','Ready · Ctrl+Enter to run'],
+  running:['Ó ń ṣiṣẹ́…','Running…'],
+  stopped:['A ti dá a dúró · ń tún Python bẹ̀rẹ̀…','Stopped · restarting Python…'],
+  failed:['Python kò lè bẹ̀rẹ̀: ṣàyẹ̀wò ìsopọ̀ rẹ.','Python could not start: check your connection.']};
+function status(k){ statusKey = k; document.getElementById('status').textContent = T(...STATUS[k]); }
+function startWorker(){
+  status('loading'); runBtn.disabled = true;
+  worker = new Worker(URL.createObjectURL(new Blob([WORKER_SRC], {type:'text/javascript'})));
+  worker.onmessage = e => { const m = e.data;
+    if (m.t === 'ready'){ status('ready'); runBtn.disabled = false; }
+    else if (m.t === 'out') write(m.s);
+    else if (m.t === 'err') write(m.s, 'err');
+    else if (m.t === 'done'){ running = false; status('ready'); runBtn.disabled = false; }
+    else if (m.t === 'fatal'){ status('failed'); write(m.s, 'err'); } };
+  worker.onerror = () => status('failed');
+}
+function run(){
+  if (running || runBtn.disabled) return;
+  out.textContent = ''; write('>>> main.py', 'sys');
+  running = true; runBtn.disabled = true; status('running');
+  worker.postMessage({t:'run', code: editor.getValue()});
+}
+function stop(){
+  if (!running) return;
+  worker.terminate(); running = false; write(T('■ A ti dá a dúró.','■ Stopped.'), 'sys'); status('stopped'); startWorker();
+}
+runBtn.onclick = run;
+document.getElementById('stop').onclick = stop;
+document.getElementById('resetCode').onclick = () => loadLesson(idx, true);
+document.getElementById('lyo').onclick = () => setLang('yo');
+document.getElementById('len').onclick = () => setLang('en');
+
+paintLang(); loadLesson(idx); startWorker();
+</script>
+<!-- Signed-in student (window.IFA_USER is added by the IFA Academy sign-in guard on the server) -->
+<div id="ifaWho" hidden style="position:fixed;right:12px;bottom:12px;z-index:60;align-items:center;gap:10px;flex-wrap:wrap;max-width:calc(100vw - 24px);background:rgba(10,18,32,.94);border:1px solid #1d2b40;border-radius:999px;padding:7px 14px;font:500 12.5px 'Noto Sans',system-ui,sans-serif;color:#9aa6b8;box-shadow:0 6px 24px rgba(0,0,0,.35)">
+  <span>🎓 <b id="ifaWhoName" style="color:#eef0f4;font-weight:600"></b></span>
+  <a id="ifaWhoAcc" href="/ifa-auth/account.php" style="color:#9aa6b8">Account</a>
+  <a id="ifaWhoOut" href="/ifa-auth/logout.php" style="color:#e9b949">Jáde · Sign out</a>
+</div>
+<script>
+(function () {
+  var u = window.IFA_USER; if (!u) return;
+  document.getElementById('ifaWhoName').textContent = u.name || u.username;
+  if (u.account) document.getElementById('ifaWhoAcc').href = u.account;
+  if (u.logout) document.getElementById('ifaWhoOut').href = u.logout;
+  var w = document.getElementById("ifaWho"); w.hidden = false; w.style.display = "flex";
+})();
+</script>
+</body>
+</html>
