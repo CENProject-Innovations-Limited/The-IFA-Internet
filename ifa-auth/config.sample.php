@@ -51,4 +51,9 @@ const PROTECTED_AREAS = [
     'roles'  => ['student', 'premium', 'admin'],
     'bridge' => ['ifanote_pro_user'],
   ],
+  '/ifa-mathematics-toe-mathematics/ifa-code/ifa-code-lab/' => [
+    'name'   => 'Ibùdó Ìdánkanwò Odùfá: The IFA Code Lab',
+    'roles'  => ['student', 'premium', 'admin'],
+    'bridge' => [],
+  ],
 ];

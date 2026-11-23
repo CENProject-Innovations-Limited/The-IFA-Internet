@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="yo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IfaScratch · IFA Code Lab</title>
+<meta name="description" content="IfaScratch — block coding in Yorùbá and English, learned through the 16 General Laws of Ifa (SIDECHRX and their duals). Part of Ibùdó Ìdánkanwò Odùfá, the IFA Code Lab.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Serif:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/blockly@10.4.3/blockly_compressed.js"></script>
+<script src="https://unpkg.com/blockly@10.4.3/blocks_compressed.js"></script>
+<script src="https://unpkg.com/blockly@10.4.3/javascript_compressed.js"></script>
+<script src="https://unpkg.com/blockly@10.4.3/msg/en.js"></script>
+<style>
+:root{
+  --bg:#040810; --ink:#eef0f4; --muted:#9aa6b8; --line:#1d2b40; --gold:#e9b949;
+  --panel:rgba(10,18,32,.92); --ws:#0b1424;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans',system-ui,sans-serif}
+body{min-height:100vh;background:radial-gradient(ellipse 90% 50% at 50% 0%,#0f2036 0%,#060c18 60%,#03060c 100%)}
+a{color:inherit}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line)}
+.crumbs{font-size:13px;color:var(--muted)}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--ink)}
+.crumbs span{margin:0 6px;opacity:.6}
+.brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.brand h1{font-family:'Noto Serif',serif;font-weight:600;font-size:24px;margin:0}
+.brand small{color:var(--muted);font-size:13px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--panel)}
+.seg button{background:none;border:0;color:var(--muted);font:500 13px 'Noto Sans',sans-serif;padding:8px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#1b2d46;color:var(--ink)}
+.go,.stop{border:0;border-radius:10px;font:600 14px 'Noto Sans',sans-serif;padding:9px 16px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.go{background:#2f9e5b;color:#fff}
+.go:hover{background:#37b268}
+.stop{background:#3a1c22;color:#ffb3b8;border:1px solid #6b2a33}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 500px;gap:16px;padding:16px 20px 24px;max-width:1600px;margin:0 auto}
+@media (max-width:1100px){main{grid-template-columns:1fr}}
+#blocklyDiv{height:calc(100vh - 150px);min-height:520px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--ws)}
+@media (max-width:1100px){#blocklyDiv{height:62vh;min-height:440px}}
+.side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.stagewrap{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px}
+#stage{width:100%;aspect-ratio:4/3;display:block;border-radius:8px;background:#f4f1e8;touch-action:none}
+.stagebar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px;font-size:13px;color:var(--muted)}
+.stagebar b{color:var(--ink);font-family:'Noto Serif',serif;font-weight:600}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h2{font:600 12px 'Noto Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+.lesson-title{display:flex;align-items:center;gap:10px;margin:0 0 4px}
+.lesson-title p{font-family:'Noto Serif',serif;font-size:20px;font-weight:600;margin:0;line-height:1.3}
+.lesson-meta{color:var(--muted);font-size:13px;margin:0 0 10px}
+.lesson-text{font-size:14px;line-height:1.65;margin:0 0 10px}
+.lesson-text b{color:var(--ink)}
+.challenge{border-left:3px solid var(--lc,#e9b949);padding:8px 12px;background:rgba(255,255,255,.03);border-radius:0 8px 8px 0;font-size:14px;line-height:1.6;margin:0 0 12px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.small{background:none;border:1px solid var(--line);color:var(--muted);font:500 13px 'Noto Sans',sans-serif;padding:7px 12px;border-radius:8px;cursor:pointer}
+.small:hover{color:var(--ink);border-color:#2c4061}
+.lessons{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.lessons button{display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:9px;padding:7px 2px;cursor:pointer;color:var(--muted);font:500 11px 'Noto Sans',sans-serif}
+.lessons button[aria-pressed="true"]{border-color:var(--gold);color:var(--ink);background:rgba(233,185,73,.08)}
+.lessons .grp{grid-column:1/-1;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:6px 0 0}
+#log{font:12px/1.5 ui-monospace,Menlo,monospace;color:#ffb3b8;margin:8px 0 0;min-height:0;white-space:pre-wrap}
+footer{text-align:center;color:var(--muted);font:13px 'Noto Serif',serif;padding:10px 16px 28px}
+footer .t{color:var(--gold);font-size:16px}
+.blocklyToolboxDiv{font-family:'Noto Sans',sans-serif}
+.blocklyTreeLabel{font-family:'Noto Sans',sans-serif!important}
+.noscript{padding:40px;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="https://ifainternet.org/ifa-mathematics-toe-mathematics/ifa-code/">IFA Code</a><span>›</span>
+      <a href="../">Ibùdó Ìdánkanwò Odùfá · Code Lab</a><span>›</span>IfaScratch
+    </nav>
+    <div class="brand"><h1>IfaScratch</h1><small>Ogbè · Symmetry (S) · ScraaL — block coding through the 16 Laws of Ifa</small></div>
+  </div>
+  <div class="tools">
+    <div class="seg" role="group" aria-label="Block language">
+      <button id="lyo" aria-pressed="true">Yorùbá</button>
+      <button id="len" aria-pressed="false">English</button>
+    </div>
+    <button class="go" id="run" aria-label="Run program">▶ <span id="runLbl">Bẹ̀rẹ̀ · Run</span></button>
+    <button class="stop" id="stop" aria-label="Stop program">■ <span id="stopLbl">Dúró · Stop</span></button>
+  </div>
+</header>
+
+<main>
+  <div id="blocklyDiv" aria-label="Block workspace"></div>
+  <div class="side">
+    <div class="stagewrap">
+      <canvas id="stage" width="480" height="360" aria-label="Stage"></canvas>
+      <div class="stagebar"><span>Odù: <b id="oduNow">—</b></span><span id="xy">x: 0 · y: 0</span></div>
+      <div id="log" role="status"></div>
+    </div>
+
+    <section class="card" id="lessonCard" aria-live="polite"></section>
+
+    <section class="card">
+      <h2>Ẹ̀kọ́ · Lessons — 16 Laws</h2>
+      <div class="lessons" id="lessons"></div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="t">The Ifa Binary Tree</div>
+  <div>Ibùdó Ìdánkanwò Odùfá · The IFA Code Lab · IfaPL — Programming Language</div>
+</footer>
+
+<script>
+if (!window.Blockly) document.getElementById('blocklyDiv').innerHTML = '<p class="noscript">The block editor could not load. Check your connection and refresh.</p>';
+
+/* ================= Ifá data ================= */
+const ODU = [
+  ['Ogbè','1111'],['Ọ̀yẹ̀kú','0000'],['Ìwòrì','0110'],['Òdí','1001'],['Ìrosùn','1100'],['Ọ̀wọ́nrín','0011'],
+  ['Ọ̀bàrà','1000'],['Ọ̀kànràn','0001'],['Ògúndá','1110'],['Ọ̀sá','0111'],['Ìká','0100'],['Òtúúrúpọ̀n','0010'],
+  ['Òtúrá','1011'],['Ìrẹtẹ̀','1101'],['Ọ̀ṣẹ́','1010'],['Òfún','0101']];
+const NAME = Object.fromEntries(ODU.map(([n,b]) => [b,n]));
+const BYNUM = n => { n = ((Math.floor(Number(n)) % 16) + 16) % 16; return n.toString(2).padStart(4,'0'); }; // binary number → marks (1 = single)
+const SIDE = [
+  ['S','Symmetry','#f0920c'],['I','Invariance','#6366f1'],['D','Duality','#14b8d4'],['E','Emergence','#00c87c'],
+  ['C','Composition','#ef4444'],['H','Holism','#8b5cf6'],['R','Reductionism','#3b9eff'],['X','Simulation','#ec4899']];
+
+/* ================= Language ================= */
+let LANG = 'yo';
+try { LANG = localStorage.getItem('ifaScratchLang') || 'yo'; } catch(e) {}
+const T = (yo, en) => LANG === 'yo' ? yo : en;
+const MSG_EN = window.Blockly ? Object.assign({}, Blockly.Msg) : {};
+const MSG_YO = {
+  VARIABLES_SET: 'ṣètò %1 sí %2', MATH_CHANGE_TITLE: 'fi %2 kún %1', NEW_VARIABLE: 'Ṣẹ̀dá àyípadà · Make a variable',
+  NEW_VARIABLE_TITLE: 'Orúkọ àyípadà tuntun · New variable name:', RENAME_VARIABLE: 'Yí orúkọ padà · Rename',
+  DELETE_VARIABLE: 'Pa àyípadà "%1" rẹ́', DUPLICATE_BLOCK: 'Ṣe ẹ̀dà · Duplicate', DELETE_BLOCK: 'Pa búlọ́ọ̀kù rẹ́ · Delete',
+  DELETE_X_BLOCKS: 'Pa búlọ́ọ̀kù %1 rẹ́', CLEAN_UP: 'Tò wọ́n · Clean up', UNDO: 'Padà · Undo', REDO: 'Tún ṣe · Redo',
+  ADD_COMMENT: 'Fi àkíyèsí kún · Add comment', REMOVE_COMMENT: 'Yọ àkíyèsí · Remove comment'};
+function applyMsgs(){ if (!window.Blockly) return; Object.assign(Blockly.Msg, MSG_EN); if (LANG === 'yo') Object.assign(Blockly.Msg, MSG_YO); }
+
+/* ================= Blocks ================= */
+const COL = {events:'#e6a817', motion:'#4c97ff', looks:'#9966ff', pen:'#0fbd8c', control:'#ffab19', ifa:'#c8762b', ops:'#59c059', vars:'#ff8c1a'};
+const oduOptions = () => ODU.map(([n,b]) => [n, b]);
+function blockDefs(){
+  const st = {previousStatement:null, nextStatement:null};
+  const num = name => ({type:'input_value', name, check:'Number'});
+  return [
+    {type:'ifa_start', message0:T('nígbà tí a bá tẹ ▶','when ▶ clicked'), nextStatement:null, colour:COL.events, hat:'cap', tooltip:T('Ètò bẹ̀rẹ̀ níbí','The program starts here')},
+    {type:'ifa_move', message0:T('rìn %1 ìgbésẹ̀','move %1 steps'), args0:[num('N')], ...st, colour:COL.motion},
+    {type:'ifa_turn_right', message0:T('yí sí ọ̀tún ↻ %1 ìwọ̀n','turn right ↻ %1 degrees'), args0:[num('N')], ...st, colour:COL.motion},
+    {type:'ifa_turn_left', message0:T('yí sí òsì ↺ %1 ìwọ̀n','turn left ↺ %1 degrees'), args0:[num('N')], ...st, colour:COL.motion},
+    {type:'ifa_goto', message0:T('lọ sí x: %1 y: %2','go to x: %1 y: %2'), args0:[num('X'), num('Y')], inputsInline:true, ...st, colour:COL.motion},
+    {type:'ifa_point', message0:T('kọjú sí ìwọ̀n %1','point in direction %1'), args0:[num('N')], ...st, colour:COL.motion},
+    {type:'ifa_say_for', message0:T('sọ %1 fún ìṣẹ́jú-àáyá %2','say %1 for %2 seconds'), args0:[{type:'input_value',name:'TEXT'}, num('S')], inputsInline:true, ...st, colour:COL.looks},
+    {type:'ifa_say', message0:T('sọ %1','say %1'), args0:[{type:'input_value',name:'TEXT'}], ...st, colour:COL.looks},
+    {type:'ifa_pen_down', message0:T('fi kálàmù sílẹ̀','pen down'), ...st, colour:COL.pen},
+    {type:'ifa_pen_up', message0:T('gbé kálàmù sókè','pen up'), ...st, colour:COL.pen},
+    {type:'ifa_pen_colour', message0:T('àwọ̀ kálàmù %1','set pen colour %1'), args0:[{type:'field_dropdown',name:'C',options:[
+      [T('pupa','red'),'#d64545'],[T('ọsàn','orange'),'#e2783a'],[T('wúrà','gold'),'#c99a1e'],[T('ewé','green'),'#2f9e5b'],
+      [T('búlù','blue'),'#3b7fd6'],[T('àlùkò','purple'),'#7a52c7'],[T('dúdú','black'),'#1d1d1d']]}], ...st, colour:COL.pen},
+    {type:'ifa_pen_size', message0:T('ìwọ̀n kálàmù %1','set pen size %1'), args0:[num('N')], ...st, colour:COL.pen},
+    {type:'ifa_clear', message0:T('pa gbogbo rẹ̀ rẹ́','erase all'), ...st, colour:COL.pen},
+    {type:'ifa_repeat', message0:T('tún ṣe ní %1 ìgbà','repeat %1 times'), args0:[num('TIMES')], message1:'%1', args1:[{type:'input_statement',name:'DO'}], ...st, colour:COL.control},
+    {type:'ifa_wait', message0:T('dúró fún ìṣẹ́jú-àáyá %1','wait %1 seconds'), args0:[num('S')], ...st, colour:COL.control},
+    {type:'ifa_if', message0:T('bí %1 bá jẹ́ òótọ́','if %1 then'), args0:[{type:'input_value',name:'COND',check:'Boolean'}],
+      message1:'%1', args1:[{type:'input_statement',name:'DO'}], message2:T('bí bẹ́ẹ̀ kọ́','else'), message3:'%1', args3:[{type:'input_statement',name:'ELSE'}], ...st, colour:COL.control},
+    {type:'ifa_cast', message0:T('dá Odù kan','cast an Odù'), ...st, colour:COL.ifa, tooltip:T('Ọ̀pẹ̀lẹ̀ yan Odù kan láìròtẹ́lẹ̀','Picks a random Odù')},
+    {type:'ifa_choose', message0:T('yan Odù %1','choose Odù %1'), args0:[{type:'field_dropdown',name:'ODU',options:oduOptions()}], ...st, colour:COL.ifa},
+    {type:'ifa_choose_num', message0:T('yan Odù nọ́mbà %1','choose Odù number %1'), args0:[num('N')], ...st, colour:COL.ifa, tooltip:T('0–15 ní èdè bínárì','0–15 read as binary: 15 = Ogbè 1111, 0 = Ọ̀yẹ̀kú 0000')},
+    {type:'ifa_draw', message0:T('ya Odù yìí','draw this Odù'), ...st, colour:COL.ifa},
+    {type:'ifa_dual', message0:T('yí Odù sí ìlòdì rẹ̀','turn the Odù into its dual'), ...st, colour:COL.ifa, tooltip:T('I di II, II di I','Every I becomes II, every II becomes I')},
+    {type:'ifa_mirror', message0:T('yí Odù po bí dígí','mirror the Odù (top ↔ bottom)'), ...st, colour:COL.ifa},
+    {type:'ifa_name', message0:T('orúkọ Odù','Odù name'), output:'String', colour:COL.ifa},
+    {type:'ifa_number', message0:T('nọ́mbà Odù','Odù number'), output:'Number', colour:COL.ifa},
+    {type:'ifa_single', message0:T('ìlà %1 jẹ́ ẹyọ kan (I)?','line %1 is a single mark (I)?'), args0:[num('N')], output:'Boolean', colour:COL.ifa},
+    {type:'ifa_is_symmetric', message0:T('Odù rí bákan náà nínú dígí?','Odù is its own mirror?'), output:'Boolean', colour:COL.ifa},
+    {type:'ifa_random', message0:T('nọ́mbà láìròtẹ́lẹ̀ láti %1 dé %2','pick random %1 to %2'), args0:[num('A'), num('B')], inputsInline:true, output:'Number', colour:COL.ops},
+    {type:'ifa_join', message0:T('so %1 pọ̀ mọ́ %2','join %1 %2'), args0:[{type:'input_value',name:'A'},{type:'input_value',name:'B'}], inputsInline:true, output:'String', colour:COL.ops},
+  ];
+}
+function defineBlocks(){
+  blockDefs().forEach(def => { Blockly.Blocks[def.type] = { init(){ this.jsonInit(def); if (def.hat) this.hat = def.hat; } }; });
+}
+
+/* ================= Code generation ================= */
+function setupGenerators(){
+  const G = javascript.javascriptGenerator, O = javascript.Order;
+  const v = (b, name, d='0', ord=O.NONE) => G.valueToCode(b, name, ord) || d;
+  const F = G.forBlock;
+  F.ifa_start = () => '';
+  F.ifa_move = b => `await api.move(${v(b,'N')});\n`;
+  F.ifa_turn_right = b => `await api.turn(${v(b,'N')});\n`;
+  F.ifa_turn_left = b => `await api.turn(-(${v(b,'N')}));\n`;
+  F.ifa_goto = b => `await api.goto(${v(b,'X')}, ${v(b,'Y')});\n`;
+  F.ifa_point = b => `await api.point(${v(b,'N')});\n`;
+  F.ifa_say_for = b => `await api.say(${v(b,'TEXT',"''")}, ${v(b,'S','1')});\n`;
+  F.ifa_say = b => `await api.say(${v(b,'TEXT',"''")}, 0);\n`;
+  F.ifa_pen_down = () => `await api.pen(true);\n`;
+  F.ifa_pen_up = () => `await api.pen(false);\n`;
+  F.ifa_pen_colour = b => `await api.colour(${JSON.stringify(b.getFieldValue('C'))});\n`;
+  F.ifa_pen_size = b => `await api.size(${v(b,'N','2')});\n`;
+  F.ifa_clear = () => `await api.clear();\n`;
+  F.ifa_repeat = b => { const i = G.nameDB_.getDistinctName('i', Blockly.Names.NameType.VARIABLE);
+    return `for (let ${i} = 0; ${i} < (Number(${v(b,'TIMES')}) || 0); ${i}++) {\n${G.statementToCode(b,'DO')}  await api.tick();\n}\n`; };
+  F.ifa_wait = b => `await api.wait(${v(b,'S','1')});\n`;
+  F.ifa_if = b => `if (${v(b,'COND','false')}) {\n${G.statementToCode(b,'DO')}} else {\n${G.statementToCode(b,'ELSE')}}\nawait api.tick();\n`;
+  F.ifa_cast = () => `await api.cast();\n`;
+  F.ifa_choose = b => `await api.choose(${JSON.stringify(b.getFieldValue('ODU'))});\n`;
+  F.ifa_choose_num = b => `await api.chooseNum(${v(b,'N')});\n`;
+  F.ifa_draw = () => `await api.drawOdu();\n`;
+  F.ifa_dual = () => `await api.dual();\n`;
+  F.ifa_mirror = () => `await api.mirror();\n`;
+  F.ifa_name = () => ['api.name()', O.FUNCTION_CALL];
+  F.ifa_number = () => ['api.number()', O.FUNCTION_CALL];
+  F.ifa_single = b => [`api.single(${v(b,'N','1')})`, O.FUNCTION_CALL];
+  F.ifa_is_symmetric = () => ['api.symmetric()', O.FUNCTION_CALL];
+  F.ifa_random = b => [`api.random(${v(b,'A','1')}, ${v(b,'B','10')})`, O.FUNCTION_CALL];
+  F.ifa_join = b => [`(String(${v(b,'A',"''")}) + String(${v(b,'B',"''")}))`, O.ADDITION];
+}
+
+/* ================= Toolbox ================= */
+function toolbox(){
+  const n = (v) => ({shadow:{type:'math_number', fields:{NUM:v}}});
+  const t = (v) => ({shadow:{type:'text', fields:{TEXT:v}}});
+  const cat = (name, colour, contents) => ({kind:'category', name, colour, contents});
+  const b = (type, inputs) => ({kind:'block', type, inputs});
+  return {kind:'categoryToolbox', contents:[
+    cat(T('Ìṣẹ̀lẹ̀','Events'), COL.events, [b('ifa_start')]),
+    cat(T('Ìrìn','Motion'), COL.motion, [b('ifa_move',{N:n(10)}), b('ifa_turn_right',{N:n(15)}), b('ifa_turn_left',{N:n(15)}),
+      b('ifa_goto',{X:n(0),Y:n(0)}), b('ifa_point',{N:n(90)})]),
+    cat(T('Ìrísí','Looks'), COL.looks, [b('ifa_say_for',{TEXT:t(T('Ẹ kú àbọ̀!','Hello!')), S:n(2)}), b('ifa_say',{TEXT:t(T('Ẹ kú àbọ̀!','Hello!'))})]),
+    cat(T('Kálàmù','Pen'), COL.pen, [b('ifa_pen_down'), b('ifa_pen_up'), b('ifa_pen_colour'), b('ifa_pen_size',{N:n(3)}), b('ifa_clear')]),
+    cat(T('Ìdarí','Control'), COL.control, [b('ifa_repeat',{TIMES:n(4)}), b('ifa_wait',{S:n(1)}), b('ifa_if')]),
+    cat('Ifá', COL.ifa, [b('ifa_cast'), b('ifa_choose'), b('ifa_choose_num',{N:n(15)}), b('ifa_draw'), b('ifa_dual'), b('ifa_mirror'),
+      b('ifa_name'), b('ifa_number'), b('ifa_single',{N:n(1)}), b('ifa_is_symmetric')]),
+    cat(T('Ìṣirò','Operators'), COL.ops, [b('ifa_random',{A:n(1),B:n(10)}), b('ifa_join',{A:t(T('Odù: ','Odù: ')),B:t('Ogbè')}),
+      b('math_arithmetic',{A:n(1),B:n(1)}), b('logic_compare',{A:n(1),B:n(1)}), b('math_number'), b('text')]),
+    {kind:'category', name:T('Àyípadà','Variables'), colour:COL.vars, custom:'VARIABLE'},
+  ]};
+}
+
+/* ================= Workspace ================= */
+let ws = null;
+const theme = window.Blockly && Blockly.Theme.defineTheme('ifaNavy', {
+  base: Blockly.Themes.Classic,
+  componentStyles: {workspaceBackgroundColour:'#0b1424', toolboxBackgroundColour:'#0f1b2e', toolboxForegroundColour:'#e6ebf2',
+    flyoutBackgroundColour:'#13223a', flyoutForegroundColour:'#cfd8e6', flyoutOpacity:.96, scrollbarColour:'#33476a',
+    insertionMarkerColour:'#ffffff', insertionMarkerOpacity:.3, cursorColour:'#d0d0d0'},
+  fontStyle: {family:'Noto Sans, sans-serif', weight:'600', size:11}});
+function inject(state){
+  applyMsgs(); defineBlocks();
+  ws = Blockly.inject('blocklyDiv', {toolbox:toolbox(), renderer:'zelos', theme, media:'https://unpkg.com/blockly@10.4.3/media/',
+    grid:{spacing:24, length:2, colour:'#16243b', snap:true}, zoom:{controls:true, wheel:false, startScale:.8, maxScale:2, minScale:.4},
+    trashcan:true, move:{scrollbars:true, drag:true, wheel:true}});
+  if (state) Blockly.serialization.workspaces.load(state, ws);
+  ws.addChangeListener(e => { if (e.isUiEvent) return; saveWork(); });
+}
+function saveWork(){ try { localStorage.setItem('ifaScratch:' + lessonIdx, JSON.stringify(Blockly.serialization.workspaces.save(ws))); } catch(e) {} }
+function setLang(l){
+  if (l === LANG) return;
+  const state = ws ? Blockly.serialization.workspaces.save(ws) : null;
+  LANG = l; try { localStorage.setItem('ifaScratchLang', l); } catch(e) {}
+  ws && ws.dispose(); inject(state); paintChrome(); renderLesson();
+}
+
+/* ================= Starter programs ================= */
+const N = v => ({shadow:{type:'math_number', fields:{NUM:v}}});
+const TX = v => ({shadow:{type:'text', fields:{TEXT:v}}});
+const B = (type, inputs, fields) => { const o = {type}; if (inputs) o.inputs = inputs; if (fields) o.fields = fields; return o; };
+const chain = arr => { for (let i = 0; i < arr.length - 1; i++) arr[i].next = {block: arr[i+1]}; return arr[0]; };
+const DO = arr => ({block: chain(arr)});
+const start = arr => ({blocks:{languageVersion:0, blocks:[{type:'ifa_start', x:30, y:30, next:{block: chain(arr)}}]}});
+const withVars = (state, vars) => (state.variables = vars.map(([name,id]) => ({name, id})), state);
+const V = id => ({block:{type:'variables_get', fields:{VAR:{id}}}});
+const STARTERS = [
+  // S Symmetry
+  () => start([B('ifa_clear'), B('ifa_goto',{X:N(-150),Y:N(60)}), B('ifa_point',{N:N(90)}), B('ifa_pen_colour',null,{C:'#e2783a'}), B('ifa_pen_down'),
+    B('ifa_repeat',{TIMES:N(4), DO:DO([B('ifa_move',{N:N(120)}), B('ifa_turn_right',{N:N(90)})])}), B('ifa_pen_up'),
+    B('ifa_goto',{X:N(130),Y:N(10)}), B('ifa_choose',null,{ODU:'1111'}), B('ifa_draw'),
+    B('ifa_say_for',{TEXT:TX('Ogbè: the same in the mirror'), S:N(2)})]),
+  // I Invariance
+  () => start([B('ifa_goto',{X:N(-160),Y:N(0)}), B('ifa_point',{N:N(90)}),
+    B('ifa_repeat',{TIMES:N(4), DO:DO([B('ifa_cast'), B('ifa_draw'), B('ifa_say_for',{TEXT:{block:B('ifa_join',{A:TX('4 lines · '),B:{block:B('ifa_name')}})}, S:N(1)}), B('ifa_move',{N:N(100)})])})]),
+  // D Duality
+  () => start([B('ifa_goto',{X:N(-90),Y:N(0)}), B('ifa_point',{N:N(90)}), B('ifa_choose',null,{ODU:'0110'}), B('ifa_draw'),
+    B('ifa_say_for',{TEXT:{block:B('ifa_name')}, S:N(1)}), B('ifa_move',{N:N(180)}), B('ifa_dual'), B('ifa_draw'),
+    B('ifa_say_for',{TEXT:{block:B('ifa_join',{A:TX('Dual: '),B:{block:B('ifa_name')}})}, S:N(2)})]),
+  // E Emergence
+  () => start([B('ifa_goto',{X:N(0),Y:N(0)}), B('ifa_point',{N:N(90)}), B('ifa_pen_colour',null,{C:'#2f9e5b'}), B('ifa_pen_down'),
+    B('ifa_repeat',{TIMES:N(12), DO:DO([B('ifa_repeat',{TIMES:N(4), DO:DO([B('ifa_move',{N:N(80)}), B('ifa_turn_right',{N:N(90)})])}), B('ifa_turn_right',{N:N(30)})])}),
+    B('ifa_pen_up'), B('ifa_say_for',{TEXT:TX('One square + one turn = a flower'), S:N(2)})]),
+  // C Composition
+  () => start([B('ifa_goto',{X:N(-30),Y:N(0)}), B('ifa_point',{N:N(90)}), B('ifa_choose',null,{ODU:'1111'}), B('ifa_draw'),
+    B('ifa_move',{N:N(60)}), B('ifa_choose',null,{ODU:'0000'}), B('ifa_draw'),
+    B('ifa_say_for',{TEXT:TX('Ogbè + Ọ̀yẹ̀kú = Ogbè Ọ̀yẹ̀kú, one of 256 Odù'), S:N(3)})]),
+  // H Holism
+  () => withVars(start([B('ifa_clear'), B('variables_set',{VALUE:N(0)},{VAR:{id:'n'}}), B('ifa_goto',{X:N(-200),Y:N(90)}), B('ifa_point',{N:N(90)}),
+    B('ifa_repeat',{TIMES:N(16), DO:DO([B('ifa_choose_num',{N:V('n')}), B('ifa_draw'), B('math_change',{DELTA:N(1)},{VAR:{id:'n'}}), B('ifa_move',{N:N(57)}),
+      B('ifa_if',{COND:{block:B('logic_compare',{A:V('n'),B:N(8)},{OP:'EQ'})}, DO:DO([B('ifa_goto',{X:N(-200),Y:N(-50)})])})])}),
+    B('ifa_say_for',{TEXT:TX('All 16 Odù: the whole'), S:N(2)})]), [['n','n']]),
+  // R Reductionism
+  () => withVars(start([B('ifa_goto',{X:N(0),Y:N(0)}), B('ifa_cast'), B('ifa_draw'), B('ifa_say_for',{TEXT:{block:B('ifa_name')}, S:N(1)}),
+    B('variables_set',{VALUE:N(1)},{VAR:{id:'line'}}),
+    B('ifa_repeat',{TIMES:N(4), DO:DO([
+      B('ifa_if',{COND:{block:B('ifa_single',{N:V('line')})}, DO:DO([B('ifa_say_for',{TEXT:{block:B('ifa_join',{A:V('line'),B:TX(': I')})}, S:N(.8)})]),
+        ELSE:DO([B('ifa_say_for',{TEXT:{block:B('ifa_join',{A:V('line'),B:TX(': II')})}, S:N(.8)})])}),
+      B('math_change',{DELTA:N(1)},{VAR:{id:'line'}})])})]), [['line','line']]),
+  // X Simulation
+  () => start([B('ifa_goto',{X:N(0),Y:N(0)}), B('ifa_pen_colour',null,{C:'#7a52c7'}), B('ifa_pen_down'),
+    B('ifa_repeat',{TIMES:N(80), DO:DO([B('ifa_turn_right',{N:{block:B('ifa_random',{A:N(-90),B:N(90)})}}), B('ifa_move',{N:N(12)})])}),
+    B('ifa_pen_up'), B('ifa_cast'), B('ifa_draw'), B('ifa_say_for',{TEXT:{block:B('ifa_join',{A:TX('A random walk, then '),B:{block:B('ifa_name')}})}, S:N(2)})]),
+];
+
+/* ================= Lessons (16 laws) ================= */
+const LESSONS = [
+  {yo:'Ìbáramu', text:'A shape is <b>symmetric</b> when it looks the same after a flip. A square is symmetric, and so is Èjì Ogbè: all four lines are single marks.',
+   task:'Press ▶. Then change the square into a triangle (3 sides, turn 120). Is it still symmetric?'},
+  {yo:'Àìyípadà', text:'Some things never change, whatever happens. Every Odù cast has <b>exactly 4 lines</b>: that rule is invariant.',
+   task:'Run it several times. The Odù change, but count the lines each time. Change the repeat to 8: does the rule still hold?'},
+  {yo:'Ìlọ́po-méjì', text:'Every Odù has a <b>dual</b>: swap every I for II. Ìwòrì’s dual is Òdí. In code, duality is true/false, 0/1, if/else.',
+   task:'Choose Ogbè instead of Ìwòrì. What is its dual? Try Ọ̀bàrà next.'},
+  {yo:'Ìfarahàn', text:'A simple rule repeated many times makes something new: one square and one turn, repeated 12 times, <b>emerges</b> as a flower.',
+   task:'Change 12 to 36 and 30° to 10°. What emerges now?'},
+  {yo:'Ìṣọ̀kan', text:'Small pieces <b>compose</b> into bigger ones. Two Odù side by side make one of the 256 Ọmọ Odù, just as blocks stack into a program.',
+   task:'Compose Ìwòrì with Òdí. Then compose three Odù in a row.'},
+  {yo:'Gbogbo-ẹ̀ẹ̀kan', text:'<b>Holism</b> looks at the whole. This program draws all 16 Odù at once, numbered 0 to 15 in binary (15 = Ogbè 1111, 0 = Ọ̀yẹ̀kú 0000).',
+   task:'Change the row break from 8 to 4. How does the whole picture change?'},
+  {yo:'Ìpínsí-wẹ́wẹ́', text:'<b>Reductionism</b> breaks a thing into its smallest parts. Here an Odù is read one line at a time: I or II.',
+   task:'Make it also say the Odù number after reading the lines. Hint: Ifá → Odù number.'},
+  {yo:'Àfarawé', text:'A <b>simulation</b> imitates the world. Random turns make a wandering path, the way a random cast picks an Odù.',
+   task:'Change the turn range to −30…30. Does the path wander less?'},
+  {yo:'Àìbáramu', dual:true, text:'<b>Anti-symmetry</b>: some things change when flipped. Ọ̀bàrà (I II II II) mirrored becomes Ọ̀kànràn (II II II I). Order matters.',
+   task:'Choose Ọ̀bàrà, draw it, move, then use “mirror the Odù” and draw again. Make one side of the square longer to break its symmetry.'},
+  {yo:'Ìyípadà', dual:true, text:'<b>Anti-invariance</b> is change: variables and state. The rule (4 lines) stays, but the Odù in each step varies.',
+   task:'Make a variable “steps”. Move by “steps”, then change “steps” by 20 inside the repeat. Watch the gaps grow.'},
+  {yo:'Ju méjì lọ', dual:true, text:'<b>Anti-duality</b> goes beyond two choices. One line has 2 options, but four lines give <b>16</b> options: a many-way choice.',
+   task:'Use “choose Odù number” with “pick random 0 to 15” in place of “choose Ìwòrì”. How many different results can appear?'},
+  {yo:'Ìtọpa-padà', dual:true, text:'<b>Anti-emergence</b> traces a pattern back to its cause. Which block made the petals? Debugging is tracing back.',
+   task:'Remove the inner “turn right 30”. What happens? Put it back and remove one side of the square instead.'},
+  {yo:'Ìtúpalẹ̀', dual:true, text:'<b>Anti-composition</b> takes apart what was built. A 256-Odù splits back into its right and left Odù.',
+   task:'After drawing Ogbè Ọ̀yẹ̀kú, move far away and draw only the left half (Ọ̀yẹ̀kú) on its own.'},
+  {yo:'Apá kan', dual:true, text:'<b>Anti-holism</b> focuses on one part. Instead of all 16, pick out a single Odù and study it.',
+   task:'Change repeat 16 to repeat 1 and set n to 5 at the start. Which Odù is number 5?'},
+  {yo:'Ìkójọpọ̀', dual:true, text:'<b>Anti-reductionism</b> builds up from parts. Read four lines and you can build the whole Odù and its number.',
+   task:'Use “choose Odù number” with 8, then 4, then 2, then 1. Which single line does each one set?'},
+  {yo:'Òtítọ́', dual:true, text:'<b>Anti-simulation</b> is the exact, real thing: no randomness. The same program gives the same result every time.',
+   task:'Replace “pick random −90 to 90” with a fixed 45. Run it twice: is the drawing identical?'},
+];
+const lawOf = i => { const k = i % 8, s = SIDE[k]; return {c:s[0], name: i < 8 ? `${s[1]} (${s[0]})` : `Anti-${s[1].toLowerCase()}`, col:s[2], dual:i >= 8}; };
+const badge = (L, r=14) => `<svg width="${r*2+4}" height="${r*2+4}" viewBox="0 0 ${r*2+4} ${r*2+4}" aria-hidden="true">
+  <circle cx="${r+2}" cy="${r+2}" r="${r}" fill="${L.dual ? '#040810' : L.col}" stroke="${L.col}" stroke-width="1.8"/>
+  <text x="${r+2}" y="${r+2+r*.38}" text-anchor="middle" font-family="Noto Sans,sans-serif" font-weight="700" font-size="${r*1.05}" fill="${L.dual ? L.col : '#040810'}">${L.c}</text>
+  ${L.dual ? `<line x1="${r-3}" y1="${r+2-r*.6}" x2="${r+7}" y2="${r+2-r*.6}" stroke="${L.col}" stroke-width="1.6"/>` : ''}</svg>`;
+let lessonIdx = 0;
+try { lessonIdx = Math.min(15, Math.max(0, parseInt(localStorage.getItem('ifaScratchLesson') || '0', 10) || 0)); } catch(e) {}
+const fromHash = parseInt((location.hash.match(/lesson-(\d+)/) || [])[1], 10);
+if (fromHash >= 1 && fromHash <= 16) lessonIdx = fromHash - 1;
+function starterFor(i){ return STARTERS[i % 8](); }
+function loadLesson(i, fresh){
+  lessonIdx = i; try { localStorage.setItem('ifaScratchLesson', i); } catch(e) {}
+  let state = null;
+  if (!fresh) try { state = JSON.parse(localStorage.getItem('ifaScratch:' + i) || 'null'); } catch(e) {}
+  ws.clear(); Blockly.serialization.workspaces.load(state || starterFor(i), ws);
+  history.replaceState(null, '', '#lesson-' + (i+1));
+  renderLesson(); renderLessonList(); resetStage();
+}
+function renderLesson(){
+  const L = lawOf(lessonIdx), le = LESSONS[lessonIdx], odu = ODU[lessonIdx][0], pair = lessonIdx < 8 ? lessonIdx + 8 : lessonIdx - 8;
+  const card = document.getElementById('lessonCard');
+  card.style.setProperty('--lc', L.col);
+  card.innerHTML = `<h2>${T('Ẹ̀kọ́','Lesson')} ${lessonIdx+1} · ${L.dual ? T('Ìlòdì','Dual') : 'SIDECHRX'}</h2>
+    <div class="lesson-title">${badge(L)}<p>${L.name}</p></div>
+    <p class="lesson-meta">${le.yo} · Odù ${odu}${L.dual ? ` · ${T('ìlòdì','dual of')} ${lawOf(pair).name}` : ''}</p>
+    <p class="lesson-text">${le.text}</p>
+    <p class="challenge"><b>${T('Ìpèníjà','Challenge')}:</b> ${le.task}</p>
+    <div class="row"><button class="small" id="resetLesson">↺ ${T('Tún bẹ̀rẹ̀ ẹ̀kọ́','Reset lesson')}</button>
+      <button class="small" id="pairLesson">⇌ ${L.dual ? T('Lọ sí ìlànà','Go to principle') : T('Lọ sí ìlòdì','Go to dual')}</button></div>`;
+  document.getElementById('resetLesson').onclick = () => loadLesson(lessonIdx, true);
+  document.getElementById('pairLesson').onclick = () => loadLesson(pair);
+}
+function renderLessonList(){
+  const el = document.getElementById('lessons');
+  const btn = i => { const L = lawOf(i); return `<button data-i="${i}" aria-pressed="${i === lessonIdx}" title="${L.name}">${badge(L, 11)}<span>${i+1}</span></button>`; };
+  el.innerHTML = `<div class="grp">SIDECHRX · Ọ̀tún</div>${[0,1,2,3,4,5,6,7].map(btn).join('')}<div class="grp">${T('Ìlòdì','Duals')} · Òsì</div>${[8,9,10,11,12,13,14,15].map(btn).join('')}`;
+  el.querySelectorAll('button').forEach(b => b.onclick = () => loadLesson(+b.dataset.i));
+}
+function paintChrome(){
+  document.getElementById('lyo').setAttribute('aria-pressed', LANG === 'yo');
+  document.getElementById('len').setAttribute('aria-pressed', LANG === 'en');
+  document.documentElement.lang = LANG;
+}
+
+/* ================= Stage ================= */
+const cv = document.getElementById('stage'), ctx = cv.getContext('2d');
+const penCv = document.createElement('canvas'), pctx = penCv.getContext('2d');
+let DPR = 1;
+function sizeStage(){
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  for (const c of [cv, penCv]) { c.width = 480 * DPR; c.height = 360 * DPR; }
+  pctx.setTransform(DPR,0,0,DPR,0,0); ctx.setTransform(DPR,0,0,DPR,0,0);
+}
+sizeStage();
+const S = {x:0, y:0, dir:90, pen:false, colour:'#1d1d1d', size:3, odu:null, bubble:'', bubbleUntil:0};
+const sx = x => 240 + x, sy = y => 180 - y;
+function resetStage(){
+  Object.assign(S, {x:0, y:0, dir:90, pen:false, colour:'#1d1d1d', size:3, odu:null, bubble:'', bubbleUntil:0});
+  pctx.clearRect(0,0,480,360); log('');
+}
+function drawMarks(c, bits, x, y, col){
+  const rowH = 11, h = 8, gap = 9;
+  c.save(); c.strokeStyle = col; c.lineWidth = 3; c.lineCap = 'round';
+  [...bits].forEach((b, r) => { const yy = y - 20 + r * rowH;
+    [-gap, gap].forEach(cx => (b === '1' ? [0] : [-3, 3]).forEach(dx => { c.beginPath(); c.moveTo(x+cx+dx, yy); c.lineTo(x+cx+dx, yy+h); c.stroke(); })); });
+  c.restore();
+}
+function frame(){
+  ctx.clearRect(0,0,480,360);
+  ctx.fillStyle = '#f4f1e8'; ctx.fillRect(0,0,480,360);
+  ctx.strokeStyle = 'rgba(0,0,0,.05)'; ctx.lineWidth = 1;
+  for (let i = 0; i <= 480; i += 40){ ctx.beginPath(); ctx.moveTo(i,0); ctx.lineTo(i,360); ctx.stroke(); }
+  for (let j = 0; j <= 360; j += 40){ ctx.beginPath(); ctx.moveTo(0,j); ctx.lineTo(480,j); ctx.stroke(); }
+  ctx.drawImage(penCv, 0, 0, 480, 360);
+  // sprite: an Ọ̀pẹ̀ seed
+  const X = sx(S.x), Y = sy(S.y), a = (S.dir - 90) * Math.PI / 180;
+  ctx.save(); ctx.translate(X, Y); ctx.rotate(a);
+  ctx.fillStyle = 'rgba(0,0,0,.12)'; ctx.beginPath(); ctx.ellipse(2, 3, 17, 11, 0, 0, Math.PI*2); ctx.fill();
+  const g = ctx.createLinearGradient(0,-11,0,11); g.addColorStop(0,'#b0743a'); g.addColorStop(1,'#6b3f1a');
+  ctx.fillStyle = g; ctx.strokeStyle = '#3e230d'; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.ellipse(0, 0, 16, 10.5, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+  ctx.strokeStyle = 'rgba(255,230,190,.55)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(-10,0); ctx.lineTo(9,0); ctx.stroke();
+  ctx.fillStyle = '#fff3c4'; ctx.beginPath(); ctx.arc(11, 0, 2.6, 0, Math.PI*2); ctx.fill();
+  ctx.restore();
+  // speech bubble
+  if (S.bubble && (S.bubbleUntil === 0 || performance.now() < S.bubbleUntil)){
+    ctx.font = '600 13px Noto Sans, sans-serif';
+    const lines = wrap(String(S.bubble), 170), w = Math.max(...lines.map(l => ctx.measureText(l).width)) + 20, h = lines.length * 17 + 14;
+    let bx = Math.min(470 - w, Math.max(10, X + 14)), by = Math.max(8, Y - 26 - h);
+    ctx.fillStyle = '#fff'; ctx.strokeStyle = '#c9c3b3'; ctx.lineWidth = 1.5;
+    round(ctx, bx, by, w, h, 10); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(bx + 16, by + h); ctx.lineTo(X + 4, Y - 14); ctx.lineTo(bx + 30, by + h); ctx.fillStyle = '#fff'; ctx.fill();
+    ctx.fillStyle = '#1d1d1d'; ctx.textBaseline = 'top';
+    lines.forEach((l, i) => ctx.fillText(l, bx + 10, by + 8 + i * 17));
+  }
+  document.getElementById('oduNow').textContent = S.odu ? `${NAME[S.odu]} · ${[...S.odu].map(b => b === '1' ? 'I' : 'II').join(' ')}` : '—';
+  document.getElementById('xy').textContent = `x: ${Math.round(S.x)} · y: ${Math.round(S.y)} · ${Math.round(S.dir)}°`;
+  requestAnimationFrame(frame);
+}
+function wrap(t, maxW){ const words = t.split(' '), out = []; let cur = '';
+  words.forEach(w => { const test = cur ? cur + ' ' + w : w; if (ctx.measureText(test).width > maxW && cur){ out.push(cur); cur = w; } else cur = test; });
+  out.push(cur); return out.slice(0, 5); }
+function round(c, x, y, w, h, r){ c.beginPath(); c.moveTo(x+r,y); c.arcTo(x+w,y,x+w,y+h,r); c.arcTo(x+w,y+h,x,y+h,r); c.arcTo(x,y+h,x,y,r); c.arcTo(x,y,x+w,y,r); c.closePath(); }
+requestAnimationFrame(frame);
+
+/* ================= Runtime API ================= */
+let runId = 0;
+class Stopped extends Error {}
+function makeApi(id){
+  const alive = () => { if (id !== runId) throw new Stopped(); };
+  const sleep = ms => new Promise((res, rej) => { const t0 = performance.now();
+    const step = () => { if (id !== runId) return rej(new Stopped()); if (performance.now() - t0 >= ms) return res(); requestAnimationFrame(step); }; step(); });
+  const num = v => { const n = Number(v); return isFinite(n) ? n : 0; };
+  const line = (x1,y1,x2,y2) => { pctx.strokeStyle = S.colour; pctx.lineWidth = S.size; pctx.lineCap = 'round';
+    pctx.beginPath(); pctx.moveTo(sx(x1), sy(y1)); pctx.lineTo(sx(x2), sy(y2)); pctx.stroke(); };
+  const need = () => { if (!S.odu) S.odu = BYNUM(Math.floor(Math.random()*16)); };
+  return {
+    tick: async () => { alive(); await sleep(16); },
+    move: async n => { alive(); n = num(n); const a = (90 - S.dir) * Math.PI/180, nx = S.x + Math.cos(a)*n, ny = S.y + Math.sin(a)*n;
+      if (S.pen) line(S.x, S.y, nx, ny); S.x = nx; S.y = ny; await sleep(16); },
+    turn: async d => { alive(); S.dir = ((S.dir + num(d)) % 360 + 360) % 360; await sleep(16); },
+    goto: async (x, y) => { alive(); x = num(x); y = num(y); if (S.pen) line(S.x, S.y, x, y); S.x = x; S.y = y; await sleep(16); },
+    point: async d => { alive(); S.dir = ((num(d) % 360) + 360) % 360; await sleep(16); },
+    say: async (t, s) => { alive(); S.bubble = String(t); s = num(s); S.bubbleUntil = 0;
+      if (s > 0){ await sleep(s*1000); S.bubble = ''; } else await sleep(16); },
+    pen: async on => { alive(); S.pen = on; if (on){ pctx.fillStyle = S.colour; pctx.beginPath(); pctx.arc(sx(S.x), sy(S.y), S.size/2, 0, Math.PI*2); pctx.fill(); } },
+    colour: async c => { alive(); S.colour = c; },
+    size: async n => { alive(); S.size = Math.max(1, Math.min(40, num(n))); },
+    clear: async () => { alive(); pctx.clearRect(0,0,480,360); },
+    wait: async s => { alive(); await sleep(num(s)*1000); },
+    cast: async () => { alive(); const r = new Uint8Array(1); crypto.getRandomValues(r); S.odu = BYNUM(r[0] & 15); await sleep(120); },
+    choose: async b => { alive(); S.odu = b; await sleep(16); },
+    chooseNum: async n => { alive(); S.odu = BYNUM(n); await sleep(16); },
+    drawOdu: async () => { alive(); need(); drawMarks(pctx, S.odu, sx(S.x), sy(S.y) - 30, S.colour === '#1d1d1d' ? '#6b3f1a' : S.colour);
+      pctx.font = '600 11px Noto Serif, serif'; pctx.fillStyle = '#3e230d'; pctx.textAlign = 'center'; pctx.fillText(NAME[S.odu], sx(S.x), sy(S.y) - 56); await sleep(60); },
+    dual: async () => { alive(); need(); S.odu = [...S.odu].map(b => b === '1' ? '0' : '1').join(''); await sleep(16); },
+    mirror: async () => { alive(); need(); S.odu = [...S.odu].reverse().join(''); await sleep(16); },
+    name: () => S.odu ? NAME[S.odu] : '',
+    number: () => S.odu ? parseInt(S.odu, 2) : 0,
+    single: n => { need(); const i = Math.floor(num(n)) - 1; return i >= 0 && i < 4 && S.odu[i] === '1'; },
+    symmetric: () => { need(); return S.odu === [...S.odu].reverse().join(''); },
+    random: (a, b) => { a = num(a); b = num(b); if (a > b) [a, b] = [b, a];
+      return (Number.isInteger(a) && Number.isInteger(b)) ? a + Math.floor(Math.random() * (b - a + 1)) : a + Math.random() * (b - a); },
+  };
+}
+function log(m){ document.getElementById('log').textContent = m; }
+async function run(){
+  runId++; const id = runId; resetStage();
+  const G = javascript.javascriptGenerator;
+  G.init(ws);
+  const hats = ws.getTopBlocks(true).filter(b => b.type === 'ifa_start' && b.isEnabled());
+  if (!hats.length){ log(T('Fi “nígbà tí a bá tẹ ▶” sí òkè ètò rẹ.','Put a “when ▶ clicked” block at the top of your script.')); return; }
+  const bodies = hats.map(h => { const c = G.blockToCode(h); return Array.isArray(c) ? c[0] : c; });
+  const defs = G.finish('');
+  const src = `${defs}\nawait Promise.all([${bodies.map(b => `(async () => {\n${b}\n})()`).join(',\n')}]);`;
+  try {
+    const fn = new Function('api', `return (async () => {\n${src}\n})();`);
+    await fn(makeApi(id));
+  } catch(e){ if (!(e instanceof Stopped)) { log('⚠ ' + e.message); console.error(e); } }
+}
+document.getElementById('run').onclick = run;
+document.getElementById('stop').onclick = () => { runId++; S.bubble = ''; };
+document.getElementById('lyo').onclick = () => setLang('yo');
+document.getElementById('len').onclick = () => setLang('en');
+
+/* ================= Init ================= */
+if (window.Blockly){
+  setupGenerators(); paintChrome(); inject(null); loadLesson(lessonIdx);
+  window.addEventListener('resize', () => Blockly.svgResize(ws));
+}
+</script>
+<!-- Signed-in student (window.IFA_USER is added by the IFA Academy sign-in guard on the server) -->
+<div id="ifaWho" hidden style="position:fixed;right:12px;bottom:12px;z-index:60;align-items:center;gap:10px;flex-wrap:wrap;max-width:calc(100vw - 24px);background:rgba(10,18,32,.94);border:1px solid #1d2b40;border-radius:999px;padding:7px 14px;font:500 12.5px 'Noto Sans',system-ui,sans-serif;color:#9aa6b8;box-shadow:0 6px 24px rgba(0,0,0,.35)">
+  <span>🎓 <b id="ifaWhoName" style="color:#eef0f4;font-weight:600"></b></span>
+  <a id="ifaWhoAcc" href="/ifa-auth/account.php" style="color:#9aa6b8">Account</a>
+  <a id="ifaWhoOut" href="/ifa-auth/logout.php" style="color:#e9b949">Jáde · Sign out</a>
+</div>
+<script>
+(function () {
+  var u = window.IFA_USER; if (!u) return;
+  document.getElementById('ifaWhoName').textContent = u.name || u.username;
+  if (u.account) document.getElementById('ifaWhoAcc').href = u.account;
+  if (u.logout) document.getElementById('ifaWhoOut').href = u.logout;
+  var w = document.getElementById("ifaWho"); w.hidden = false; w.style.display = "flex";
+})();
+</script>
+</body>
+</html>

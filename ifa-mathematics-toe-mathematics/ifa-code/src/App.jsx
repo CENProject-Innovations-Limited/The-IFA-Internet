@@ -787,9 +787,10 @@ function IfaPLSection() {
             with a programming language on every branch: IfaScratch, IfaPython, IfaJava, IfaJavaScript and more.
             An environment for kids, teens and adults to learn and build PLs using Ifa and Orisa
             Approaches, in Yorùbá and English.{' '}
+            <em>Students only:</em> sign in with your IFA Academy of Polymaths (IfaLMS) details.{' '}
             <a href="https://ifainternet.org/ifa-mathematics-toe-mathematics/ifa-code/ifa-code-lab/"
                className="ifc-link">
-              Enter the IFA Code Lab →
+              Sign in &amp; enter the IFA Code Lab →
             </a>
           </div>
         </div>
