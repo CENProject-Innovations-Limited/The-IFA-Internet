@@ -1303,7 +1303,7 @@ const IFABOK_LIBRARY = [
   {
     id: 'ifabok-intro-kids-teen',
     title: 'Introduction to the IFA Body of Knowledge (IFABOK)',
-    yoruba: '',
+    yoruba: 'Ètò Ẹ̀kọ́ Odù Ifá Ìbẹ̀ẹ̀rẹ̀',
     edition: 'Kids & Teen Edition',
     author: 'Olorunosenkanti Abiodun Adedeji',
     publisher: 'CENProject',
