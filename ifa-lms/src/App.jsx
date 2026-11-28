@@ -1301,6 +1301,22 @@ const SEED_PROGRESS = {};
 // add an entry below. 'programs' lists who sees it: 'kids', 'adults', 'professionals'.
 const IFABOK_LIBRARY = [
   {
+    id: 'ifabok-intro-kids-teen',
+    title: 'Introduction to the IFA Body of Knowledge (IFABOK)',
+    yoruba: '',
+    edition: 'Kids & Teen Edition',
+    author: 'Olorunosenkanti Abiodun Adedeji',
+    publisher: 'CENProject',
+    pages: 47,
+    size: '1.9 MB',
+    ages: 'Ages 4+',
+    file: './ifabok/Introduction_to_IFABOK_Kids_Teen.pdf',
+    cover: './ifabok/Introduction_to_IFABOK_Kids_Teen_cover.jpg',
+    programs: ['kids', 'adults', 'professionals'],
+    color: '#8b5cf6',
+    desc: 'Start here! Courses 0–2 of the IFA Academy of Polymaths: the basics of IFA Coding, IFA Mathematics (binary, ASCII and logic gates in Yorùbá) and programming in Yorùbá — plus Ifá STEAM, the Ifá Periodic Table and nine IFA Projects including Ifarcadia and IfáLudo.',
+  },
+  {
     id: 'ifabok-v1-kids-teen',
     title: 'IFABOK V1.0 — Guide to the IFA Body of Knowledge',
     yoruba: 'Ètò Ẹ̀kọ́ Odù Ifá',
@@ -2075,7 +2091,7 @@ function StudentHome({ user, courses, completedMats, igaScores, setStudentView, 
         <button className="lib-banner" onClick={() => setStudentView('library')}>
           <span className="lib-banner__sym">▤</span>
           <span className="lib-banner__text">
-            <b>New in the IFABOK Library:</b> {IFABOK_LIBRARY[0].title.split(' — ')[0]} · {IFABOK_LIBRARY[0].yoruba}
+            <b>New in the IFABOK Library:</b> {IFABOK_LIBRARY[0].title.split(' — ')[0]}{IFABOK_LIBRARY[0].yoruba ? ' · ' + IFABOK_LIBRARY[0].yoruba : ''}
             <span className="lib-banner__sub">Read it here or download the PDF</span>
           </span>
           <span className="lib-banner__go">Open →</span>
@@ -2454,7 +2470,7 @@ function IfabokReader({ item, onBack }) {
         <button className="btn btn--ghost" onClick={onBack}>← Library</button>
         <div className="lib-reader__title">
           <div className="lib-reader__name">{item.title}</div>
-          <div className="lib-reader__yo">{item.yoruba} · {item.edition}</div>
+          <div className="lib-reader__yo">{item.yoruba ? item.yoruba + ' · ' : ''}{item.edition}</div>
         </div>
         <div className="lib-reader__actions">
           <a className="btn btn--ghost" href={item.file} target="_blank" rel="noopener">Open in new tab ↗</a>
@@ -2494,7 +2510,7 @@ function IfabokLibrary({ user, isAdmin }) {
               <div className="lib-card__body">
                 <div className="lib-card__edition">{m.edition}</div>
                 <h3 className="lib-card__title">{m.title}</h3>
-                <div className="lib-card__yo">{m.yoruba}</div>
+                {m.yoruba && <div className="lib-card__yo">{m.yoruba}</div>}
                 <p className="lib-card__desc">{m.desc}</p>
                 <div className="lib-card__meta">
                   <span>{m.author}</span><span>{m.publisher}</span><span>{m.pages} pages · PDF · {m.size}</span><span>{m.ages}</span>
