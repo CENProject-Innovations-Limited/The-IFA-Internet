@@ -1294,6 +1294,31 @@ const SEED_COURSES = [
 
 const SEED_PROGRESS = {};
 
+// ─── IFABOK LIBRARY ──────────────────────────────────────────────────────────
+// Reading materials for students. Files live in /ifa-lms/ifabok/, a folder that
+// only signed-in, approved IfaLMS accounts can open (see ifa-lms/ifabok/.htaccess).
+// To add a material: upload the PDF (and a cover image) to /ifa-lms/ifabok/ and
+// add an entry below. 'programs' lists who sees it: 'kids', 'adults', 'professionals'.
+const IFABOK_LIBRARY = [
+  {
+    id: 'ifabok-v1-kids-teen',
+    title: 'IFABOK V1.0 — Guide to the IFA Body of Knowledge',
+    yoruba: 'Ètò Ẹ̀kọ́ Odù Ifá',
+    edition: 'Kids & Teen Edition',
+    author: 'Olorunosenkanti Abiodun Adedeji',
+    publisher: 'CENProject',
+    pages: 48,
+    size: '1.7 MB',
+    ages: 'Ages 4+',
+    file: './ifabok/IFABOK_V1_Kids_Teen.pdf',
+    cover: './ifabok/IFABOK_V1_Kids_Teen_cover.jpg',
+    programs: ['kids', 'adults', 'professionals'],
+    color: '#f5c518',
+    desc: 'Science, Technology, Engineering, Arts and Mathematics through the 256 Odù Ifá — with Yorùbá STEAM terms, the IFA Internet platforms, quizzes and nine IfaProject builds.',
+  },
+];
+
+
 // ─── ANNOUNCEMENTS ────────────────────────────────────────────────────────────
 
 const ANNOUNCEMENTS = [
@@ -1311,6 +1336,7 @@ const PLATFORMS = [
   { label: 'IfaYor',             sym: 'Yor',  color: '#8b5cf6', href: 'https://ifainternet.org/ifa-yor/',                  desc: 'Yoruba language system' },
   { label: 'IfaNote',            sym: '✎',   color: '#f5c518', href: 'https://ifainternet.org/ifa-notebook/env-pro/',      desc: 'Math, notes & code' },
   { label: 'Ifa Lens',           sym: '🔬',  color: '#3b9eff', href: 'https://ifainternet.org/ifa-lens/playground/',       desc: 'Symbolic exploration' },
+  { label: 'IFA Code Lab',       sym: '</>', color: '#8b5cf6', href: 'https://ifainternet.org/ifa-mathematics-toe-mathematics/ifa-code/ifa-code-lab/', desc: 'IfaScratch, IfaPython & 16 PLs' },
   { label: 'Ifa Games',          sym: '⬡',   color: '#e9498a', href: 'https://www.playifagames.org/',                      desc: 'Interactive math problems' },
   { label: 'Ifa AI',             sym: 'AI',  color: '#14b8d4', href: 'https://www.ifainternet.org/ifai/',                  desc: 'Guided investigations' },
   { label: 'Ifa Computer',       sym: '⊡',   color: '#00c8a0', href: 'https://ifainternet.org/ifa-computing/kids/',        desc: 'Apps & sharing' },
@@ -1869,6 +1895,7 @@ function MobileStudentNav({ activeView, setStudentView, onLogout, user }) {
   const nav = [
     { id: 'home',    label: 'Home',    sym: '⌂' },
     { id: 'courses', label: 'Courses', sym: '◈' },
+    { id: 'library', label: 'Library', sym: '▤' },
     { id: 'iga',     label: 'IGA',     sym: '⬡' },
     { id: 'profile', label: 'Profile', sym: '◉' },
   ];
@@ -1901,6 +1928,7 @@ function MobileAdminNav({ activeView, setAdminView, onLogout, pendingCount }) {
     { id: 'overview',  label: 'Overview', sym: '◈' },
     { id: 'students',  label: 'Students', sym: '◯' },
     { id: 'courses',   label: 'Courses',  sym: '⬡' },
+    { id: 'library',   label: 'Library',  sym: '▤' },
     { id: 'analytics', label: 'Stats',    sym: '∿' },
     { id: 'settings',  label: 'Settings', sym: '⚙' },
   ];
@@ -1934,6 +1962,7 @@ function StudentSidebar({ activeView, setStudentView, user, onLogout }) {
   const nav = [
     { id: 'home',    label: 'Dashboard',   sym: '⌂' },
     { id: 'courses', label: 'My Courses',  sym: '◈' },
+    { id: 'library', label: 'IFABOK Library', sym: '▤' },
     { id: 'iga',     label: 'IGA Tracker', sym: '⬡' },
     { id: 'profile', label: 'Profile',     sym: '◉' },
   ];
@@ -2040,6 +2069,18 @@ function StudentHome({ user, courses, completedMats, igaScores, setStudentView, 
           <div className="s-home__pct-label">Overall</div>
         </div>
       </div>
+
+      {/* IFABOK Library */}
+      {IFABOK_LIBRARY.length > 0 && (
+        <button className="lib-banner" onClick={() => setStudentView('library')}>
+          <span className="lib-banner__sym">▤</span>
+          <span className="lib-banner__text">
+            <b>New in the IFABOK Library:</b> {IFABOK_LIBRARY[0].title.split(' — ')[0]} · {IFABOK_LIBRARY[0].yoruba}
+            <span className="lib-banner__sub">Read it here or download the PDF</span>
+          </span>
+          <span className="lib-banner__go">Open →</span>
+        </button>
+      )}
 
       {/* Continue Learning */}
       {enrolled.length > 0 && (
@@ -2389,6 +2430,9 @@ function StudentApp({ user, onLogout, courses, setCourses, progress, setProgress
             onComplete={markComplete}
             onBack={() => { setSelectedMaterialId(null); setStudentView('course'); }} />
         )}
+        {studentView === 'library' && (
+          <IfabokLibrary user={user} />
+        )}
         {studentView === 'iga' && (
           <IGATracker igaScores={igaScores} />
         )}
@@ -2397,6 +2441,88 @@ function StudentApp({ user, onLogout, courses, setCourses, progress, setProgress
         )}
       </main>
       <MobileStudentNav activeView={studentView} setStudentView={navTo} onLogout={onLogout} user={user} />
+    </div>
+  );
+}
+
+// ─── IFABOK LIBRARY (students and admins) ─────────────────────────────────────
+
+function IfabokReader({ item, onBack }) {
+  return (
+    <div className="lib-reader">
+      <div className="lib-reader__bar">
+        <button className="btn btn--ghost" onClick={onBack}>← Library</button>
+        <div className="lib-reader__title">
+          <div className="lib-reader__name">{item.title}</div>
+          <div className="lib-reader__yo">{item.yoruba} · {item.edition}</div>
+        </div>
+        <div className="lib-reader__actions">
+          <a className="btn btn--ghost" href={item.file} target="_blank" rel="noopener">Open in new tab ↗</a>
+          <a className="btn btn--primary" href={item.file} download>Download PDF</a>
+        </div>
+      </div>
+      <iframe className="lib-reader__frame" src={item.file + '#view=FitH'} title={item.title} />
+      <p className="lib-reader__hint">If the book does not show here (some phones cannot display PDFs inside a page), use <b>Open in new tab</b> or <b>Download PDF</b>.</p>
+    </div>
+  );
+}
+
+function IfabokLibrary({ user, isAdmin }) {
+  const [readingId, setReadingId] = useState(null);
+  const items = isAdmin ? IFABOK_LIBRARY : IFABOK_LIBRARY.filter(m => !m.programs || !user || !user.program || m.programs.includes(user.program));
+  const reading = items.find(m => m.id === readingId);
+  if (reading) return <IfabokReader item={reading} onBack={() => setReadingId(null)} />;
+
+  return (
+    <div className="lib">
+      <div className={isAdmin ? 'admin-page-header' : 's-courses__header'}>
+        <div>
+          <h2 className={isAdmin ? 'admin-page-title' : 's-page-title'}>IFABOK Library</h2>
+          <p className="lib__sub">Read and download IFA Body of Knowledge materials{isAdmin ? ' — this is what your students see.' : '.'}</p>
+        </div>
+      </div>
+
+      {items.length === 0 ? (
+        <div className="empty-state">No IFABOK materials for your programme yet.</div>
+      ) : (
+        <div className="lib__grid">
+          {items.map(m => (
+            <div key={m.id} className="lib-card" style={{ '--lib-color': m.color }}>
+              <button className="lib-card__cover" onClick={() => setReadingId(m.id)} aria-label={'Read ' + m.title}>
+                <img src={m.cover} alt="" loading="lazy" />
+              </button>
+              <div className="lib-card__body">
+                <div className="lib-card__edition">{m.edition}</div>
+                <h3 className="lib-card__title">{m.title}</h3>
+                <div className="lib-card__yo">{m.yoruba}</div>
+                <p className="lib-card__desc">{m.desc}</p>
+                <div className="lib-card__meta">
+                  <span>{m.author}</span><span>{m.publisher}</span><span>{m.pages} pages · PDF · {m.size}</span><span>{m.ages}</span>
+                </div>
+                <div className="lib-card__actions">
+                  <button className="btn btn--primary" onClick={() => setReadingId(m.id)}>Read now</button>
+                  <a className="btn btn--ghost" href={m.file} download>Download</a>
+                </div>
+                {isAdmin && (
+                  <div className="lib-card__admin">Visible to: {(m.programs || ['all']).map(p => p.charAt(0).toUpperCase() + p.slice(1)).join(', ')} · File: {m.file.replace('./', '/ifa-lms/')}</div>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {isAdmin && (
+        <div className="admin-panel lib__howto">
+          <h3 className="lib__howto-title">Adding more IFABOK materials</h3>
+          <ol>
+            <li>Upload the PDF and a cover image (JPG or PNG) to <code>public_html/ifa-lms/ifabok/</code> in cPanel File Manager.</li>
+            <li>Add an entry for it to <code>IFABOK_LIBRARY</code> near the top of <code>ifa-lms/src/App.jsx</code>, and choose which programmes see it.</li>
+            <li>Raise the <code>?v=</code> number for <code>App.jsx</code> in <code>ifa-lms/index.html</code> so browsers load the new list.</li>
+          </ol>
+          <p className="lib__howto-note">Files in that folder open only for signed-in, approved IfaLMS accounts (students, premium users and admins).</p>
+        </div>
+      )}
     </div>
   );
 }
@@ -2462,6 +2588,7 @@ function AdminSidebar({ activeView, setAdminView, onLogout, pendingCount }) {
     { id: 'overview',  label: 'Overview',  sym: '◈' },
     { id: 'students',  label: 'Students',  sym: '◯' },
     { id: 'courses',   label: 'Courses',   sym: '⬡' },
+    { id: 'library',   label: 'IFABOK Library', sym: '▤' },
     { id: 'analytics', label: 'Analytics', sym: '∿' },
     { id: 'settings',  label: 'Settings',  sym: '⚙' },
   ];
@@ -3394,6 +3521,7 @@ function AdminApp({ onLogout, users, setUsers, courses, setCourses, progress, se
         {adminView === 'overview'  && <AdminOverview users={users} courses={courses} />}
         {adminView === 'students'  && <AdminStudents users={users} setUsers={setUsers} courses={courses} progress={progress} setProgress={setProgress} saveAll={saveAll} />}
         {adminView === 'courses'   && <AdminCourses courses={courses} setCourses={setCourses} saveAll={saveAll} />}
+        {adminView === 'library'   && <IfabokLibrary isAdmin />}
         {adminView === 'analytics' && <AdminAnalytics users={users} courses={courses} progress={progress} />}
         {adminView === 'settings'  && <AdminSettings users={users} setUsers={setUsers} saveAll={saveAll} />}
       </main>

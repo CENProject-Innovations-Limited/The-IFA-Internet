@@ -50,5 +50,11 @@ const PROTECTED_AREAS = [
     'name'   => 'IfaNotebook Env Pro',
     'roles'  => ['student', 'premium', 'admin'],
     'bridge' => ['ifanote_pro_user'],
+  ],  // IfaLMS reading materials (the IFABOK Library). Built in to lib.php too,
+  // so it works even if your config.php does not list it.
+  '/ifa-lms/ifabok/' => [
+    'name'   => 'IFABOK Library (IfaLMS reading materials)',
+    'roles'  => ['student', 'premium', 'admin'],
+    'bridge' => [],
   ],
 ];

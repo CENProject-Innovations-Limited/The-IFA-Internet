@@ -1,0 +1,5 @@
+# IFABOK Library files (PDFs, cover images) are uploaded straight to the server
+# through cPanel and are protected by sign-in. Never commit them to this public repo.
+*
+!.gitignore
+!.htaccess

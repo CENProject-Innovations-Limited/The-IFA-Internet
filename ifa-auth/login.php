@@ -41,7 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $here = $area ? $area['prefix'] : '';
 $list = '';
-foreach (PROTECTED_AREAS as $prefix => $a) $list .= '<li class="' . ($prefix === $here ? 'here' : '') . '">' . h($a['name']) . '</li>';
+foreach (protected_areas() as $prefix => $a) $list .= '<li class="' . ($prefix === $here ? 'here' : '') . '">' . h($a['name']) . '</li>';
 
 $denied = isset($_GET['denied']) && $u;
 $body = '<div class="card">'
