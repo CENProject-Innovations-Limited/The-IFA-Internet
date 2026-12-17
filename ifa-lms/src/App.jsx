@@ -1311,6 +1311,7 @@ const PLATFORMS = [
   { label: 'IfaYor',             sym: 'Yor',  color: '#8b5cf6', href: 'https://ifainternet.org/ifa-yor/',                  desc: 'Yoruba language system' },
   { label: 'IfaNote',            sym: '✎',   color: '#f5c518', href: 'https://ifainternet.org/ifa-notebook/env-pro/',      desc: 'Math, notes & code' },
   { label: 'Ifa Lens',           sym: '🔬',  color: '#3b9eff', href: 'https://ifainternet.org/ifa-lens/playground/',       desc: 'Symbolic exploration' },
+  { label: 'IFA Code Lab',       sym: '</>', color: '#8b5cf6', href: 'https://ifainternet.org/ifa-mathematics-toe-mathematics/ifa-code/ifa-code-lab/', desc: 'IfaScratch, IfaPython & 16 PLs' },
   { label: 'Ifa Games',          sym: '⬡',   color: '#e9498a', href: 'https://www.playifagames.org/',                      desc: 'Interactive math problems' },
   { label: 'Ifa AI',             sym: 'AI',  color: '#14b8d4', href: 'https://www.ifainternet.org/ifai/',                  desc: 'Guided investigations' },
   { label: 'Ifa Computer',       sym: '⊡',   color: '#00c8a0', href: 'https://ifainternet.org/ifa-computing/kids/',        desc: 'Apps & sharing' },
