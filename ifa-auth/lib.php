@@ -133,8 +133,17 @@ function find_link(string $t): ?array {
 }
 
 /* ── Access rules ─────────────────────────────────────────────────── */
+/* Areas from config.php, plus built-in ones that ship with the site code.
+   A built-in area is used only if config.php does not already define it. */
+function protected_areas(): array {
+  $areas = PROTECTED_AREAS;
+  if (!isset($areas['/ifa-lms/ifabok/'])) {
+    $areas['/ifa-lms/ifabok/'] = ['name' => 'IFABOK Library (IfaLMS reading materials)', 'roles' => ['student', 'premium', 'admin'], 'bridge' => []];
+  }
+  return $areas;
+}
 function area_for(string $path): ?array {
-  foreach (PROTECTED_AREAS as $prefix => $area) {
+  foreach (protected_areas() as $prefix => $area) {
     if (str_starts_with($path, $prefix) || $path === rtrim($prefix, '/')) return $area + ['prefix' => $prefix];
   }
   return null;

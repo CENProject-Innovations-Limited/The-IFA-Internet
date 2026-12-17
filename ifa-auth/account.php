@@ -24,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   }
 }
 $areas = '';
-foreach (PROTECTED_AREAS as $prefix => $a) $areas .= '<li>' . (can_enter($u, $a) ? '<a href="' . h($prefix) . '">' . h($a['name']) . '</a>' : h($a['name']) . ' <span class="pill">no access</span>') . '</li>';
+foreach (protected_areas() as $prefix => $a) $areas .= '<li>' . (can_enter($u, $a) ? '<a href="' . h($prefix) . '">' . h($a['name']) . '</a>' : h($a['name']) . ' <span class="pill">no access</span>') . '</li>';
 page('Your account', '<div class="card"><span class="badge">Your account</span><h1>' . h($u['name'] ?: $u['username']) . '</h1>'
   . '<p class="muted">Username <b>' . h($u['username']) . '</b> · ' . h(ucfirst($u['role'])) . ' · <span class="pill ' . h($u['status']) . '">' . h($u['status']) . '</span></p>'
   . '<h2 style="margin-top:20px">Your spaces</h2><ul class="areas">' . $areas . '</ul></div>'

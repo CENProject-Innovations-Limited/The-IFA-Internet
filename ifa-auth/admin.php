@@ -137,7 +137,7 @@ $body .= '<div class="grid2" style="margin-top:22px">'
   . '<button type="submit">Add students and create welcome links</button></form></div></div>';
 
 $body .= '<div class="card"><h2>Protected pages</h2><ul class="areas">';
-foreach (PROTECTED_AREAS as $prefix => $a) $body .= '<li><a href="' . h($prefix) . '">' . h($a['name']) . '</a> · <span class="small">' . h(implode(', ', $a['roles'])) . '</span></li>';
+foreach (protected_areas() as $prefix => $a) $body .= '<li><a href="' . h($prefix) . '">' . h($a['name']) . '</a> · <span class="small">' . h(implode(', ', $a['roles'])) . '</span></li>';
 $body .= '</ul></div>';
 $body .= '<script>document.addEventListener("click",function(e){var b=e.target.closest("[data-copy]");if(!b)return;var el=document.getElementById(b.dataset.copy);var done=function(){b.textContent="Copied";setTimeout(function(){b.textContent=b.dataset.copy==="lall"?"Copy all":"Copy"},1500)};if(navigator.clipboard){navigator.clipboard.writeText(el.value).then(done,function(){el.select();document.execCommand("copy");done()})}else{el.select();document.execCommand("copy");done()}});</script>';
 page('Admin', $body, true);
