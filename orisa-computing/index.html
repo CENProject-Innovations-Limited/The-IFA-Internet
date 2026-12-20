@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Orisa Computing (ComputoN) · The Orisa Computer | The IFA Internet</title>
+<meta name="description" content="Orisa Computing (ComputoN), the Computer of Nothing: the Anergy-Based, Oyeku-Based Computer and Dual of the Ifa Computer. Odù Ẹẹ́rìndínlógún (Odù Òrìṣà), the 16 Orisa Matrix, 0 + 16D OrisaHex computing, and a working Orisa Calculator." />
+<meta name="keywords" content="Orisa Computing, Oosa Computer, ComputoN, Computer of Nothing, Anergy-Based Computer, Oyeku, Erindinlogun, Ẹẹ́rìndínlógún, Odù Òrìṣà, OrisaHex, hexadecimal, IfaBin, Orisa Calculator, Orisa Abacus, OrisaDeterminant, IFA Internet, CENProject" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://ifainternet.org/orisa-computing/" />
+<meta name="theme-color" content="#06080e" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://ifainternet.org/orisa-computing/" />
+<meta property="og:title" content="Orisa Computing (ComputoN) | The IFA Internet" />
+<meta property="og:description" content="The Orisa Computer: Non-Energy-Based Computing with Odù Ẹẹ́rìndínlógún, the 16 Orisa Matrix and OrisaHex." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#06080e; --bg-alt:#090d17; --card:#0c1220; --card2:#101828;
+  --border:rgba(255,255,255,.08); --border-md:rgba(255,255,255,.14);
+  --text:#e8ecf5; --muted:#8a9ab6; --dim:#5d6b85;
+  --orisa:#e9498a; --orisa-dim:rgba(233,73,138,.12); --gold:#f5c518; --gold-dim:rgba(245,197,24,.12);
+  --teal:#00d9b8; --blue:#4c8dff; --ire:#4cc38a; --ibi:#ff6b6b;
+  --r:12px; --r-lg:18px;
+  --mono:'JetBrains Mono',ui-monospace,monospace; --head:'Baloo 2',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 'Noto Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)}
+a:hover{color:#5ff0d8}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.15;margin:0}
+p{margin:0 0 .9em}
+code,.mono{font-family:var(--mono)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+section{padding:64px 0;border-top:1px solid var(--border)}
+.tag{display:inline-block;font:700 .72rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--orisa);margin-bottom:12px}
+.h2{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;margin-bottom:14px}
+.lead{color:var(--muted);font-size:1.05rem;max-width:760px}
+.btn{display:inline-flex;align-items:center;gap:.45em;padding:.62em 1.1em;border-radius:999px;border:1px solid var(--border-md);background:transparent;color:var(--text);font:700 .9rem/1 'Noto Sans',sans-serif;cursor:pointer;text-decoration:none;transition:.18s}
+.btn:hover{border-color:var(--orisa);color:var(--text)}
+.btn--orisa{background:var(--orisa);border-color:var(--orisa);color:#fff}
+.btn--orisa:hover{background:#ff5c9d;color:#fff}
+.btn--gold{border-color:rgba(245,197,24,.5);color:var(--gold)}
+.btn--sm{padding:.45em .85em;font-size:.8rem}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:22px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:600 .72rem/1 var(--mono);padding:.4em .65em;border-radius:999px;border:1px solid var(--border-md);color:var(--muted)}
+.note{font-size:.84rem;color:var(--dim)}
+.yo{color:var(--gold);font-weight:600}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(6,8,14,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:58px}
+.brand{font:800 1.05rem/1 var(--head);color:var(--text);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--orisa)}
+.nav__links{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.nav__links::-webkit-scrollbar{display:none}
+.nav__links a{color:var(--muted);text-decoration:none;font-size:.85rem;white-space:nowrap}
+.nav__links a:hover{color:var(--text)}
+
+/* hero */
+.hero{padding:76px 0 60px;border-top:0;background:radial-gradient(70% 90% at 85% 10%,rgba(233,73,138,.16),transparent 60%),radial-gradient(60% 70% at 0% 100%,rgba(245,197,24,.07),transparent 60%)}
+.hero__grid{display:grid;grid-template-columns:1.25fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.3rem,6vw,4rem);font-weight:800;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--orisa)}
+.hero__aka{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.hero__aka span{font-size:.8rem;padding:.35em .75em;border-radius:999px;background:var(--orisa-dim);color:#ffb3d1;border:1px solid rgba(233,73,138,.3)}
+.hero__cta{display:flex;flex-wrap:wrap;gap:10px}
+.hero__art{aspect-ratio:1;max-width:400px;width:100%;justify-self:center}
+
+/* basis */
+.basis{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch;margin-top:28px}
+.basis__card{border-radius:var(--r-lg);padding:24px;border:1px solid}
+.basis__card--orisa{background:linear-gradient(160deg,rgba(233,73,138,.13),var(--card) 60%);border-color:rgba(233,73,138,.35)}
+.basis__card--ifa{background:linear-gradient(160deg,rgba(245,197,24,.10),var(--card) 60%);border-color:rgba(245,197,24,.3)}
+.basis__glyph{font:800 3.4rem/1 var(--mono);margin-bottom:8px}
+.basis__card--orisa .basis__glyph{color:var(--orisa)}
+.basis__card--ifa .basis__glyph{color:var(--gold)}
+.basis__card h3{font-size:1.5rem;margin-bottom:4px}
+.basis__sub{font:700 .78rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.basis dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:.9rem}
+.basis dt{color:var(--dim)}
+.basis dd{margin:0}
+.basis__mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--muted);font:700 .75rem/1.2 var(--mono);text-align:center;letter-spacing:.1em}
+.basis__mid b{font-size:1.6rem;color:var(--text)}
+
+/* research */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0}
+.fact{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px}
+.fact b{display:block;font:800 1.7rem/1.1 var(--head);color:var(--orisa)}
+.fact span{font-size:.85rem;color:var(--muted)}
+.vs{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:8px}
+.vs th,.vs td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+.vs th{font:700 .74rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.vs td:first-child{color:var(--dim);white-space:nowrap}
+.tbl-scroll{overflow-x:auto;border:1px solid var(--border);border-radius:var(--r);background:var(--card)}
+
+/* cast lab */
+.lab{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;margin-top:26px}
+.mat{position:relative;border-radius:50%;aspect-ratio:1;max-width:460px;width:100%;margin:0 auto;
+  background:repeating-radial-gradient(circle at 50% 50%,#3a2a17 0 7px,#47331c 7px 13px);box-shadow:inset 0 0 0 10px #2c1f10,inset 0 0 60px rgba(0,0,0,.55),0 20px 50px rgba(0,0,0,.5)}
+.cowrie{position:absolute;width:15%;aspect-ratio:1/1.35;transform:translate(-50%,-50%) rotate(var(--rot));background:none;border:0;padding:0;cursor:pointer;transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.cowrie svg{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5))}
+.cowrie:hover{transform:translate(-50%,-50%) rotate(var(--rot)) scale(1.08)}
+.cowrie.toss{animation:toss .55s ease}
+@keyframes toss{0%{transform:translate(-50%,-150%) rotate(calc(var(--rot) + 200deg)) scale(.7);opacity:.2}100%{transform:translate(-50%,-50%) rotate(var(--rot));opacity:1}}
+.lab__btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.reading{display:flex;flex-direction:column;gap:12px}
+.reading__main{background:var(--card);border:1px solid rgba(233,73,138,.3);border-radius:var(--r-lg);padding:20px}
+.reading__count{font:800 3.6rem/1 var(--head);color:var(--orisa)}
+.reading__name{font:800 1.6rem/1.2 var(--head);margin:4px 0 2px}
+.reading__alt{color:var(--muted);font-size:.9rem}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.88rem;margin-top:12px}
+.kv span:nth-child(odd){color:var(--dim)}
+.kv span:nth-child(even){font-family:var(--mono)}
+.glyphs{font-family:var(--mono);letter-spacing:.08em;word-break:break-all}
+.glyphs .g1{color:var(--gold)}
+.glyphs .g0{color:var(--orisa)}
+.ibo{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ibo__out{font:800 1.05rem/1.2 var(--head)}
+.ire{color:var(--ire)} .ibi{color:var(--ibi)}
+
+/* 16x16 composite grid */
+.m16{display:grid;grid-template-columns:repeat(16,1fr);gap:2px;max-width:340px}
+.m16 i{aspect-ratio:1;background:rgba(255,255,255,.05);border-radius:2px}
+.m16 i.row,.m16 i.col{background:rgba(233,73,138,.22)}
+.m16 i.hit{background:var(--orisa);box-shadow:0 0 10px var(--orisa)}
+
+/* matrix table */
+.odu-table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:720px}
+.odu-table th,.odu-table td{padding:9px 12px;border-bottom:1px solid var(--border);text-align:left}
+.odu-table th{font:700 .72rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);position:sticky;top:0;background:var(--card2)}
+.odu-table td.n{font:800 1.05rem/1 var(--head);color:var(--orisa);text-align:center}
+.odu-table td.hx{font:700 1rem/1 var(--mono);color:var(--gold);text-align:center}
+.odu-table tr{cursor:pointer;transition:background .15s}
+.odu-table tbody tr:hover{background:rgba(255,255,255,.03)}
+.odu-table tr.on{background:var(--orisa-dim)}
+.bar{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--orisa),#ff9cc4);min-width:2px}
+.prob{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+
+/* hex */
+.hexline{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.hexd{width:52px;text-align:center;border:1px solid var(--border-md);border-radius:10px;padding:8px 0 6px;background:var(--card)}
+.hexd b{display:block;font:800 1.3rem/1 var(--mono);color:var(--gold)}
+.hexd small{font-size:.62rem;color:var(--muted);display:block;margin-top:4px;line-height:1.2}
+.hexd.zero b{color:var(--orisa)}
+.hexd.carry{border-color:var(--orisa);background:var(--orisa-dim)}
+
+/* calculator */
+.calc{margin-top:26px;background:var(--card);border:1px solid rgba(233,73,138,.3);border-radius:var(--r-lg);overflow:hidden}
+.calc__tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--border);background:var(--bg-alt)}
+.calc__tabs button{flex:1 0 auto;padding:14px 18px;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font:700 .88rem/1.2 'Noto Sans',sans-serif;cursor:pointer;white-space:nowrap}
+.calc__tabs button[aria-selected=true]{color:var(--text);border-bottom-color:var(--orisa)}
+.calc__panel{padding:22px}
+.calc__panel[hidden]{display:none}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font:700 .7rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+input[type=text],input[type=number],select{background:var(--bg);color:var(--text);border:1px solid var(--border-md);border-radius:10px;padding:.6em .75em;font:500 .95rem var(--mono);min-width:0}
+input[type=text].wide{width:min(420px,100%)}
+.out{margin-top:18px;display:grid;gap:10px}
+.out__row{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:10px 14px;border-radius:10px;background:var(--bg-alt);border:1px solid var(--border);align-items:center}
+.out__row>span:first-child{font:700 .72rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.out__row>span:last-child{font-family:var(--mono);word-break:break-word}
+.swatch{display:inline-block;width:46px;height:22px;border-radius:6px;vertical-align:middle;border:1px solid var(--border-md);margin-right:10px}
+.err{color:var(--ibi);font-size:.88rem;margin-top:10px}
+.toggle{display:inline-flex;border:1px solid var(--border-md);border-radius:999px;overflow:hidden}
+.toggle button{background:none;border:0;color:var(--muted);padding:.5em .9em;font:700 .78rem/1 'Noto Sans',sans-serif;cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--orisa);color:#fff}
+.mgrid{display:inline-grid;gap:6px;margin:14px 0;padding:10px 12px;border-left:2px solid var(--border-md);border-right:2px solid var(--border-md);border-radius:8px}
+.mgrid input{width:58px;text-align:center;padding:.5em .2em}
+.mres{display:inline-grid;gap:4px;font:600 .9rem var(--mono);padding:8px 10px;border-left:2px solid var(--border-md);border-right:2px solid var(--border-md);border-radius:8px}
+.mres span{min-width:40px;text-align:center}
+.verdict{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:12px;margin-top:6px;border:1px solid}
+.verdict--ire{background:rgba(76,195,138,.1);border-color:rgba(76,195,138,.4)}
+.verdict--ibi{background:rgba(255,107,107,.08);border-color:rgba(255,107,107,.4)}
+.verdict b{font:800 1.4rem/1 var(--head)}
+.presets{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+.preset{text-align:left;background:var(--bg-alt);border:1px solid var(--border);border-radius:12px;padding:12px 14px;color:var(--text);cursor:pointer;font:inherit;transition:.15s}
+.preset:hover{border-color:var(--orisa);transform:translateY(-2px)}
+.preset b{display:block;font-size:.88rem}
+.preset span{font-size:.76rem;color:var(--muted);line-height:1.4;display:block;margin-top:3px}
+
+/* dual tools */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;margin-top:18px}
+.duo>div{padding:20px 22px;background:var(--card)}
+.duo>div:first-child{border-right:1px solid var(--border);background:linear-gradient(160deg,rgba(233,73,138,.09),var(--card) 55%)}
+.duo>div:last-child{background:linear-gradient(160deg,rgba(245,197,24,.07),var(--card) 55%)}
+.duo__lbl{font:700 .7rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.duo>div:first-child .duo__lbl{color:var(--orisa)}
+.duo>div:last-child .duo__lbl{color:var(--gold)}
+.duo h4{font-size:1.2rem;margin-bottom:6px}
+.duo p{font-size:.9rem;color:var(--muted)}
+.soon{font:700 .66rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:.35em .6em;border-radius:999px;background:var(--orisa-dim);color:#ffb3d1;vertical-align:middle;margin-left:6px}
+.tools{display:grid;gap:18px}
+.tool h3{font-size:1.35rem;margin-bottom:2px}
+.tool__sub{color:var(--muted);font-size:.92rem}
+
+.sources{font-size:.88rem;color:var(--muted);columns:2;column-gap:30px}
+.sources li{margin-bottom:6px;break-inside:avoid}
+footer{padding:36px 0 50px;border-top:1px solid var(--border);color:var(--dim);font-size:.85rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+
+@media (max-width:960px){
+  .hero__grid,.lab,.grid2{grid-template-columns:minmax(0,1fr)}
+  .hero__art{max-width:300px;order:-1}
+  .basis{grid-template-columns:1fr}
+  .basis__mid{flex-direction:row}
+  .facts{grid-template-columns:1fr 1fr}
+  .presets{grid-template-columns:1fr 1fr}
+  .grid3{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  section{padding:48px 0}
+  .wrap{padding:0 16px}
+  .duo{grid-template-columns:1fr}
+  .duo>div:first-child{border-right:0;border-bottom:1px solid var(--border)}
+  .out__row{grid-template-columns:1fr;gap:4px}
+  .calc__panel{padding:16px}
+  .sources{columns:1}
+  .mgrid input{width:48px}
+  .presets{grid-template-columns:1fr}
+  .nav__links{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="https://ifainternet.org/">The IFA Internet · <span>Orisa Computing</span></a>
+    <div class="nav__links">
+      <a href="#basis">OrisaBasis</a>
+      <a href="#orisa-computer">The Orisa Computer</a>
+      <a href="#matrix">16 Orisa Matrix</a>
+      <a href="#hex">OrisaHex</a>
+      <a href="#calculator">Orisa Calculator</a>
+      <a href="#tools">Duals</a>
+      <a href="https://ifainternet.org/ifa-computing/">Ifa Computing ↗</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────────────────── -->
+<header class="hero">
+  <div class="wrap hero__grid">
+    <div>
+      <div class="tag">The IFA Internet · Ẹ̀rọ Òrìṣà</div>
+      <h1>Orisa Computing:<br><em>ComputoN</em>, the Computer of Nothing</h1>
+      <div class="hero__aka" aria-label="Also known as">
+        <span>The Orisa Computer</span><span>Oosa Computer</span><span>Anergy-Based Computer</span><span>Oyeku-Based Computer</span><span>Dual of the Ifa Computer</span>
+      </div>
+      <p class="lead">The Ifa Computer (ComputoE) is the Ogbe-Based, Energy-Based Computer. Its Dual is the Orisa Computer: the Oyeku-Based, Anergy-Based Computer that starts from <b>nothing</b>, the IfaCircle (0), and computes with the sixteen cowries of <span class="yo">Odù Ẹẹ́rìndínlógún</span> (Odù Òrìṣà).</p>
+      <div class="hero__cta">
+        <a class="btn btn--orisa" href="#calculator">Open the Orisa Calculator</a>
+        <a class="btn" href="#orisa-computer">Cast the cowries</a>
+        <a class="btn btn--gold" href="https://ifainternet.org/ifa-computing/">Ifa Computing ↗</a>
+      </div>
+    </div>
+    <svg class="hero__art" viewBox="0 0 400 400" role="img" aria-label="Sixteen cowries around an empty IfaCircle">
+      <defs>
+        <radialGradient id="hg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#e9498a" stop-opacity=".28"/><stop offset="1" stop-color="#e9498a" stop-opacity="0"/></radialGradient>
+        <g id="hc"><ellipse rx="13" ry="18" fill="#f3e6cc" stroke="#c9b28a" stroke-width="1.5"/><path d="M0-13 C-3-5 -3 5 0 13 C3 5 3-5 0-13Z" fill="#3a2a1a"/></g>
+        <g id="hb"><ellipse rx="13" ry="18" fill="#efe0c2" stroke="#c9b28a" stroke-width="1.5"/><ellipse rx="8" ry="11" fill="#e2cfa8" opacity=".7"/></g>
+      </defs>
+      <circle cx="200" cy="200" r="190" fill="url(#hg)"/>
+      <circle cx="200" cy="200" r="150" fill="none" stroke="rgba(233,73,138,.35)" stroke-dasharray="3 7"/>
+      <circle cx="200" cy="200" r="62" fill="none" stroke="#e9498a" stroke-width="8"/>
+      <text x="200" y="214" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="40" fill="#e9498a">0</text>
+      <text x="200" y="300" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" fill="#8a9ab6" letter-spacing="2">0 + 16D</text>
+      <g id="heroCowries"></g>
+    </svg>
+  </div>
+</header>
+
+<!-- ── BASIS ─────────────────────────────────────────────── -->
+<section id="basis">
+  <div class="wrap">
+    <div class="tag">OrisaBasis · IfaBasis</div>
+    <h2 class="h2">Two computers, one Dual pair</h2>
+    <p class="lead">Every IFA computer stands on a Basis, the first state everything else is built from. Ifá builds on <b>Ogbe</b> (Energy). Its Dual, the Orisa Computer, builds on <b>Oyeku</b> (Anergy, Non-Energy): the empty state, nothing, from which the sixteen Odù Òrìṣà are counted.</p>
+    <div class="basis">
+      <div class="basis__card basis__card--orisa">
+        <div class="basis__glyph" aria-hidden="true">O</div>
+        <h3>OrisaBasis · Oyeku</h3>
+        <div class="basis__sub">Anergy · Non-Energy · IfaCircle (0)</div>
+        <dl>
+          <dt>Computer</dt><dd>Orisa Computer (ComputoN), the Computer of Nothing</dd>
+          <dt>System</dt><dd>Odù Ẹẹ́rìndínlógún (Odù Òrìṣà), the 16 Orisa Matrix</dd>
+          <dt>Dimensions</dt><dd><b>0 + 16D</b>: nothing, then 16 dimensions</dd>
+          <dt>Number code</dt><dd><b>OrisaHex</b>, OrisaHexadecimal Computing (base 16)</dd>
+          <dt>Board</dt><dd>Àtẹ Òrìṣà (OrisaBoard), the woven mat</dd>
+          <dt>Objects</dt><dd>16 of 17 cowries (owó ẹyọ)</dd>
+        </dl>
+      </div>
+      <div class="basis__mid" aria-hidden="true"><b>⟷</b>DUAL</div>
+      <div class="basis__card basis__card--ifa">
+        <div class="basis__glyph" aria-hidden="true">|</div>
+        <h3>IfaBasis · Ogbe</h3>
+        <div class="basis__sub">Energy · IfaLine (1)</div>
+        <dl>
+          <dt>Computer</dt><dd>Ifa Computer (ComputoE), the Computer for Everything</dd>
+          <dt>System</dt><dd>Odù Ifá, the 256 Odù</dd>
+          <dt>Dimensions</dt><dd><b>256D</b>: 16 × 16 Odù</dd>
+          <dt>Number code</dt><dd><b>IfaBin</b>, IfaBinary Computing (base 2)</dd>
+          <dt>Board</dt><dd>Ọpọ́n Ifá (IfaBoard), the carved tray</dd>
+          <dt>Objects</dt><dd>Ọ̀pẹ̀lẹ̀ chain or 16 ikin palm nuts</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── THE ORISA COMPUTER (research + interactive cast) ──────── -->
+<section id="orisa-computer">
+  <div class="wrap">
+    <div class="tag">Interactive · Odù Ẹẹ́rìndínlógún (Odù Òrìṣà)</div>
+    <h2 class="h2">The Orisa Computer: Non-Energy-Based Computing</h2>
+    <p class="lead"><span class="yo">Ẹẹ́rìndínlógún</span> comes from <i>owó mẹ́rìndínlógún</i>, "sixteen cowries." It is the divination system of the Òrìṣà priesthood, the Elérìndínlógún (Olórìṣà, Oǹdáàṣà). Ifá uses the Ọpọ́n Ifá and the 256 Odù Ifá. The Òrìṣà priests use the woven Àtẹ Òrìṣà and the sixteen cowries.</p>
+
+    <div class="facts">
+      <div class="fact"><b>17 → 16</b><span>A set has 17 cowries; only 16 are thrown.</span></div>
+      <div class="fact"><b>0 – 16</b><span>The reading is the <i>count</i> of cowries that land mouth-up: 17 outcomes.</span></div>
+      <div class="fact"><b>16 × 16</b><span>A second cast gives a composite reading: 256 combinations, like Ifá.</span></div>
+      <div class="fact"><b>Ìránṣẹ́ Ṣàngó</b><span>"Ṣàngó's servant": used principally by worshippers of Ṣàngó, and by priests of Ọ̀ṣun, Yemọja, Ọbàtálá and other Òrìṣà.</span></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3 style="font-size:1.2rem;margin-bottom:8px">How a cast works</h3>
+        <p style="font-size:.93rem;color:var(--muted)">The diviner casts sixteen cowries (owó ẹyọ) on the Àtẹ Òrìṣà and counts how many land <b>mouth-up</b>, the toothed "open" face. One open gives Ọ̀kànràn, two give Èjìòkò, and so on up to sixteen. Many priests grind open the back of each shell so both faces are clear. Conventions differ: most Candomblé houses read the natural opening face-up as open, Candomblé Ketu reads the reverse.</p>
+        <p style="font-size:.93rem;color:var(--muted);margin:0"><b>Ìbò</b> answers yes or no: the client holds an <i>ire</i> marker (usually a cowry) and an <i>ibi</i> marker (often a small bone) in closed hands, and further casts decide which hand to open. <span class="ire">Ire</span> means the good fortune is likely to come; <span class="ibi">Ibi</span> means it comes only after the proper spiritual work. Each Odù prescribes ẹbọ (offerings) such as food, gin, kola nut, cocks, pigeons or money, often for Èṣù, Ṣàngó, Ògún, Orí, the Ìyàmi or Olókun.</p>
+      </div>
+      <div class="card">
+        <h3 style="font-size:1.2rem;margin-bottom:8px">Ẹẹ́rìndínlógún and Ifá</h3>
+        <div class="tbl-scroll" style="border:0;background:none">
+        <table class="vs">
+          <thead><tr><th></th><th>Ifá</th><th>Ẹẹ́rìndínlógún</th></tr></thead>
+          <tbody>
+            <tr><td>Priest</td><td>Babaláwo, Ìyánífá (Ọ̀rúnmìlà)</td><td>Olórìṣà (Ṣàngó, Ọ̀ṣun, Yemọja, Ọbàtálá…)</td></tr>
+            <tr><td>Tool</td><td>Ọ̀pẹ̀lẹ̀ chain, 16 ikin</td><td>16 of 17 cowries</td></tr>
+            <tr><td>One cast</td><td>A <b>pattern</b> of 8 marks (order matters)</td><td>A <b>count</b> of open shells (order doesn't)</td></tr>
+            <tr><td>Full reading</td><td>256 Odù Ifá</td><td>Two casts: 16 × 16 = 256</td></tr>
+            <tr><td>Diaspora</td><td>Ifá (Cuba, Brazil, USA…)</td><td>Dilogún (Cuba, Puerto Rico, Dominican Republic), jogo de búzios (Brazil)</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="lab" id="cast-lab">
+      <div>
+        <div class="mat" id="mat" aria-label="Àtẹ Òrìṣà: tap a cowrie to turn it"></div>
+        <div class="lab__btns">
+          <button class="btn btn--orisa" id="btnCast">Ṣẹ́ owó · Cast</button>
+          <button class="btn" id="btnCast2">Cast twice (16 × 16)</button>
+          <button class="btn btn--sm" id="btnAllOpen">All open</button>
+          <button class="btn btn--sm" id="btnAllClosed">All closed (0)</button>
+        </div>
+        <p class="note" style="text-align:center;margin-top:10px">Tap a cowrie to turn it. Mouth-up is open; back-up is closed.</p>
+      </div>
+      <div class="reading" aria-live="polite">
+        <div class="reading__main">
+          <div class="note">Open cowries</div>
+          <div class="reading__count" id="rdCount">0</div>
+          <div class="reading__name" id="rdName">Òpìrá</div>
+          <div class="reading__alt" id="rdAlt"></div>
+          <div class="kv">
+            <span>OrisaHex digit</span><span id="rdHex"></span>
+            <span>Dimension</span><span id="rdDim"></span>
+            <span>Chance (fair cast)</span><span id="rdProb"></span>
+            <span>16-cowrie word</span><span id="rdWord"></span>
+            <span>As IfaBin</span><span class="glyphs" id="rdBin"></span>
+          </div>
+        </div>
+        <div class="card" id="composite" hidden>
+          <div class="note" style="margin-bottom:8px">Composite reading (row = 1st cast, column = 2nd cast)</div>
+          <div style="font:800 1.15rem/1.3 var(--head);margin-bottom:10px" id="compName"></div>
+          <div class="m16" id="m16" aria-hidden="true"></div>
+          <p class="note" id="compNote" style="margin:10px 0 0"></p>
+        </div>
+        <div class="card">
+          <div class="ibo">
+            <button class="btn btn--sm" id="btnIbo">Ìbò · Ire or Ibi?</button>
+            <span class="ibo__out" id="iboOut">Ask a yes / no question, then draw.</span>
+          </div>
+          <p class="note" style="margin:10px 0 0">Ìbò is the Orisa Computer's determinant step: it resolves a reading to one answer, Ire or Ibi, just as the <a href="#calculator">OrisaDeterminant</a> resolves a matrix to det ≠ 0 or det = 0. This demo draws at random; it is a teaching model, not a divination.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 16 ORISA MATRIX ──────────────────────────────────── -->
+<section id="matrix">
+  <div class="wrap">
+    <div class="tag">The 16 Orisa Matrix System</div>
+    <h2 class="h2">Ẹẹ́rìndínlógún: 0 + 16 Odù Òrìṣà</h2>
+    <p class="lead">The cast has seventeen outcomes: <b>0</b>, Òpìrá (all closed, the Oyeku state, nothing), plus the <b>16</b> Odù Òrìṣà. Tap a row to lay that Odù on the mat above. The chance column shows how often each count comes up if every cowrie had an even chance of landing open.</p>
+    <div class="tbl-scroll" style="margin-top:22px">
+      <table class="odu-table" id="oduTable">
+        <thead><tr><th style="text-align:center">Open</th><th>Yorùbá (Nigeria)</th><th>Lucumí (Cuba)</th><th style="text-align:center">OrisaHex</th><th>Ways of 65,536</th><th>Chance</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:12px">Yorùbá spellings follow a Yorùbá-language academic source with standard tone marks; Odù 14–16 also have the names Òòṣàoko, Ìrẹ̀tẹ̀ and Ayépé there. Lucumí spellings are the common Cuban forms; Brazilian names, especially for 13–16, differ from house to house. Many lineages keep Odù 13–16 and the closed cast for senior priests. One cowrie does not really land open exactly half the time, so real odds differ: a good experiment for a classroom.</p>
+    <div class="grid3" style="margin-top:22px">
+      <div class="card"><b class="yo">Èjìogbè (8)</b><p style="font-size:.9rem;color:var(--muted);margin:6px 0 0">The most common count: 12,870 of the 65,536 ways, about 1 cast in 5. Note that in Ifá, Èjìogbè is the Odù with all single marks; in Ẹẹ́rìndínlógún it is the cast with 8 cowries open.</p></div>
+      <div class="card"><b class="yo">Order doesn't matter</b><p style="font-size:.9rem;color:var(--muted);margin:6px 0 0">Ifá reads a <i>pattern</i> (which marks are single or double), so its 256 Odù are all equally likely. Ẹẹ́rìndínlógún reads a <i>count</i>, so the middle Odù appear often and the end Odù are very rare: the binomial distribution.</p></div>
+      <div class="card"><b class="yo">Senior Odù are rare</b><p style="font-size:.9rem;color:var(--muted);margin:6px 0 0">Òpìrá (0) and Mẹ́rìndínlógún (16) each have just 1 way in 65,536. The rarity of 13–16 fits their senior status in the tradition.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ORISAHEX ──────────────────────────────────────────── -->
+<section id="hex">
+  <div class="wrap">
+    <div class="tag">OrisaHex · OrisaHexadecimal Computing</div>
+    <h2 class="h2">0 + 16D: the African origin of hexadecimal computing</h2>
+    <div class="grid2">
+      <div>
+        <p class="lead" style="margin-bottom:14px">Modern computers write numbers in <b>hexadecimal</b>, base 16, with the sixteen digits 0–9 and A–F. Colours (<code>#E9498A</code>), memory addresses and Unicode letters (<code>Ọ</code> is <code>U+1ECC</code>) are all written in hex.</p>
+        <p style="color:var(--muted)">Ẹẹ́rìndínlógún counts in exactly this shape: a <b>zero</b> (Òpìrá, the Oyeku state) plus <b>sixteen</b> named Odù. The IFA Internet calls this <b>0 + 16D</b> (sixteen dimensions) and reads it as an African origin of hexadecimal computing: <b>OrisaHex</b>. Odù 0–15 are the sixteen hex digits. The sixteenth, Mẹ́rìndínlógún, completes the round and carries: in hex, 16 is written <code>10</code>.</p>
+        <p style="color:var(--muted)">OrisaHex and IfaBin are Duals. One OrisaHex digit holds exactly four IfaBin marks (2 × 2 × 2 × 2 = 16), which is one leg of an Odù Ifá. Two OrisaHex digits make one Odù Ifá, an IfaByte (Èjìodù): 16 × 16 = 256.</p>
+        <p style="margin:0"><b>Learn hexadecimal:</b> <a href="https://learn.sparkfun.com/tutorials/hexadecimal/introduction" target="_blank" rel="noopener">SparkFun: Hexadecimal</a> · <a href="https://www.thenational.academy/pupils/lessons/hexadecimal/video" target="_blank" rel="noopener">Oak National Academy lesson</a> · <a href="https://en.wikipedia.org/wiki/Hexadecimal" target="_blank" rel="noopener">Wikipedia</a></p>
+      </div>
+      <div class="card">
+        <div class="note" style="margin-bottom:6px">The sixteen OrisaHex digits</div>
+        <div class="hexline" id="hexDigits" style="margin-top:6px"></div>
+        <div class="note">Then Mẹ́rìndínlógún (16) = <code>10</code>: one full round of sixteen, carried to the next place.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ORISA CALCULATOR ──────────────────────────────────── -->
+<section id="calculator">
+  <div class="wrap">
+    <div class="tag">Functional · Orisa Calculator</div>
+    <h2 class="h2">The Orisa Calculator: Ẹẹ́rìndínlógún Matrix Computations</h2>
+    <p class="lead">A working Orisa Computer for every field and discipline. Convert between decimal, OrisaHex and IfaBin; do arithmetic in OrisaHex or in the 17-state OrisaField; and compute matrices and their <b>OrisaDeterminant</b>. Pick a field below to load an example.</p>
+
+    <div class="calc">
+      <div class="calc__tabs" role="tablist">
+        <button role="tab" id="t-conv" aria-selected="true" aria-controls="p-conv">OrisaHex ↔ IfaBin</button>
+        <button role="tab" id="t-arith" aria-selected="false" aria-controls="p-arith">Orisa Arithmetic</button>
+        <button role="tab" id="t-mat" aria-selected="false" aria-controls="p-mat">Orisa Matrix &amp; OrisaDeterminant</button>
+      </div>
+
+      <div class="calc__panel" id="p-conv" role="tabpanel" aria-labelledby="t-conv">
+        <div class="row">
+          <div class="field" style="flex:1">
+            <label for="convIn">Number, hex or text</label>
+            <input type="text" class="wide" id="convIn" value="255" autocomplete="off" spellcheck="false" />
+          </div>
+          <div class="field">
+            <label for="convMode">Read input as</label>
+            <select id="convMode"><option value="auto">Auto</option><option value="dec">Decimal</option><option value="hex">OrisaHex</option><option value="bin">IfaBin</option><option value="text">Text (Unicode)</option></select>
+          </div>
+        </div>
+        <p class="note" style="margin:8px 0 0">Examples: <code>2026</code>, <code>0xE9498A</code> (a colour), <code>1011</code> as IfaBin, or text like <code>Ọ̀rìṣà</code>.</p>
+        <div class="out" id="convOut"></div>
+      </div>
+
+      <div class="calc__panel" id="p-arith" role="tabpanel" aria-labelledby="t-arith" hidden>
+        <div class="row" style="margin-bottom:12px">
+          <span class="toggle" role="group" aria-label="Number system">
+            <button id="mHex" aria-pressed="true">OrisaHex (base 16)</button>
+            <button id="mField" aria-pressed="false">OrisaField (0–16, mod 17)</button>
+          </span>
+        </div>
+        <div class="row">
+          <div class="field"><label for="aIn">A</label><input type="text" id="aIn" value="7D0" size="10" autocomplete="off" spellcheck="false" /></div>
+          <div class="field"><label for="opIn">Operation</label>
+            <select id="opIn"><option value="+">+ add</option><option value="-">− subtract</option><option value="*">× multiply</option><option value="/">÷ divide</option><option value="%">mod</option></select></div>
+          <div class="field"><label for="bIn">B</label><input type="text" id="bIn" value="3E8" size="10" autocomplete="off" spellcheck="false" /></div>
+        </div>
+        <p class="note" id="arithHelp" style="margin:8px 0 0">Type OrisaHex numbers (0–9, A–F). Negative results are shown with a minus sign.</p>
+        <div class="out" id="arithOut"></div>
+      </div>
+
+      <div class="calc__panel" id="p-mat" role="tabpanel" aria-labelledby="t-mat" hidden>
+        <div class="row">
+          <div class="field"><label for="mSize">Size</label><select id="mSize"><option>2</option><option selected>3</option><option>4</option></select></div>
+          <div class="field"><label for="mMode">Arithmetic</label><select id="mMode"><option value="int">Whole numbers</option><option value="f17">OrisaField (mod 17)</option></select></div>
+          <button class="btn btn--sm" id="mCast">Fill by casting cowries</button>
+          <button class="btn btn--sm" id="mClear">Clear</button>
+        </div>
+        <p class="note" style="margin:8px 0 0">Each entry is an Odù Òrìṣà value, 0 (Òpìrá) to 16 (Mẹ́rìndínlógún). In OrisaField mode every number is read mod 17, so every non-zero entry has an inverse.</p>
+        <div id="mGrid" class="mgrid" aria-label="Matrix entries"></div>
+        <div class="out" id="matOut"></div>
+      </div>
+    </div>
+
+    <h3 style="font-size:1.15rem;margin-top:30px">Every field and discipline</h3>
+    <div class="presets" id="presets"></div>
+  </div>
+</section>
+
+<!-- ── DUAL TOOLS ───────────────────────────────────────── -->
+<section id="tools">
+  <div class="wrap">
+    <div class="tag">Orisa ⟷ Ifa · The Dual tools</div>
+    <h2 class="h2">Orisa tools and their Ifa Duals</h2>
+    <p class="lead">Every Orisa tool has an Ifa Dual. The Orisa side counts with cowries on the Àtẹ Òrìṣà (OrisaBasis, OrisaHex); the Ifa side marks Odù on the Ọpọ́n Ifá (IfaBasis, IfaBin).</p>
+    <div class="tools">
+      <div class="tool">
+        <h3>Calculator and Abacus</h3>
+        <div class="tool__sub">Àtẹ Òrìṣà Ìṣirò (Àtẹrìṣàṣirò) ⟷ Ọpọ́n Ifá Ìṣirò (Ọpọ́nfáṣirò)</div>
+        <div class="duo">
+          <div><div class="duo__lbl">Orisa</div><h4>Orisa Calculator &amp; Orisa Abacus</h4><p>The <a href="#calculator">Orisa Calculator</a> on this page computes in OrisaHex and the 17-state OrisaField. The Orisa Abacus (Orisabacus) counts with Òrìṣà objects (owó ẹyọ, ẹ̀rọ̀ owó, obì, orógbó, ajé) on the round and square Àtẹ.</p><a class="btn btn--sm" href="https://ifainternet.org/ifa-computing/kids/abacus/#orisa">Try the Orisa Abacus ↗</a></div>
+          <div><div class="duo__lbl">Ifa</div><h4>Ifa Calculator &amp; Ifa Abacus</h4><p>The Ifa Abacus (Ifabacus) turns the carved Ọpọ́n Ifá into a counting board where Odù marks, palm nuts, kola nuts and cowries teach maths and computing in IfaBin.</p><a class="btn btn--sm btn--gold" href="https://ifainternet.org/ifa-computing/kids/abacus/">Open the Ifa Abacus ↗</a></div>
+        </div>
+      </div>
+      <div class="tool">
+        <h3>Notebook</h3>
+        <div class="tool__sub">OrisaNote ⟷ IfaNote</div>
+        <div class="duo">
+          <div><div class="duo__lbl">Orisa</div><h4>OrisaNote <span class="soon">Coming soon</span></h4><p>The Orisa notebook computer: notes, OrisaHex and Orisa Matrix computation cells built on Ẹẹ́rìndínlógún.</p></div>
+          <div><div class="duo__lbl">Ifa</div><h4>IfaNote</h4><p>The Ifa Notebook Computer: write, explore and compute through the Ifa lens, every cell a computation and every page an Odù exploration.</p><a class="btn btn--sm btn--gold" href="https://ifainternet.org/ifa-notebook/">Open IfaNote ↗</a></div>
+        </div>
+      </div>
+      <div class="tool">
+        <h3>Determinant</h3>
+        <div class="tool__sub">OrisaDeterminant ⟷ IfaDeterminant (Ìbò Gbígbà)</div>
+        <div class="duo">
+          <div><div class="duo__lbl">Orisa</div><h4>OrisaDeterminant</h4><p>Ìbò in Ẹẹ́rìndínlógún resolves a cowrie reading to Ire or Ibi. The OrisaDeterminant does the same for an Orisa Matrix: <span class="ire">Ire</span> when det ≠ 0 (solvable), <span class="ibi">Ibi</span> when det = 0 (singular: it needs a transformation, an ẹbọ, before it resolves).</p><a class="btn btn--sm" href="#calculator" data-goto="t-mat">Compute an OrisaDeterminant</a></div>
+          <div><div class="duo__lbl">Ifa</div><h4>IfaDeterminant</h4><p>Ìbò Gbígbà, the ancient origin of determinant theory: the Babaláwo resolves the 256-state binary matrices of Ifá into one answer, Ire or Ibi, just as det(A) ≠ 0 or det(A) = 0.</p><a class="btn btn--sm btn--gold" href="https://ifainternet.org/ifa-matrix/ifa-determinant/">Open IfaDeterminant ↗</a></div>
+        </div>
+      </div>
+      <div class="tool">
+        <h3>Ayò game boards</h3>
+        <div class="tool__sub">Ayò Alátẹṣà ⟷ Ayò Ọlọ́pọ́nfá</div>
+        <div class="duo">
+          <div><div class="duo__lbl">Orisa</div><h4>Ayò Alátẹṣà <span class="soon">In development</span></h4><p>Ayò Alátẹ Òrìṣà: the Òrìṣà Dual of Ayò Ọlọ́pọ́nfá, built on the Àtẹ Òrìṣà with sixteen woven pots (square and round forms) and Òrìṣà objects, read by counts of open cowries as in Ẹẹ́rìndínlógún.</p><a class="btn btn--sm" href="https://ifainternet.org/ifa-computing/kids/abacus/#alatesa">See the Ayò Alátẹṣà design ↗</a> <a class="btn btn--sm" href="https://playifagames.org/ayo-oloponfa/">Play on Ifa Games ↗</a></div>
+          <div><div class="duo__lbl">Ifa</div><h4>Ayò Ọlọ́pọ́nfá</h4><p>Ayò Ọlọ́pọ́nfá Olójú Mẹ́rìndínlógún, the Ifa mancala of 16 pots, one for each principal Odù Ifá: the physical Ifa Abacus, made as a carved wooden board and a mat.</p><a class="btn btn--sm btn--gold" href="https://playifagames.org/ayo-oloponfa/">Play Ayò Ọlọ́pọ́nfá ↗</a> <a class="btn btn--sm btn--gold" href="https://ifainternet.org/ifa-computing/kids/abacus/#physical">The Ayò Ọlọ́pọ́nfá Kit ↗</a></div>
+        </div>
+      </div>
+      <div class="tool">
+        <h3>Number code</h3>
+        <div class="tool__sub">OrisaHex ⟷ IfaBin</div>
+        <div class="duo">
+          <div><div class="duo__lbl">Orisa</div><h4>OrisaHex: OrisaHexadecimal Computing</h4><p>Base 16, 0 + 16D. Sixteen digits from Òpìrá (0) to Márùnlá (F); Mẹ́rìndínlógún (16) carries to <code>10</code>.</p><a class="btn btn--sm" href="#hex">Learn OrisaHex</a></div>
+          <div><div class="duo__lbl">Ifa</div><h4>IfaBin: IfaBinary Computing</h4><p>Base 2. Each mark is one IfaBit; four marks make one leg (one OrisaHex digit); eight marks make one Odù Ifá (one IfaByte); 256 Odù in all.</p><a class="btn btn--sm btn--gold" href="https://ifainternet.org/ifa-computing/">IfaBin on Ifa Computing ↗</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── RELATED + SOURCES ────────────────────────────────── -->
+<section id="sources">
+  <div class="wrap">
+    <div class="grid2">
+      <div>
+        <div class="tag">Related</div>
+        <h2 class="h2" style="font-size:1.6rem">Read more on the IFA Internet</h2>
+        <p style="color:var(--muted)"><a href="https://ifainternet.org/ifa-computing/">Ifa Computing (ComputoE)</a>: the Ifa Computer, IfaBit, the Ogbe–Oyeku pair, and the Computer Types, including the Oosa Computer (16-iBit, Ẹẹ́rìndínlógún).</p>
+        <p style="color:var(--muted)"><a href="https://toe.cenproject.org/ifa-computer/">The Ifa Computer on TOE (CENProject)</a>: Oosa Coding as "the dual or superpartner of Ifa Coding", with 16 Oosa Codes (Odu Oosa), and Ẹẹ́rìndínlógún as a 16-iBit Oosa computer.</p>
+      </div>
+      <div>
+        <div class="tag">Sources</div>
+        <ul class="sources">
+          <li><a href="https://en.wikipedia.org/wiki/Cowrie-shell_divination" target="_blank" rel="noopener">Cowrie-shell divination</a>, Wikipedia</li>
+          <li><a href="https://yorubaforacademicpurpose.blogspot.com/2016/10/sacrifice-in-eerindinlogun-system-of.html" target="_blank" rel="noopener">Sacrifice in Ẹẹ́rìndínlógún system</a>, Yoruba for Academic Purpose (citing J. O. Awolalu)</li>
+          <li><a href="https://awoyemiibareeoo.blogspot.com/2012/04/merindilogun.html" target="_blank" rel="noopener">Merindilogun</a>, Awoyemi Ibaree</li>
+          <li>William Bascom, <a href="https://search.worldcat.org/title/560389150" target="_blank" rel="noopener"><i>Sixteen Cowries: Yoruba Divination from Africa to the New World</i></a> (1980)</li>
+          <li>Tenjin Ikeda, <a href="https://bookshop.org/p/books/merindinlogun-orisa-divination-using-16-cowries-revised-and-extended-edition-tenjin-ikeda/d28b9ade17ea1241" target="_blank" rel="noopener"><i>Mérìndínlógún: Òrìsà Divination Using 16 Cowries</i></a></li>
+          <li>Ócha'ni Lele, <a href="https://www.everand.com/book/351487239/The-Diloggun-The-Orishas-Proverbs-Sacrifices-and-Prohibitions-of-Cuban-Santeria" target="_blank" rel="noopener"><i>The Diloggún</i></a></li>
+          <li><a href="https://sacredart.caaar.duke.edu/artifacts/sixteen-cowries-divination-kit/" target="_blank" rel="noopener">Sixteen cowries divination kit</a>, Duke Sacred Art</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© CENProject · The IFA Internet · Orisa Computing (ComputoN)</span>
+    <span><a href="https://ifainternet.org/ifa-computing/">Ifa Computing</a> · <a href="https://toe.cenproject.org/ifa-computer/">TOE Ifa Computer</a> · <a href="https://ifainternet.org/ifa-lms/">IfaLMS</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+// ── Data ─────────────────────────────────────────────────
+var ODU = [
+  {yo:'Òpìrá', lu:'Opira', note:'all closed · Oyeku · nothing'},
+  {yo:'Ọ̀kànràn', lu:'Okana'}, {yo:'Èjìòkò', lu:'Eyioko'}, {yo:'Ògúndá', lu:'Ogunda'}, {yo:'Ìròsùn', lu:'Iroso'},
+  {yo:'Ọ̀ṣẹ́', lu:'Oshe'}, {yo:'Ọ̀bàrà', lu:'Obara'}, {yo:'Òdí', lu:'Odi'}, {yo:'Èjìogbè', lu:'Eyeunle'},
+  {yo:'Ọ̀sá', lu:'Osa'}, {yo:'Òfún', lu:'Ofun'}, {yo:'Ọ̀wọ̀nrín', lu:'Ojuani'}, {yo:'Èjìláṣẹbọra', lu:'Eyila Shebora'},
+  {yo:'Ẹ̀tàlá', lu:'Metanla'}, {yo:'Ẹ̀rìnlá', lu:'Merinla', alt:'Òòṣàoko'}, {yo:'Márùnlá', lu:'Manunla', alt:'Ìrẹ̀tẹ̀'},
+  {yo:'Mẹ́rìndínlógún', lu:'Merindilogun', alt:'Ayépé'}
+];
+var HEX = '0123456789ABCDEF';
+function comb(n,k){var r=1;for(var i=1;i<=k;i++){r=r*(n-k+i)/i}return Math.round(r)}
+var WAYS = ODU.map(function(_,k){return comb(16,k)});
+function hexOf(n){return n===16?'10':HEX[n]}
+function el(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function binGlyphs(str){ // IfaBin glyphs: 1 = IfaLine | (Ogbe), 0 = IfaCircle O (Oyeku)
+  return str.split('').map(function(c){return c==='1'?'<span class="g1">|</span>':c==='0'?'<span class="g0">O</span>':esc(c)}).join('');
+}
+function group(str,n){var out=[];for(var i=str.length;i>0;i-=n)out.unshift(str.slice(Math.max(0,i-n),i));return out.join(' ')}
+
+// ── Cowrie SVG ───────────────────────────────────────────
+function cowrieSVG(open){
+  return open
+    ? '<svg viewBox="0 0 40 54" aria-hidden="true"><ellipse cx="20" cy="27" rx="18" ry="25" fill="#f4e8cf" stroke="#bfa47a" stroke-width="1.6"/><path d="M20 6 C14 17 14 37 20 48 C26 37 26 17 20 6Z" fill="#3b2a19"/>'+
+      [12,17,22,27,32,37,42].map(function(y){return '<path d="M15.5 '+y+'h3M21.5 '+y+'h3" stroke="#f4e8cf" stroke-width="1.6" stroke-linecap="round"/>'}).join('')+'</svg>'
+    : '<svg viewBox="0 0 40 54" aria-hidden="true"><ellipse cx="20" cy="27" rx="18" ry="25" fill="#ecdcbc" stroke="#bfa47a" stroke-width="1.6"/><ellipse cx="20" cy="25" rx="11" ry="16" fill="#dcc79c" opacity=".75"/><ellipse cx="16" cy="18" rx="4" ry="6" fill="#fff" opacity=".35"/></svg>';
+}
+
+// hero cowries
+(function(){
+  var g=el('heroCowries'), s='';
+  for(var i=0;i<16;i++){
+    var a=i/16*Math.PI*2-Math.PI/2, x=200+150*Math.cos(a), y=200+150*Math.sin(a), open=[0,3,5,6,9,12,14].indexOf(i)>=0;
+    s+='<use href="#'+(open?'hc':'hb')+'" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+(a*180/Math.PI+90).toFixed(0)+')"/>';
+  }
+  g.innerHTML=s;
+})();
+
+// ── Cast lab ─────────────────────────────────────────────
+var shells=new Array(16).fill(false), mat=el('mat'), pos=[];
+(function layout(){
+  // two rings + a few in the middle, fixed pseudo-random scatter
+  var seed=7; function rnd(){seed=(seed*9301+49297)%233280;return seed/233280}
+  for(var i=0;i<16;i++){
+    var ring=i<10?0.36:0.19, n=i<10?10:6, k=i<10?i:i-10;
+    var a=k/n*Math.PI*2+(i<10?0:0.5)+ (rnd()-.5)*.25;
+    pos.push({x:50+ring*100*Math.cos(a), y:50+ring*100*Math.sin(a), rot:Math.round(rnd()*360)});
+  }
+  mat.innerHTML=pos.map(function(p,i){
+    return '<button class="cowrie" type="button" data-i="'+i+'" style="left:'+p.x+'%;top:'+p.y+'%;--rot:'+p.rot+'deg" aria-label="Cowrie '+(i+1)+'"></button>';
+  }).join('');
+})();
+var cowBtns=[].slice.call(mat.querySelectorAll('.cowrie'));
+function drawShells(anim){
+  cowBtns.forEach(function(b,i){
+    b.innerHTML=cowrieSVG(shells[i]);
+    b.setAttribute('aria-pressed',shells[i]?'true':'false');
+    b.setAttribute('aria-label','Cowrie '+(i+1)+': '+(shells[i]?'open (mouth up)':'closed (back up)'));
+    if(anim){b.classList.remove('toss');void b.offsetWidth;b.style.animationDelay=(i*18)+'ms';b.classList.add('toss')}
+  });
+  showReading();
+}
+function showReading(){
+  var n=shells.filter(Boolean).length, o=ODU[n];
+  el('rdCount').textContent=n;
+  el('rdName').textContent=o.yo;
+  el('rdAlt').textContent='Lucumí: '+o.lu+(o.alt?' · also '+o.alt:'')+(o.note?' · '+o.note:'');
+  el('rdHex').textContent=n===16?'10 (one full round, carried)':hexOf(n);
+  el('rdDim').textContent=n===0?'0 · the OrisaBasis (Oyeku)':n+'D of 16D';
+  el('rdProb').textContent=WAYS[n].toLocaleString()+' / 65,536 = '+(WAYS[n]/65536*100).toFixed(3)+'%';
+  var word=shells.map(function(s){return s?'1':'0'}).join(''), val=parseInt(word,2);
+  el('rdWord').textContent='0x'+val.toString(16).toUpperCase().padStart(4,'0')+' (a 16-bit word = 4 OrisaHex digits)';
+  el('rdBin').innerHTML=binGlyphs(group(word,4));
+  highlightRow(n);
+}
+mat.addEventListener('click',function(e){var b=e.target.closest('.cowrie');if(!b)return;var i=+b.dataset.i;shells[i]=!shells[i];drawShells(false);el('composite').hidden=true});
+function cast(){var a=new Uint8Array(16);crypto.getRandomValues(a);for(var i=0;i<16;i++)shells[i]=(a[i]&1)===1}
+el('btnCast').onclick=function(){cast();drawShells(true);el('composite').hidden=true};
+el('btnAllOpen').onclick=function(){shells.fill(true);drawShells(true);el('composite').hidden=true};
+el('btnAllClosed').onclick=function(){shells.fill(false);drawShells(true);el('composite').hidden=true};
+var m16=el('m16'); m16.innerHTML=new Array(256).fill('<i></i>').join('');
+el('btnCast2').onclick=function(){
+  var a,b,tries=0;
+  do{cast();a=shells.filter(Boolean).length;tries++}while(a===0&&tries<50);
+  do{cast();b=shells.filter(Boolean).length;tries++}while(b===0&&tries<100);
+  drawShells(true);
+  var cells=m16.children;
+  for(var i=0;i<256;i++){var r=Math.floor(i/16)+1,c=i%16+1;cells[i].className=(r===a&&c===b)?'hit':(r===a?'row':(c===b?'col':''))}
+  el('compName').textContent=ODU[a].yo+' – '+ODU[b].yo+'  ('+a+', '+b+')';
+  el('compNote').textContent='Cell '+((a-1)*16+b)+' of 256 in the 16 × 16 Orisa Matrix. The mat shows the second cast.';
+  el('composite').hidden=false;
+};
+el('btnIbo').onclick=function(){
+  var r=new Uint8Array(1);crypto.getRandomValues(r);var ire=(r[0]&1)===1, o=el('iboOut');
+  o.className='ibo__out '+(ire?'ire':'ibi');
+  o.textContent=ire?'Ire · yes (det ≠ 0)':'Ibi · no, ẹbọ needed (det = 0)';
+};
+
+// ── Odù table ────────────────────────────────────────────
+(function(){
+  var max=WAYS[8], tb=el('oduTable').tBodies[0];
+  tb.innerHTML=ODU.map(function(o,k){
+    return '<tr data-n="'+k+'" tabindex="0"><td class="n">'+k+'</td><td><span class="yo">'+o.yo+'</span>'+(o.alt?' <span class="note">('+o.alt+')</span>':'')+(k===0?' <span class="note">closed · Oyeku</span>':'')+'</td><td>'+o.lu+'</td><td class="hx">'+hexOf(k)+'</td><td class="mono">'+WAYS[k].toLocaleString()+'</td><td><div class="prob"><div class="bar" style="width:'+Math.max(2,WAYS[k]/max*120)+'px"></div>'+(WAYS[k]/65536*100).toFixed(3)+'%</div></td></tr>';
+  }).join('');
+  function pick(tr){var n=+tr.dataset.n;for(var i=0;i<16;i++)shells[i]=i<n;
+    // spread the open shells around the mat
+    var idx=[0,10,5,13,2,8,15,3,11,6,1,14,7,12,4,9];shells.fill(false);for(i=0;i<n;i++)shells[idx[i]]=true;
+    drawShells(true);el('composite').hidden=true;el('cast-lab').scrollIntoView({behavior:'smooth',block:'center'})}
+  tb.addEventListener('click',function(e){var tr=e.target.closest('tr');if(tr)pick(tr)});
+  tb.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){var tr=e.target.closest('tr');if(tr){e.preventDefault();pick(tr)}}});
+})();
+function highlightRow(n){[].forEach.call(el('oduTable').tBodies[0].rows,function(r){r.classList.toggle('on',+r.dataset.n===n)})}
+
+// hex digit strip
+el('hexDigits').innerHTML=ODU.slice(0,16).map(function(o,k){return '<div class="hexd'+(k===0?' zero':'')+'"><b>'+HEX[k]+'</b><small>'+o.yo+'</small></div>'}).join('');
+
+// ── Calculator: tabs ─────────────────────────────────────
+var tabs=[].slice.call(document.querySelectorAll('.calc__tabs [role=tab]'));
+function selectTab(id){tabs.forEach(function(t){var on=t.id===id;t.setAttribute('aria-selected',on);el(t.getAttribute('aria-controls')).hidden=!on})}
+tabs.forEach(function(t){t.onclick=function(){selectTab(t.id)}});
+[].forEach.call(document.querySelectorAll('[data-goto]'),function(a){a.addEventListener('click',function(){selectTab(a.dataset.goto)})});
+
+// ── Converter ────────────────────────────────────────────
+function oduDigits(hex){ // one chip per OrisaHex digit
+  return '<span style="display:flex;flex-wrap:wrap;gap:6px">'+hex.split('').map(function(c){var k=HEX.indexOf(c);return '<span class="hexd'+(k===0?' zero':'')+'" style="width:auto;padding:6px 8px"><b>'+c+'</b><small>'+ODU[k].yo+'</small></span>'}).join('')+'</span>';
+}
+function parseBig(s,mode){
+  s=s.trim().replace(/[\s_]/g,'');
+  if(!s)return null;
+  var neg=false;if(s[0]==='-'){neg=true;s=s.slice(1)}
+  var base=10;
+  if(mode==='hex'){base=16;s=s.replace(/^0x/i,'')}
+  else if(mode==='bin'){base=2;s=s.replace(/^0b/i,'').replace(/\|/g,'1').replace(/[oO]/g,'0')}
+  else if(mode==='dec'){base=10}
+  else { // auto
+    if(/^0x/i.test(s)){base=16;s=s.slice(2)} else if(/^0b/i.test(s)){base=2;s=s.slice(2)}
+    else if(/^[|oO]+$/.test(s)){base=2;s=s.replace(/\|/g,'1').replace(/[oO]/g,'0')}
+    else if(/^[0-9]+$/.test(s)){base=10} else if(/^[0-9a-f]+$/i.test(s)){base=16} else return null;
+  }
+  var re={2:/^[01]+$/,10:/^[0-9]+$/,16:/^[0-9a-f]+$/i}[base];
+  if(!re.test(s))return null;
+  var v=0n,B=BigInt(base);for(var i=0;i<s.length;i++)v=v*B+BigInt(parseInt(s[i],16));
+  return neg?-v:v;
+}
+function fmtAll(v){
+  var neg=v<0n, a=neg?-v:v, sign=neg?'−':'';
+  var hex=a.toString(16).toUpperCase(), bin=a.toString(2);
+  return {dec:sign+a.toLocaleString('en-US'), hex:hex, bin:bin, sign:sign};
+}
+function outRow(k,v){return '<div class="out__row"><span>'+k+'</span><span>'+v+'</span></div>'}
+function renderConv(){
+  var raw=el('convIn').value, mode=el('convMode').value, out='';
+  var v=(mode==='text')?null:parseBig(raw,mode);
+  if(v===null && raw.trim()!==''){
+    // text → Unicode code points (hex)
+    var cps=Array.from(raw.normalize('NFC'));
+    out+=outRow('Text',esc(raw));
+    out+=outRow('Unicode (OrisaHex)',cps.map(function(ch){var c=ch.codePointAt(0).toString(16).toUpperCase().padStart(4,'0');return '<span style="display:inline-block;margin:0 10px 6px 0"><b style="color:var(--gold)">'+(/\p{M}/u.test(ch)?'◌'+ch:esc(ch))+'</b> U+'+c+'</span>'}).join(''));
+    out+=outRow('Note','Every letter on a computer is stored as a hex number. Tone marks are separate code points that sit on top of their letter.');
+    el('convOut').innerHTML=out;return;
+  }
+  if(v===null){el('convOut').innerHTML='';return}
+  var f=fmtAll(v);
+  out+=outRow('Decimal',f.dec);
+  out+=outRow('OrisaHex',f.sign+'0x'+f.hex+(f.hex.length===6?' <span class="swatch" style="background:#'+f.hex+';margin-left:10px"></span>colour #'+f.hex:''));
+  out+=outRow('Odù Òrìṣà digits',oduDigits(f.hex));
+  out+=outRow('IfaBin',f.sign+'<span class="glyphs">'+binGlyphs(group(f.bin,4))+'</span><br><span class="note">'+group(f.bin,4)+' · | = IfaLine (Ogbe, 1) · O = IfaCircle (Oyeku, 0)</span>');
+  var abs=v<0n?-v:v;
+  if(abs<256n){var b8=abs.toString(2).padStart(8,'0');out+=outRow('As one Odù Ifá','<span class="glyphs">'+binGlyphs(b8.slice(0,4))+' · '+binGlyphs(b8.slice(4))+'</span> <span class="note">two legs = two OrisaHex digits ('+abs.toString(16).toUpperCase().padStart(2,'0')+'), one IfaByte</span>')}
+  if(abs<=16n){out+=outRow('Ẹẹ́rìndínlógún','<span class="yo">'+ODU[Number(abs)].yo+'</span> ('+abs+' open)')}
+  out+=outRow('Size',f.hex.length+' OrisaHex digit'+(f.hex.length>1?'s':'')+' · '+f.bin.length+' IfaBit'+(f.bin.length>1?'s':''));
+  el('convOut').innerHTML=out;
+}
+el('convIn').addEventListener('input',renderConv);el('convMode').addEventListener('change',renderConv);
+
+// ── Arithmetic ───────────────────────────────────────────
+var fieldMode=false;
+function mod(a,m){return ((a%m)+m)%m}
+function inv17(a){a=mod(a,17);if(a===0)return null;for(var x=1;x<17;x++)if(a*x%17===1)return x;return null}
+function renderArith(){
+  var aS=el('aIn').value, bS=el('bIn').value, op=el('opIn').value, out='', err='';
+  if(fieldMode){
+    var a=parseInt(aS,10), b=parseInt(bS,10);
+    if(isNaN(a)||isNaN(b)||a<0||b<0||a>16||b>16){el('arithOut').innerHTML='<div class="err">In OrisaField mode, type whole numbers from 0 to 16 (Odù Òrìṣà values).</div>';return}
+    var r;
+    if(op==='+')r=mod(a+b,17); else if(op==='-')r=mod(a-b,17); else if(op==='*')r=mod(a*b,17);
+    else if(op==='/'){var ib=inv17(b);if(ib===null){el('arithOut').innerHTML='<div class="err">Division by Òpìrá (0) has no answer, even in the OrisaField.</div>';return}r=mod(a*ib,17)}
+    else {if(b===0){el('arithOut').innerHTML='<div class="err">mod 0 is not defined.</div>';return}r=a%b}
+    out+=outRow('A',a+' · '+ODU[a].yo)+outRow('B',b+' · '+ODU[b].yo);
+    out+=outRow('Result',r+' · <span class="yo">'+ODU[r].yo+'</span>');
+    if(op==='/')out+=outRow('How','A ÷ B = A × B⁻¹; in the OrisaField B⁻¹ = '+inv17(b)+' because '+b+' × '+inv17(b)+' = '+(b*inv17(b))+' = 1 (mod 17)');
+    out+=outRow('Why it works','0 + 16 = 17 states, and 17 is prime, so the counts 0–16 form a finite field: every Odù except Òpìrá has an inverse.');
+    el('arithOut').innerHTML=out;return;
+  }
+  var A=parseBig(aS,'hex'), B=parseBig(bS,'hex');
+  if(A===null||B===null){el('arithOut').innerHTML='<div class="err">Type OrisaHex numbers using 0–9 and A–F.</div>';return}
+  var R, rem=null;
+  if(op==='+')R=A+B; else if(op==='-')R=A-B; else if(op==='*')R=A*B;
+  else {if(B===0n){el('arithOut').innerHTML='<div class="err">Division by Òpìrá (0) has no answer.</div>';return} if(op==='/'){R=A/B;rem=A%B}else R=A%B}
+  var fa=fmtAll(A), fb=fmtAll(B), fr=fmtAll(R);
+  out+=outRow('A','0x'+fa.hex+' = '+fa.dec)+outRow('B','0x'+fb.hex+' = '+fb.dec);
+  out+=outRow('Result (OrisaHex)',fr.sign+'0x'+fr.hex+(rem!==null?' remainder 0x'+rem.toString(16).toUpperCase():''));
+  out+=outRow('Result (decimal)',fr.dec+(rem!==null?' remainder '+rem.toString():''));
+  out+=outRow('Odù Òrìṣà digits',oduDigits(fr.hex));
+  out+=outRow('IfaBin','<span class="glyphs">'+fr.sign+binGlyphs(group(fr.bin,4))+'</span>');
+  el('arithOut').innerHTML=out;
+}
+['aIn','bIn'].forEach(function(id){el(id).addEventListener('input',renderArith)});el('opIn').addEventListener('change',renderArith);
+function setField(on){fieldMode=on;el('mHex').setAttribute('aria-pressed',!on);el('mField').setAttribute('aria-pressed',on);
+  el('arithHelp').textContent=on?'Type Odù Òrìṣà values from 0 (Òpìrá) to 16 (Mẹ́rìndínlógún). Every answer is taken mod 17.':'Type OrisaHex numbers (0–9, A–F). Negative results are shown with a minus sign.';
+  if(on){el('aIn').value='12';el('bIn').value='7';}else{el('aIn').value='7D0';el('bIn').value='3E8';}renderArith()}
+el('mHex').onclick=function(){setField(false)};el('mField').onclick=function(){setField(true)};
+
+// ── Matrix & OrisaDeterminant ────────────────────────────
+var N=3, M=[[2,7,1],[8,3,4],[5,6,9]];
+function buildGrid(){
+  var g=el('mGrid');g.style.gridTemplateColumns='repeat('+N+',auto)';
+  var h='';for(var i=0;i<N;i++)for(var j=0;j<N;j++)h+='<input type="number" min="0" max="16" inputmode="numeric" data-i="'+i+'" data-j="'+j+'" value="'+((M[i]&&M[i][j]!=null)?M[i][j]:0)+'" aria-label="Row '+(i+1)+', column '+(j+1)+'">';
+  g.innerHTML=h;renderMat();
+}
+el('mGrid').addEventListener('input',function(e){var t=e.target;if(t.dataset.i==null)return;var v=parseInt(t.value,10);M[+t.dataset.i][+t.dataset.j]=isNaN(v)?0:v;renderMat()});
+function readM(){var A=[];for(var i=0;i<N;i++){A.push([]);for(var j=0;j<N;j++)A[i].push((M[i]&&M[i][j])||0)}return A}
+function detInt(A){ // Bareiss, exact for whole numbers
+  var n=A.length, a=A.map(function(r){return r.map(BigInt)}), sign=1n, prev=1n;
+  for(var k=0;k<n-1;k++){
+    if(a[k][k]===0n){var s=-1;for(var r=k+1;r<n;r++)if(a[r][k]!==0n){s=r;break}if(s<0)return 0n;var t=a[k];a[k]=a[s];a[s]=t;sign=-sign}
+    for(var i=k+1;i<n;i++)for(var j=k+1;j<n;j++)a[i][j]=(a[i][j]*a[k][k]-a[i][k]*a[k][j])/prev;
+    prev=a[k][k];
+  }
+  return sign*a[n-1][n-1];
+}
+function inv17M(A){ // Gauss-Jordan mod 17
+  var n=A.length, a=A.map(function(r,i){return r.map(function(x){return mod(x,17)}).concat(r.map(function(_,j){return i===j?1:0}))});
+  for(var c=0;c<n;c++){
+    var p=-1;for(var r=c;r<n;r++)if(a[r][c]!==0){p=r;break}if(p<0)return null;
+    var t=a[c];a[c]=a[p];a[p]=t;var iv=inv17(a[c][c]);a[c]=a[c].map(function(x){return x*iv%17});
+    for(r=0;r<n;r++)if(r!==c&&a[r][c]!==0){var f=a[r][c];a[r]=a[r].map(function(x,j){return mod(x-f*a[c][j],17)})}
+  }
+  return a.map(function(r){return r.slice(n)});
+}
+function mres(A){return '<span class="mres" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(function(r){return r.map(function(x){return '<span>'+x+'</span>'}).join('')}).join('')+'</span>'}
+function renderMat(){
+  var A=readM(), f17=el('mMode').value==='f17', out='', bad=false;
+  A.forEach(function(r){r.forEach(function(x){if(x<0||x>16)bad=true})});
+  var d=detInt(A), d17=mod(Number(d%17n),17), ire=f17?d17!==0:d!==0n;
+  var dHex=(d<0n?'−0x'+(-d).toString(16):'0x'+d.toString(16)).toUpperCase().replace('0X','0x');
+  out+='<div class="verdict '+(ire?'verdict--ire':'verdict--ibi')+'"><b class="'+(ire?'ire':'ibi')+'">'+(ire?'Ire':'Ibi')+'</b><span>'+(ire?(f17?'det ≠ 0 in the OrisaField: the matrix has an inverse; the system is solvable.':'det ≠ 0: the system has one unique solution; the matrix is invertible.'):(f17?'det = 0 in the OrisaField: singular mod 17; a transformation (ẹbọ) is needed.':'det = 0: singular; no unique solution until the matrix is transformed (ẹbọ).'))+'</span></div>';
+  out+=outRow('OrisaDeterminant',f17?(d17+' · <span class="yo">'+ODU[d17].yo+'</span> <span class="note">(det = '+d.toString()+' → '+d17+' mod 17)</span>'):(d.toString()+' = '+dHex));
+  out+=outRow('Matrix as Odù','<span class="mres" style="grid-template-columns:repeat('+N+',auto);font-family:inherit;font-size:.8rem">'+A.map(function(r){return r.map(function(x){return '<span class="yo" style="font-weight:500">'+(ODU[x]?ODU[x].yo:x)+'</span>'}).join('')}).join('')+'</span>');
+  out+=outRow('Transpose Aᵀ',mres(A[0].map(function(_,j){return A.map(function(r){return r[j]})})));
+  if(f17){var I=inv17M(A);out+=outRow('Inverse A⁻¹ (mod 17)',I?mres(I)+' <span class="note">check: A × A⁻¹ = I (mod 17)</span>':'<span class="ibi">none: det = 0 mod 17</span>')}
+  else {var A2=A.map(function(r){return A[0].map(function(_,j){return r.reduce(function(s,x,k){return s+x*A[k][j]},0)})});out+=outRow('A × A',mres(A2))}
+  if(bad)out+='<div class="err">Odù Òrìṣà values run from 0 to 16. Other numbers still compute, but they are not single cowrie counts.</div>';
+  el('matOut').innerHTML=out;
+}
+el('mSize').onchange=function(){N=+this.value;M=Array.from({length:N},function(_,i){return Array.from({length:N},function(_,j){return (M[i]&&M[i][j])||0})});buildGrid()};
+el('mMode').onchange=renderMat;
+el('mCast').onclick=function(){var r=new Uint8Array(16*N*N);crypto.getRandomValues(r);M=Array.from({length:N},function(_,i){return Array.from({length:N},function(_,j){var c=0;for(var b=0;b<16;b++)c+=r[(i*N+j)*16+b]&1;return c})});buildGrid()};
+el('mClear').onclick=function(){M=Array.from({length:N},function(){return new Array(N).fill(0)});buildGrid()};
+
+// ── Presets: every field and discipline ─────────────────
+var PRESETS=[
+  {t:'Mathematics',d:'Two equations, two unknowns: is there one answer?',go:function(){setMat(2,[[2,3],[1,4]],'int')}},
+  {t:'Engineering',d:'A singular system (det = 0): Ibi until it is transformed.',go:function(){setMat(2,[[2,4],[1,2]],'int')}},
+  {t:'Computer science',d:'255 = 0xFF: the largest IfaByte, one full Odù Ifá.',go:function(){setConv('255','auto')}},
+  {t:'Art & design',d:'The Orisa pink #E9498A as OrisaHex and IfaBin.',go:function(){setConv('0xE9498A','auto')}},
+  {t:'Language',d:'Ọ̀rìṣà in Unicode: every letter and tone mark is a hex number.',go:function(){setConv('Ọ̀rìṣà','text')}},
+  {t:'Economics',d:'Cowries were money (owó). 2,000 + 1,000 cowries in OrisaHex.',go:function(){setArith(false,'7D0','+','3E8')}},
+  {t:'Cryptography',d:'Divide in the 17-state OrisaField: 12 ÷ 7 mod 17.',go:function(){setArith(true,'12','/','7')}},
+  {t:'Music',d:'A 16-beat rhythm as 16 cowries: one 16-bit OrisaHex word.',go:function(){var p=[1,0,0,1,0,0,1,0,1,0,0,1,0,0,1,0];p.forEach(function(x,i){shells[i]=!!x});drawShells(true);el('composite').hidden=true;el('cast-lab').scrollIntoView({behavior:'smooth',block:'center'})}}
+];
+el('presets').innerHTML=PRESETS.map(function(p,i){return '<button class="preset" type="button" data-p="'+i+'"><b>'+p.t+'</b><span>'+p.d+'</span></button>'}).join('');
+el('presets').addEventListener('click',function(e){var b=e.target.closest('.preset');if(b)PRESETS[+b.dataset.p].go()});
+function toCalc(){el('calculator').scrollIntoView({behavior:'smooth',block:'start'})}
+function setMat(n,m,mode){selectTab('t-mat');N=n;el('mSize').value=n;el('mMode').value=mode;M=m.map(function(r){return r.slice()});buildGrid();toCalc()}
+function setConv(v,mode){selectTab('t-conv');el('convIn').value=v;el('convMode').value=mode;renderConv();toCalc()}
+function setArith(field,a,op,b){selectTab('t-arith');setField(field);el('aIn').value=a;el('bIn').value=b;el('opIn').value=op;renderArith();toCalc()}
+
+// ── Start ────────────────────────────────────────────────
+[0,3,5,6,9,12,14].forEach(function(i){shells[i]=true});
+drawShells(false); renderConv(); renderArith(); buildGrid();
+})();
+</script>
+</body>
+</html>
