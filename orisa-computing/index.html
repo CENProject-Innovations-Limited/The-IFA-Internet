@@ -161,6 +161,17 @@ section{padding:64px 0;border-top:1px solid var(--border)}
 .dd__btns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
 .toggle.toggle--gold button[aria-pressed=true]{background:var(--gold);color:#1a1300}
 
+/* binomial */
+.binom{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;margin-top:22px}
+.binom svg{width:100%;display:block}
+.binom svg text{font-family:'Noto Sans',sans-serif}
+.binom .card h3{font-size:1.15rem;margin-bottom:4px}
+.binom__btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.8rem;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.pascal{font:600 .78rem/1.6 var(--mono);color:var(--muted);word-break:break-word}
+.pascal b{color:var(--orisa)}
+
 /* disclaimer */
 .disclaimer{display:flex;gap:14px;align-items:flex-start;margin-top:30px;padding:16px 18px;border-radius:var(--r);background:rgba(245,197,24,.06);border:1px solid rgba(245,197,24,.3);max-width:860px}
 .disclaimer__icon{flex-shrink:0;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 .95rem/1 var(--head);color:#1a1300;background:var(--gold)}
@@ -231,7 +242,7 @@ footer{padding:36px 0 50px;border-top:1px solid var(--border);color:var(--dim);f
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
 
 @media (max-width:960px){
-  .hero__grid,.lab,.grid2,.dd{grid-template-columns:minmax(0,1fr)}
+  .hero__grid,.lab,.grid2,.dd,.binom{grid-template-columns:minmax(0,1fr)}
   .hero__art{max-width:300px;order:-1}
   .basis{grid-template-columns:1fr}
   .basis__mid{flex-direction:row}
@@ -436,6 +447,34 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
       </table>
     </div>
     <p class="note" style="margin-top:12px">Yorùbá spellings follow a Yorùbá-language academic source with standard tone marks; Odù 14–16 also have the names Òòṣàoko, Ìrẹ̀tẹ̀ and Ayépé there. Lucumí spellings are the common Cuban forms; Brazilian names, especially for 13–16, differ from house to house. Many lineages keep Odù 13–16 and the closed cast for senior priests. One cowrie does not really land open exactly half the time, so real odds differ: a good experiment for a classroom.</p>
+    <h3 style="font-size:1.35rem;margin-top:34px">Count vs pattern: the binomial distribution</h3>
+    <p style="color:var(--muted);max-width:820px">Ifá reads a <i>pattern</i> (which marks are single or double), so its 256 Odù are all equally likely: a flat line. Ẹẹ́rìndínlógún reads a <i>count</i>, so the middle Odù appear often and the end Odù are very rare: a bell shape, the <b>binomial distribution</b>.</p>
+    <div class="binom">
+      <div class="card">
+        <h3>Ẹẹ́rìndínlógún: how often each count comes up</h3>
+        <p class="note" style="margin:0">Bars: the exact chance of each count with 16 fair cowries. Dots: your casts. Cast many times and watch the dots climb onto the bell.</p>
+        <svg id="binomSvg" viewBox="0 0 640 330" role="img" aria-label="Binomial distribution of the 17 Ẹẹ́rìndínlógún counts"></svg>
+        <div class="legend"><span><i style="background:linear-gradient(#e9498a,#a8336a)"></i>Exact chance (binomial)</span><span><i style="background:#f5c518;border-radius:50%;width:10px"></i>Your casts</span></div>
+        <div class="binom__btns">
+          <button class="btn btn--sm btn--orisa" id="bn1">Cast 1</button>
+          <button class="btn btn--sm" id="bn100">Cast 100</button>
+          <button class="btn btn--sm" id="bn1000">Cast 1,000</button>
+          <button class="btn btn--sm" id="bn10000">Cast 10,000</button>
+          <button class="btn btn--sm" id="bnReset">Reset</button>
+          <span class="note" id="bnInfo" aria-live="polite">0 casts</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Ifá: every Odù equally likely</h3>
+        <p class="note" style="margin:0">All 256 Odù Ifá, each a different pattern of 8 marks: every bar is the same height, 1 in 256.</p>
+        <svg id="flatSvg" viewBox="0 0 360 200" role="img" aria-label="Flat distribution of the 256 Odù Ifá"></svg>
+        <h3 style="margin-top:14px">Why a bell?</h3>
+        <p class="note" style="margin:0 0 6px">Count the ways: there is only 1 way for all 16 cowries to be closed, but 12,870 ways for exactly 8 to be open. These numbers are row 16 of Pascal's triangle:</p>
+        <div class="pascal" id="pascalRow"></div>
+        <p class="note" style="margin:8px 0 0">Ifá, read as 8 marks, has the same kind of row (1, 8, 28, 56, 70, 56, 28, 8, 1) if you only count double marks, but Ifá names every pattern, so each of the 256 stands alone.</p>
+      </div>
+    </div>
+
     <div class="grid3" style="margin-top:22px">
       <div class="card"><b class="yo">Èjìogbè (8)</b><p style="font-size:.9rem;color:var(--muted);margin:6px 0 0">The most common count: 12,870 of the 65,536 ways, about 1 cast in 5. Note that in Ifá, Èjìogbè is the Odù with all single marks; in Ẹẹ́rìndínlógún it is the cast with 8 cowries open.</p></div>
       <div class="card"><b class="yo">Order doesn't matter</b><p style="font-size:.9rem;color:var(--muted);margin:6px 0 0">Ifá reads a <i>pattern</i> (which marks are single or double), so its 256 Odù are all equally likely. Ẹẹ́rìndínlógún reads a <i>count</i>, so the middle Odù appear often and the end Odù are very rare: the binomial distribution.</p></div>
@@ -1020,9 +1059,42 @@ el('d16Zero').onclick=function(){d16.fill(false);drawD16()};
 el('d16All').onclick=function(){d16.fill(true);drawD16()};
 [0,2,5,7,8,11,13].forEach(function(i){d16[i]=true});
 
+// ── Binomial chart ──────────────────────────────────────
+var sim=new Array(17).fill(0), simN=0;
+function drawBinom(){
+  var svg=el('binomSvg'), W=640,H=330,L=44,R=10,T=14,B=86, pw=W-L-R, ph=H-T-B, bw=pw/17, maxP=WAYS[8]/65536*1.08, h='';
+  [0,.05,.1,.15,.2].forEach(function(t){var y=T+ph-(t/maxP)*ph;h+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="rgba(255,255,255,.07)"/><text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#8a9ab6">'+(t*100)+'%</text>'});
+  h+='<defs><linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9498a"/><stop offset="1" stop-color="#a8336a"/></linearGradient></defs>';
+  var curve=[];
+  for(var k=0;k<17;k++){
+    var p=WAYS[k]/65536, x=L+k*bw, bh=Math.max(1.5,(p/maxP)*ph), y=T+ph-bh;
+    h+='<rect x="'+(x+bw*.14).toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+(bw*.72).toFixed(1)+'" height="'+bh.toFixed(1)+'" rx="3" fill="url(#bg1)" opacity=".85"><title>'+k+' open · '+ODU[k].yo+': '+(p*100).toFixed(3)+'%</title></rect>';
+    curve.push((x+bw/2).toFixed(1)+','+y.toFixed(1));
+    h+='<text x="'+(x+bw/2).toFixed(1)+'" y="'+(T+ph+15)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#e8ecf5">'+k+'</text>';
+    h+='<text transform="translate('+(x+bw/2+4).toFixed(1)+' '+(T+ph+24)+') rotate(-55)" text-anchor="end" font-size="10.5" fill="#f5c518">'+ODU[k].yo+'</text>';
+    if(simN>0){var sp=sim[k]/simN, sy=T+ph-(sp/maxP)*ph;h+='<circle cx="'+(x+bw/2).toFixed(1)+'" cy="'+Math.max(T,sy).toFixed(1)+'" r="5" fill="#f5c518" stroke="#06080e" stroke-width="1.5"><title>'+sim[k]+' of '+simN+' casts</title></circle>'}
+  }
+  h+='<polyline points="'+curve.join(' ')+'" fill="none" stroke="#ffb3d1" stroke-width="1.5" stroke-dasharray="4 4"/>';
+  h+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+(T+ph)+'" y2="'+(T+ph)+'" stroke="rgba(255,255,255,.25)"/>';
+  svg.innerHTML=h;
+  el('bnInfo').textContent=simN.toLocaleString('en-US')+' cast'+(simN===1?'':'s')+(simN?' · most common so far: '+ODU[sim.indexOf(Math.max.apply(null,sim))].yo:'');
+}
+function simCast(n){var buf=new Uint8Array(16*Math.min(n,4096));while(n>0){var m=Math.min(n,4096);crypto.getRandomValues(buf);for(var i=0;i<m;i++){var c=0;for(var b=0;b<16;b++)c+=buf[i*16+b]&1;sim[c]++}simN+=m;n-=m}drawBinom()}
+el('bn1').onclick=function(){simCast(1)};el('bn100').onclick=function(){simCast(100)};el('bn1000').onclick=function(){simCast(1000)};el('bn10000').onclick=function(){simCast(10000)};
+el('bnReset').onclick=function(){sim.fill(0);simN=0;drawBinom()};
+(function(){var svg=el('flatSvg'),W=360,H=200,L=8,R=8,T=30,B=34,pw=W-L-R,bw=pw/256,h='';
+  for(var i=0;i<256;i++)h+='<rect x="'+(L+i*bw).toFixed(2)+'" y="'+(H-B-80)+'" width="'+Math.max(.6,bw*.8).toFixed(2)+'" height="80" fill="'+(i%16===0?'#f5c518':'rgba(245,197,24,.55)')+'"/>';
+  h+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+(H-B)+'" y2="'+(H-B)+'" stroke="rgba(255,255,255,.25)"/>';
+  h+='<text x="'+(W/2)+'" y="'+(H-B-90)+'" text-anchor="middle" font-size="12" fill="#e8ecf5">each Odù: 1 / 256 = 0.391%</text>';
+  h+='<text x="'+L+'" y="'+(H-B+16)+'" font-size="11" fill="#8a9ab6">Èjìogbè</text><text x="'+(W-R)+'" y="'+(H-B+16)+'" text-anchor="end" font-size="11" fill="#8a9ab6">256th Odù</text>';
+  h+='<text x="'+(W/2)+'" y="'+(H-B+30)+'" text-anchor="middle" font-size="11" fill="#8a9ab6">256 Odù Ifá</text>';
+  svg.innerHTML=h;
+  el('pascalRow').innerHTML=WAYS.map(function(w,k){return k===8?'<b>'+w.toLocaleString('en-US')+'</b>':w.toLocaleString('en-US')}).join(' · ');
+})();
+
 // ── Start ────────────────────────────────────────────────
 [0,3,5,6,9,12,14].forEach(function(i){shells[i]=true});
-drawShells(false); renderConv(); renderArith(); buildGrid(); drawD8(); drawD16();
+drawShells(false); renderConv(); renderArith(); buildGrid(); drawD8(); drawD16(); drawBinom();
 })();
 </script>
 </body>
