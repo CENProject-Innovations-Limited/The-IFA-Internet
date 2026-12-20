@@ -144,6 +144,23 @@ section{padding:64px 0;border-top:1px solid var(--border)}
 .bar{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--orisa),#ff9cc4);min-width:2px}
 .prob{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.8rem;color:var(--muted)}
 
+/* 0+8D vs 0+16D */
+.dd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:26px}
+.dd__card{border-radius:var(--r-lg);padding:20px;border:1px solid}
+.dd__card--ifa{background:linear-gradient(160deg,rgba(245,197,24,.08),var(--card) 55%);border-color:rgba(245,197,24,.3)}
+.dd__card--orisa{background:linear-gradient(160deg,rgba(233,73,138,.1),var(--card) 55%);border-color:rgba(233,73,138,.35)}
+.dd__head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.dd__head h3{font-size:1.3rem}
+.dd svg{width:100%;max-width:460px;display:block;margin:6px auto 0}
+.dd svg .spoke{cursor:pointer}
+.dd svg .spoke:hover .hit{fill:rgba(255,255,255,.06)}
+.dd svg text{font-family:'Noto Sans',sans-serif}
+.dd__out{text-align:center;margin-top:6px}
+.dd__out b{display:block;font:800 1.3rem/1.25 var(--head)}
+.dd__out span{font-size:.85rem;color:var(--muted)}
+.dd__btns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.toggle.toggle--gold button[aria-pressed=true]{background:var(--gold);color:#1a1300}
+
 /* hex */
 .hexline{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
 .hexd{width:52px;text-align:center;border:1px solid var(--border-md);border-radius:10px;padding:8px 0 6px;background:var(--card)}
@@ -208,7 +225,7 @@ footer{padding:36px 0 50px;border-top:1px solid var(--border);color:var(--dim);f
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
 
 @media (max-width:960px){
-  .hero__grid,.lab,.grid2{grid-template-columns:minmax(0,1fr)}
+  .hero__grid,.lab,.grid2,.dd{grid-template-columns:minmax(0,1fr)}
   .hero__art{max-width:300px;order:-1}
   .basis{grid-template-columns:1fr}
   .basis__mid{flex-direction:row}
@@ -240,6 +257,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
       <a href="#basis">OrisaBasis</a>
       <a href="#orisa-computer">The Orisa Computer</a>
       <a href="#matrix">16 Orisa Matrix</a>
+      <a href="#d8-d16">0 + 8D vs 0 + 16D</a>
       <a href="#hex">OrisaHex</a>
       <a href="#calculator">Orisa Calculator</a>
       <a href="#tools">Duals</a>
@@ -419,6 +437,59 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
   </div>
 </section>
 
+<!-- ── 0+8D IFAMATRIX vs 0+16D ORISAMATRIX ─────────────── -->
+<section id="d8-d16">
+  <div class="wrap">
+    <div class="tag">IfaMatrix ⟷ OrisaMatrix</div>
+    <h2 class="h2">0 + 8D IfaMatrix and 0 + 16D OrisaMatrix</h2>
+    <p class="lead">The <a href="https://ifainternet.org/ifa-matrix/">IFA Matrix</a> is a <b>0 + 8D</b> space: an Ifa Circle (0, the Ground Reference State) at the centre of the Àtẹjìnlẹ̀ Ọ̀kánlẹ́jọ, with eight dimensions around it, read as the <b>STEAMSEX</b> fields or the <b>SIDECHRX</b> principles. Eight marks, each single or double, give 2 × 2 × 2 × 2 × 2 × 2 × 2 × 2 = <b>256</b> Odù Ifá: 256 Ifa Matrices. The OrisaMatrix is a <b>0 + 16D</b> space: Òpìrá (0, the Oyeku state) at the centre of the Àtẹ Òrìṣà, with sixteen cowries around it.</p>
+
+    <div class="dd">
+      <div class="dd__card dd__card--ifa">
+        <div class="dd__head">
+          <h3>0 + 8D IfaMatrix</h3>
+          <span class="toggle toggle--gold" role="group" aria-label="Dimension names">
+            <button id="d8Steam" aria-pressed="true">STEAMSEX</button>
+            <button id="d8Side" aria-pressed="false">SIDECHRX</button>
+          </span>
+        </div>
+        <p class="note" style="margin:0">Tap a dimension to switch its mark between single <b style="color:var(--gold)">|</b> and double <b style="color:var(--gold)">||</b>. Dimensions 1–4 are the right leg, 5–8 the left leg.</p>
+        <svg id="d8svg" viewBox="-60 0 520 400" role="group" aria-label="0 + 8D IfaMatrix"></svg>
+        <div class="dd__out" aria-live="polite"><b id="d8Name" class="yo"></b><span id="d8Sub"></span></div>
+        <div class="dd__btns"><button class="btn btn--sm btn--gold" id="d8Rand">Random Odù</button><button class="btn btn--sm" id="d8Ogbe">Èjìogbè</button><button class="btn btn--sm" id="d8Oyeku">Ọ̀yẹ̀kú Méjì</button></div>
+      </div>
+      <div class="dd__card dd__card--orisa">
+        <div class="dd__head">
+          <h3>0 + 16D OrisaMatrix</h3>
+          <span class="chip" style="color:#ffb3d1;border-color:rgba(233,73,138,.4)">Ẹẹ́rìndínlógún</span>
+        </div>
+        <p class="note" style="margin:0">Tap a dimension to turn its cowrie open or closed. The reading is the count of open cowries. Labels: the 8 SIDECHRX principles and their 8 anti-principles (′).</p>
+        <svg id="d16svg" viewBox="-20 0 440 400" role="group" aria-label="0 + 16D OrisaMatrix"></svg>
+        <div class="dd__out" aria-live="polite"><b id="d16Name" class="yo"></b><span id="d16Sub"></span></div>
+        <div class="dd__btns"><button class="btn btn--sm btn--orisa" id="d16Rand">Cast</button><button class="btn btn--sm" id="d16Zero">Òpìrá (0)</button><button class="btn btn--sm" id="d16All">Mẹ́rìndínlógún (16)</button></div>
+      </div>
+    </div>
+
+    <div class="tbl-scroll" style="margin-top:22px">
+      <table class="vs" style="min-width:680px">
+        <thead><tr><th></th><th style="color:var(--gold)">0 + 8D IfaMatrix</th><th style="color:var(--orisa)">0 + 16D OrisaMatrix</th></tr></thead>
+        <tbody>
+          <tr><td>Centre (0)</td><td>Ifa Circle: the Ground Reference State</td><td>Òpìrá: all closed, the Oyeku state, nothing</td></tr>
+          <tr><td>Space</td><td>Àtẹjìnlẹ̀ Ọ̀kánlẹ́jọ (0 + 8D space), Ọpọ́n Ifá</td><td>Àtẹ Òrìṣà (OrisaBoard)</td></tr>
+          <tr><td>Dimensions</td><td>8: STEAMSEX (Science, Technology, Engineering, Arts, Mathematics, Social science, Education, Others) or SIDECHRX (Symmetry, Invariance, Duality, Emergence, Composition, Holism, Reductionism, Others)</td><td>16: one per cowrie, e.g. SIDECHRX + Anti-SIDECHRX (8 + 8′)</td></tr>
+          <tr><td>Each dimension</td><td>One mark: single | or double ||</td><td>One cowrie: open or closed</td></tr>
+          <tr><td>How it is read</td><td>The <b>pattern</b>: which marks are single or double</td><td>The <b>count</b>: how many cowries are open</td></tr>
+          <tr><td>States</td><td>2⁸ = <b>256</b> Odù Ifá: 256 Ifa Matrices, all equally likely</td><td><b>17</b> counts (0 + 16) per cast; 16 × 16 = <b>256</b> with two casts; 2¹⁶ = 65,536 cowrie patterns behind them</td></tr>
+          <tr><td>Number code</td><td>IfaBin: 8 marks = 1 IfaByte = 2 OrisaHex digits</td><td>OrisaHex: 16 values per digit; 16 cowries = 4 OrisaHex digits</td></tr>
+          <tr><td>Basis</td><td>IfaBasis: Ogbe (Energy)</td><td>OrisaBasis: Oyeku (Anergy)</td></tr>
+          <tr><td>Bridge</td><td colspan="2">The 16 Ojú Odù of the IFA Matrix carry the 8 SIDECHRX principles and their 8 anti-principles: 8D + 8D′ = 16D. Read as 16 dimensions, they become the 0 + 16D OrisaMatrix.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:16px"><a class="btn btn--gold" href="https://ifainternet.org/ifa-matrix/#model-0-8d">Explore the 0 + 8D IFA Matrix ↗</a></p>
+  </div>
+</section>
+
 <!-- ── ORISAHEX ──────────────────────────────────────────── -->
 <section id="hex">
   <div class="wrap">
@@ -541,6 +612,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
         <div class="duo">
           <div><div class="duo__lbl">Orisa</div><h4>Ayò Alátẹṣà <span class="soon">In development</span></h4><p>Ayò Alátẹ Òrìṣà: the Òrìṣà Dual of Ayò Ọlọ́pọ́nfá, built on the Àtẹ Òrìṣà with sixteen woven pots (square and round forms) and Òrìṣà objects, read by counts of open cowries as in Ẹẹ́rìndínlógún.</p><a class="btn btn--sm" href="https://ifainternet.org/ifa-computing/kids/abacus/#alatesa">See the Ayò Alátẹṣà design ↗</a> <a class="btn btn--sm" href="https://playifagames.org/ayo-oloponfa/">Play on Ifa Games ↗</a></div>
           <div><div class="duo__lbl">Ifa</div><h4>Ayò Ọlọ́pọ́nfá</h4><p>Ayò Ọlọ́pọ́nfá Olójú Mẹ́rìndínlógún, the Ifa mancala of 16 pots, one for each principal Odù Ifá: the physical Ifa Abacus, made as a carved wooden board and a mat.</p><a class="btn btn--sm btn--gold" href="https://playifagames.org/ayo-oloponfa/">Play Ayò Ọlọ́pọ́nfá ↗</a> <a class="btn btn--sm btn--gold" href="https://ifainternet.org/ifa-computing/kids/abacus/#physical">The Ayò Ọlọ́pọ́nfá Kit ↗</a></div>
+        </div>
+      </div>
+      <div class="tool">
+        <h3>Matrix</h3>
+        <div class="tool__sub">OrisaMatrix (0 + 16D) ⟷ IfaMatrix (0 + 8D)</div>
+        <div class="duo">
+          <div><div class="duo__lbl">Orisa</div><h4>OrisaMatrix</h4><p>The 16 Orisa Matrix System: Òpìrá (0) plus sixteen cowrie dimensions, read by the count of open cowries; 16 × 16 = 256 with two casts.</p><a class="btn btn--sm" href="#d8-d16">Compare 0 + 8D and 0 + 16D</a></div>
+          <div><div class="duo__lbl">Ifa</div><h4>IfaMatrix</h4><p>The Matrix of Everything: an Ifa Circle plus eight dimensions (STEAMSEX or SIDECHRX), read as a pattern of marks: 256 Odù Ifá, 256 Ifa Matrices.</p><a class="btn btn--sm btn--gold" href="https://ifainternet.org/ifa-matrix/">Open the IFA Matrix ↗</a></div>
         </div>
       </div>
       <div class="tool">
@@ -869,9 +948,73 @@ function setMat(n,m,mode){selectTab('t-mat');N=n;el('mSize').value=n;el('mMode')
 function setConv(v,mode){selectTab('t-conv');el('convIn').value=v;el('convMode').value=mode;renderConv();toCalc()}
 function setArith(field,a,op,b){selectTab('t-arith');setField(field);el('aIn').value=a;el('bIn').value=b;el('opIn').value=op;renderArith();toCalc()}
 
+// ── 0+8D IfaMatrix vs 0+16D OrisaMatrix ──────────────
+// 16 principal Odù Ifá, marks top to bottom: 1 = single |, 2 = double ||
+var OJU=[['Ogbè',[1,1,1,1]],['Ọ̀yẹ̀kú',[2,2,2,2]],['Ìwòrì',[2,1,1,2]],['Òdí',[1,2,2,1]],['Ìrosùn',[1,1,2,2]],['Ọ̀wọ́nrín',[2,2,1,1]],['Ọ̀bàrà',[1,2,2,2]],['Ọ̀kànràn',[2,2,2,1]],
+  ['Ògúndá',[1,1,1,2]],['Ọ̀sá',[2,1,1,1]],['Ìká',[2,1,2,2]],['Òtúrúpọ̀n',[2,2,1,2]],['Òtúrá',[1,2,1,1]],['Ìrẹtẹ̀',[1,1,2,1]],['Ọ̀ṣẹ́',[1,2,1,2]],['Òfún',[2,1,2,1]]];
+function legName(m){var k=m.join('');for(var i=0;i<16;i++)if(OJU[i][1].join('')===k)return i;return -1}
+var STEAMSEX=['Science','Technology','Engineering','Arts','Mathematics','Social science','Education','Others'];
+var SIDECHRX=['Symmetry','Invariance','Duality','Emergence','Composition','Holism','Reductionism','Others'];
+var SIDE16=['S','I','D','E','C','H','R','X','S′','I′','D′','E′','C′','H′','R′','X′'];
+var d8=[1,1,1,1,1,1,1,1], d8Labels=STEAMSEX, d16=new Array(16).fill(false);
+var NS='http://www.w3.org/2000/svg';
+function hub(svg,txt,col,ring){
+  return '<circle cx="200" cy="200" r="150" fill="none" stroke="'+ring+'" stroke-dasharray="3 6"/>'+
+    '<circle cx="200" cy="200" r="34" fill="#06080e" stroke="'+col+'" stroke-width="5"/>'+
+    '<path d="M222 176 l10 -2 -3 10" fill="none" stroke="'+col+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+
+    '<text x="200" y="209" text-anchor="middle" font-size="24" font-weight="800" fill="'+col+'" style="font-family:JetBrains Mono,monospace">'+txt+'</text>';
+}
+function anchor(a){var c=Math.cos(a);return c>0.3?'start':c<-0.3?'end':'middle'}
+function drawD8(){
+  var svg=el('d8svg'), h=hub(svg,'0','#f5c518','rgba(245,197,24,.25)');
+  for(var i=0;i<8;i++){
+    var a=-Math.PI/2+i*Math.PI/4, cx=200+150*Math.cos(a), cy=200+150*Math.sin(a), lx=200+178*Math.cos(a), ly=200+182*Math.sin(a);
+    var rot=a*180/Math.PI+90, mark=d8[i]===1
+      ? '<rect x="-3" y="-13" width="6" height="26" rx="3" fill="#f5c518"/>'
+      : '<rect x="-9" y="-13" width="6" height="26" rx="3" fill="#f5c518"/><rect x="3" y="-13" width="6" height="26" rx="3" fill="#f5c518"/>';
+    h+='<g class="spoke" data-i="'+i+'" role="button" tabindex="0" aria-label="Dimension '+(i+1)+', '+d8Labels[i]+': '+(d8[i]===1?'single mark':'double mark')+'">'+
+      '<line x1="'+(200+34*Math.cos(a))+'" y1="'+(200+34*Math.sin(a))+'" x2="'+(200+128*Math.cos(a))+'" y2="'+(200+128*Math.sin(a))+'" stroke="rgba(245,197,24,.35)" stroke-width="2"/>'+
+      '<circle class="hit" cx="'+cx+'" cy="'+cy+'" r="22" fill="rgba(255,255,255,.02)" stroke="rgba(245,197,24,.45)"/>'+
+      '<g transform="translate('+cx.toFixed(1)+' '+cy.toFixed(1)+') rotate('+(rot%180).toFixed(0)+')">'+mark+'</g>'+
+      '<text x="'+lx.toFixed(1)+'" y="'+(ly+4).toFixed(1)+'" text-anchor="'+anchor(a)+'" font-size="12.5" fill="#c9d3e6">'+(i+1)+' · '+d8Labels[i]+'</text></g>';
+  }
+  svg.innerHTML=h;
+  var r=legName(d8.slice(0,4)), l=legName(d8.slice(4)), name;
+  if(r===0&&l===0)name='Èjìogbè (Ogbè Méjì)'; else if(r===l)name=OJU[r][0]+' Méjì'; else name=OJU[r][0]+' '+OJU[l][0];
+  el('d8Name').textContent=name;
+  el('d8Sub').textContent='Right leg '+OJU[r][0]+' · left leg '+OJU[l][0]+' · one of 256 Ifa Matrices';
+}
+el('d8svg').addEventListener('click',function(e){var g=e.target.closest('.spoke');if(!g)return;var i=+g.dataset.i;d8[i]=d8[i]===1?2:1;drawD8()});
+el('d8svg').addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var g=e.target.closest('.spoke');if(!g)return;e.preventDefault();var i=+g.dataset.i;d8[i]=d8[i]===1?2:1;drawD8();var n=el('d8svg').querySelector('.spoke[data-i="'+i+'"]');if(n)n.focus()});
+el('d8Steam').onclick=function(){d8Labels=STEAMSEX;el('d8Steam').setAttribute('aria-pressed',true);el('d8Side').setAttribute('aria-pressed',false);drawD8()};
+el('d8Side').onclick=function(){d8Labels=SIDECHRX;el('d8Side').setAttribute('aria-pressed',true);el('d8Steam').setAttribute('aria-pressed',false);drawD8()};
+el('d8Rand').onclick=function(){var r=new Uint8Array(8);crypto.getRandomValues(r);d8=[].map.call(r,function(x){return (x&1)+1});drawD8()};
+el('d8Ogbe').onclick=function(){d8=[1,1,1,1,1,1,1,1];drawD8()};
+el('d8Oyeku').onclick=function(){d8=[2,2,2,2,2,2,2,2];drawD8()};
+function drawD16(){
+  var svg=el('d16svg'), n=d16.filter(Boolean).length, h=hub(svg,String(n),'#e9498a','rgba(233,73,138,.25)');
+  for(var i=0;i<16;i++){
+    var a=-Math.PI/2+i*Math.PI/8, cx=200+150*Math.cos(a), cy=200+150*Math.sin(a), lx=200+183*Math.cos(a), ly=200+183*Math.sin(a), rot=a*180/Math.PI+90;
+    h+='<g class="spoke" data-i="'+i+'" role="button" tabindex="0" aria-label="Dimension '+(i+1)+', '+SIDE16[i]+': '+(d16[i]?'open':'closed')+'">'+
+      '<line x1="'+(200+34*Math.cos(a))+'" y1="'+(200+34*Math.sin(a))+'" x2="'+(200+132*Math.cos(a))+'" y2="'+(200+132*Math.sin(a))+'" stroke="'+(d16[i]?'rgba(233,73,138,.6)':'rgba(233,73,138,.2)')+'" stroke-width="2"/>'+
+      '<g transform="translate('+cx.toFixed(1)+' '+cy.toFixed(1)+') rotate('+rot.toFixed(0)+') scale(.62) translate(-20 -27)">'+cowrieSVG(d16[i]).replace('<svg viewBox="0 0 40 54" aria-hidden="true">','').replace('</svg>','')+'</g>'+
+      '<circle class="hit" cx="'+cx+'" cy="'+cy+'" r="19" fill="transparent"/>'+
+      '<text x="'+lx.toFixed(1)+'" y="'+(ly+4).toFixed(1)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#c9d3e6">'+SIDE16[i]+'</text></g>';
+  }
+  svg.innerHTML=h;
+  el('d16Name').textContent=ODU[n].yo;
+  el('d16Sub').textContent=n+' open · OrisaHex '+hexOf(n)+' · one of 17 readings (0 + 16)';
+}
+el('d16svg').addEventListener('click',function(e){var g=e.target.closest('.spoke');if(!g)return;var i=+g.dataset.i;d16[i]=!d16[i];drawD16()});
+el('d16svg').addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var g=e.target.closest('.spoke');if(!g)return;e.preventDefault();var i=+g.dataset.i;d16[i]=!d16[i];drawD16();var n=el('d16svg').querySelector('.spoke[data-i="'+i+'"]');if(n)n.focus()});
+el('d16Rand').onclick=function(){var r=new Uint8Array(16);crypto.getRandomValues(r);d16=[].map.call(r,function(x){return (x&1)===1});drawD16()};
+el('d16Zero').onclick=function(){d16.fill(false);drawD16()};
+el('d16All').onclick=function(){d16.fill(true);drawD16()};
+[0,2,5,7,8,11,13].forEach(function(i){d16[i]=true});
+
 // ── Start ────────────────────────────────────────────────
 [0,3,5,6,9,12,14].forEach(function(i){shells[i]=true});
-drawShells(false); renderConv(); renderArith(); buildGrid();
+drawShells(false); renderConv(); renderArith(); buildGrid(); drawD8(); drawD16();
 })();
 </script>
 </body>
