@@ -2,7 +2,7 @@
 /* IfaLMS ⇄ server bridge (JSON). IfaLMS (/ifa-lms/) calls this for sign-in,
    student accounts, enrolments, IGA scores and course progress.
    GET  lms.php?a=state
-   POST lms.php?a=login|logout|password|progress|save_users|save_progress|import   (JSON body, X-IFA-CSRF header) */
+   POST lms.php?a=login|logout|password|progress|save_users|save_buyer|save_progress|import   (JSON body, X-IFA-CSRF header) */
 declare(strict_types=1);
 require __DIR__ . '/lib.php';
 
@@ -48,7 +48,7 @@ function lms_user(array $r, array $d): array {
     'id' => 's' . $r['id'],
     'username' => $r['username'],
     'name' => $r['name'] ?: $r['username'],
-    'role' => $r['role'] === 'admin' ? 'admin' : 'student',
+    'role' => $r['role'] === 'admin' ? 'admin' : ($r['role'] === 'suite' ? 'suite' : 'student'),
     'premium' => $r['role'] === 'premium',
     'status' => $r['status'] === 'approved' ? 'approved' : 'pending',
     'suspended' => $r['status'] === 'suspended',
@@ -57,7 +57,10 @@ function lms_user(array $r, array $d): array {
     'enrolled' => array_values(array_filter((array)($d['enrolled'] ?? []), 'is_string')),
     'igaScores' => (object)(is_array($d['igaScores'] ?? null) ? $d['igaScores'] : []),
     'hasPassword' => !empty($r['password_hash']),
-  ];
+  ] + ($r['role'] === 'suite' ? [
+    'suiteBooks' => array_values(array_intersect((array)($d['suiteBooks'] ?? []), array_keys(SUITE_BOOKS))),
+    'suiteApps' => array_values(array_intersect((array)($d['suiteApps'] ?? []), array_keys(SUITE_APPS))),
+  ] : []);
 }
 function state(?array $u = null): array {
   $u = $u ?? current_user();
@@ -199,6 +202,45 @@ case 'save_users': {
     } catch (RuntimeException $e) { $errors[] = $e->getMessage(); }
   }
   out(['errors' => $errors] + state());
+}
+
+case 'save_buyer': {   // Premium IFA Internet Suite: create or edit one buyer account, with the books, apps and courses they paid for
+  admin_or_403();
+  $x = $in;
+  $id = sid($x['id'] ?? '');
+  $row = $id ? q('SELECT * FROM ifa_users WHERE id = ?', [$id])->fetch() : false;
+  if ($id && (!$row || $row['role'] !== 'suite')) fail('That buyer account wasn’t found.', 404);
+  if (!empty($x['remove'])) {
+    if (!$row) fail('That buyer account wasn’t found.', 404);
+    q("DELETE FROM ifa_users WHERE id = ? AND role = 'suite'", [$id]);
+    out(state());
+  }
+  try {
+    $name = trim(mb_substr((string)($x['name'] ?? ''), 0, 120));
+    $program = in_array($x['program'] ?? '', PROGRAMS, true) ? $x['program'] : 'adults';
+    $status = in_array($x['status'] ?? '', STATUSES, true) ? $x['status'] : 'approved';
+    $pw = trim((string)($x['password'] ?? ''));
+    if ($pw !== '' && ($pp = password_problem($pw))) throw new RuntimeException($pp);
+    if ($row) {
+      $uname = check_username((string)($x['username'] ?? $row['username']), $id);
+      q('UPDATE ifa_users SET name = ?, username = ?, program = ?, status = ? WHERE id = ?', [$name ?: $uname, $uname, $program, $status, $id]);
+      if ($status !== 'approved' && $row['status'] === 'approved') end_all_sessions($id);
+      if ($pw !== '') { q('UPDATE ifa_users SET password_hash = ?, must_change = 1 WHERE id = ?', [password_hash($pw, PASSWORD_DEFAULT), $id]); end_all_sessions($id); }
+    } else {
+      if ($pw === '') throw new RuntimeException('Give the buyer a starting password (they choose their own when they first sign in).');
+      $uname = check_username((string)($x['username'] ?? ''));
+      q('INSERT INTO ifa_users (username, name, email, password_hash, role, status, program, created_at, must_change) VALUES (?,?,?,?,?,?,?,?,?)',
+        [$uname, $name ?: $uname, null, password_hash($pw, PASSWORD_DEFAULT), 'suite', $status, $program, now(), 1]);
+      $id = (int)db()->lastInsertId();
+    }
+    $d = lms_data($id);
+    $d['suiteBooks'] = array_values(array_intersect(clean_ids($x['suiteBooks'] ?? []), array_keys(SUITE_BOOKS)));
+    $d['suiteApps'] = array_values(array_intersect(clean_ids($x['suiteApps'] ?? []), array_keys(SUITE_APPS)));
+    $d['enrolled'] = clean_ids($x['enrolled'] ?? []);
+    if (empty($d['joinDate'])) $d['joinDate'] = gmdate('Y-m-d');
+    save_data($id, $d);
+  } catch (RuntimeException $e) { fail($e->getMessage()); }
+  out(['savedId' => 's' . $id] + state());
 }
 
 case 'save_progress': {

@@ -29,7 +29,7 @@ if (must_change($u) && $u['status'] === 'approved') {   // old shared IfaLMS pas
   $accept = $_SERVER['HTTP_ACCEPT'] ?? '';
   if (str_ends_with($path, '/') || preg_match('/\.html?$/i', $path) || str_contains($accept, 'text/html')) redirect(auth_url('account.php', ['must' => 1, 'next' => $uri]));
 }
-if (!can_enter($u, $area)) {
+if (!can_enter($u, $area, $path)) {
   $accept = $_SERVER['HTTP_ACCEPT'] ?? '';
   $isPage = str_ends_with($path, '/') || preg_match('/\.html?$/i', $path) || str_contains($accept, 'text/html');
   if ($isPage) redirect(auth_url('login.php', ['next' => $uri] + ($u ? ['denied' => 1] : [])));

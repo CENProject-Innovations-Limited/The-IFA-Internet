@@ -1332,7 +1332,26 @@ const IFABOK_LIBRARY = [
     color: '#f5c518',
     desc: 'Science, Technology, Engineering, Arts and Mathematics through the 256 Odù Ifá — with Yorùbá STEAM terms, the IFA Internet platforms, quizzes and nine IfaProject builds.',
   },
+  {
+    id: 'ifa-orisa-games-playbook',
+    title: 'Ifa-Orisa Games — Student Playbook',
+    yoruba: 'Ìtọ́sọ́nà Akẹ́kọ̀ọ́ fún Eré Ifá-Òrìṣà',
+    edition: 'IFABOK Course: IfaProject · Kids & Teen Edition',
+    course: 'IfaProject',
+    featured: true,
+    author: 'Olorunosenkanti Abiodun Adedeji',
+    publisher: 'CENProject',
+    pages: 24,
+    size: '1.2 MB',
+    ages: 'Ages 4+',
+    file: './ifabok/Ifa_Orisa_Games_Student_Playbook.pdf?v=20261216b',
+    cover: './ifabok/Ifa_Orisa_Games_Student_Playbook_cover.jpg?v=20261216b',
+    programs: ['kids', 'adults', 'professionals'],
+    color: '#2a9d8f',
+    desc: 'An instruction guide in Yorùbá and English for building the Ifa-Orisa Games: Ayò Ọlọ́pọ́nfá, IfáLudo, IfáMod, the Ifa Abacus Games, Eré Ayò Ọpọ́n Ọ̀rọ̀ with Atúmọ̀ Èdè Ifá (IfaDictionary), and your own IfaX and OrisaX games.',
+  },
 ];
+const IFABOK_FEATURED = IFABOK_LIBRARY.find(m => m.featured) || IFABOK_LIBRARY[0];
 
 
 // ─── ANNOUNCEMENTS ────────────────────────────────────────────────────────────
@@ -1347,16 +1366,24 @@ const ANNOUNCEMENTS = [
 // ─── IFA PLATFORMS ────────────────────────────────────────────────────────────
 
 const PLATFORMS = [
-  { label: 'Ifagram',            sym: '◈',   color: '#f0920c', href: 'https://ifainternet.org/ifagram/kids/',             desc: 'Visual knowledge graphs' },
-  { label: 'Ifa Periodic Table', sym: '⊞',   color: '#00c87c', href: 'https://ifainternet.org/ifa-periodic-table/kids/',  desc: '256 Odu matrix' },
-  { label: 'IfaYor',             sym: 'Yor',  color: '#8b5cf6', href: 'https://ifainternet.org/ifa-yor/',                  desc: 'Yoruba language system' },
-  { label: 'IfaNote',            sym: '✎',   color: '#f5c518', href: 'https://ifainternet.org/ifa-notebook/env-pro/',      desc: 'Math, notes & code' },
-  { label: 'Ifa Lens',           sym: '🔬',  color: '#3b9eff', href: 'https://ifainternet.org/ifa-lens/playground/',       desc: 'Symbolic exploration' },
-  { label: 'IFA Code Lab',       sym: '</>', color: '#8b5cf6', href: 'https://ifainternet.org/ifa-mathematics-toe-mathematics/ifa-code/ifa-code-lab/', desc: 'IfaScratch, IfaPython & 16 PLs' },
-  { label: 'Ifa Games',          sym: '⬡',   color: '#e9498a', href: 'https://www.playifagames.org/',                      desc: 'Interactive math problems' },
-  { label: 'Ifa AI',             sym: 'AI',  color: '#14b8d4', href: 'https://www.ifainternet.org/ifai/',                  desc: 'Guided investigations' },
-  { label: 'Ifa Computer',       sym: '⊡',   color: '#00c8a0', href: 'https://ifainternet.org/ifa-computing/kids/',        desc: 'Apps & sharing' },
+  { id: 'ifagram', signin: true, label: 'Ifagram',            sym: '◈',   color: '#f0920c', href: 'https://ifainternet.org/ifagram/kids/',             desc: 'Visual knowledge graphs' },
+  { id: 'ifa-periodic-table', label: 'Ifa Periodic Table', sym: '⊞',   color: '#00c87c', href: 'https://ifainternet.org/ifa-periodic-table/kids/',  desc: '256 Odu matrix' },
+  { id: 'ifayor', label: 'IfaYor',             sym: 'Yor',  color: '#8b5cf6', href: 'https://ifainternet.org/ifa-yor/',                  desc: 'Yoruba language system' },
+  { id: 'ifanote', signin: true, label: 'IfaNote',            sym: '✎',   color: '#f5c518', href: 'https://ifainternet.org/ifa-notebook/env-pro/',      desc: 'Math, notes & code' },
+  { id: 'ifa-lens', signin: true, label: 'Ifa Lens',           sym: '🔬',  color: '#3b9eff', href: 'https://ifainternet.org/ifa-lens/playground/',       desc: 'Symbolic exploration' },
+  { id: 'ifa-code-lab', signin: true, label: 'IFA Code Lab',       sym: '</>', color: '#8b5cf6', href: 'https://ifainternet.org/ifa-mathematics-toe-mathematics/ifa-code/ifa-code-lab/', desc: 'IfaScratch, IfaPython & 16 PLs' },
+  { id: 'ifa-games', label: 'Ifa Games',          sym: '⬡',   color: '#e9498a', href: 'https://www.playifagames.org/',                      desc: 'Interactive math problems' },
+  { id: 'ifai', label: 'Ifa AI',             sym: 'AI',  color: '#14b8d4', href: 'https://www.ifainternet.org/ifai/',                  desc: 'Guided investigations' },
+  { id: 'ifa-computer', label: 'Ifa Computer',       sym: '⊡',   color: '#00c8a0', href: 'https://ifainternet.org/ifa-computing/kids/',        desc: 'Apps & sharing' },
 ];
+
+// Premium IFA Internet Suite: every app an admin can give a buyer (same ids as SUITE_APPS in ifa-auth/lib.php).
+// signin: the app needs an IFA Academy sign-in, so a buyer can open it only if it is ticked for them.
+const SUITE_APP_CATALOG = [
+  ...PLATFORMS,
+  { id: 'ile-aro', signin: true, label: 'Ilé Arọ́', sym: '⌬', color: '#d97706', href: 'https://ifainternet.org/ifa-labs/ile-aro/', desc: 'IfaCAD & OrisaCAD playground' },
+];
+const SUITE_PROGRAM_LABEL = { kids: 'Kids & Teens', adults: 'Adults', professionals: 'Professionals' };
 
 // ─── IGA ATTRIBUTES ───────────────────────────────────────────────────────────
 
@@ -1865,8 +1892,10 @@ function MaterialViewer({ material, isCompleted, onComplete, onBack }) {
 
 // ─── PLATFORM LINKS ──────────────────────────────────────────────────────────
 
-function PlatformLinks({ variant }) {
+function PlatformLinks({ variant, only }) {
   const isMobile = variant === 'mobile';
+  const list = only ? SUITE_APP_CATALOG.filter(p => only.includes(p.id)) : PLATFORMS;
+  if (!list.length) return null;
   const wrap    = isMobile ? 'mobile-nav__platforms'  : 'sidebar__platforms';
   const lbl     = isMobile ? 'mobile-nav__plat-label' : 'sidebar__platforms-label';
   const link    = isMobile ? 'mobile-nav__plat-link'  : 'sidebar__platform-link';
@@ -1875,9 +1904,9 @@ function PlatformLinks({ variant }) {
   return (
     <div className={wrap}>
       <div className={lbl}>
-        {isMobile ? 'ILX·Ifa' : 'Integrated Learning Experience with Ifa'}
+        {only ? (isMobile ? 'My Apps' : 'My IFA Internet Apps') : isMobile ? 'ILX·Ifa' : 'Integrated Learning Experience with Ifa'}
       </div>
-      {PLATFORMS.map((p, i) => (
+      {list.map((p, i) => (
         <a key={i}
            className={`${link} plat-link`}
            href={p.href}
@@ -1907,8 +1936,8 @@ function PlatformLinks({ variant }) {
 
 // ─── MOBILE BOTTOM NAV ────────────────────────────────────────────────────────
 
-function MobileStudentNav({ activeView, setStudentView, onLogout, user }) {
-  const nav = [
+function MobileStudentNav({ activeView, setStudentView, onLogout, user, items, apps }) {
+  const nav = items || [
     { id: 'home',    label: 'Home',    sym: '⌂' },
     { id: 'courses', label: 'Courses', sym: '◈' },
     { id: 'library', label: 'Library', sym: '▤' },
@@ -1920,7 +1949,7 @@ function MobileStudentNav({ activeView, setStudentView, onLogout, user }) {
     : 'https://ifainternet.org/ifa-periodic-table/';
   return (
     <nav className="mobile-nav">
-      <PlatformLinks variant="mobile" />
+      <PlatformLinks variant="mobile" only={apps} />
       <div className="mobile-nav__bar">
         {nav.map(n => (
           <button key={n.id}
@@ -1943,6 +1972,7 @@ function MobileAdminNav({ activeView, setAdminView, onLogout, pendingCount }) {
   const nav = [
     { id: 'overview',  label: 'Overview', sym: '◈' },
     { id: 'students',  label: 'Students', sym: '◯' },
+    { id: 'buyers',    label: 'Buyers',   sym: '★' },
     { id: 'courses',   label: 'Courses',  sym: '⬡' },
     { id: 'library',   label: 'Library',  sym: '▤' },
     { id: 'analytics', label: 'Stats',    sym: '∿' },
@@ -1974,8 +2004,8 @@ function MobileAdminNav({ activeView, setAdminView, onLogout, pendingCount }) {
 
 // ─── STUDENT SIDEBAR ──────────────────────────────────────────────────────────
 
-function StudentSidebar({ activeView, setStudentView, user, onLogout }) {
-  const nav = [
+function StudentSidebar({ activeView, setStudentView, user, onLogout, items, apps, sub, progLabel }) {
+  const nav = items || [
     { id: 'home',    label: 'Dashboard',   sym: '⌂' },
     { id: 'courses', label: 'My Courses',  sym: '◈' },
     { id: 'library', label: 'IFABOK Library', sym: '▤' },
@@ -1988,7 +2018,7 @@ function StudentSidebar({ activeView, setStudentView, user, onLogout }) {
         <img src="../src/assets/itoe_logo.png" alt="iTOE" className="sidebar__logo" />
         <div>
           <div className="sidebar__site">IfaLMS</div>
-          <div className="sidebar__sub">Ifacodemy</div>
+          <div className="sidebar__sub">{sub || 'Ifacodemy'}</div>
         </div>
       </div>
       <nav className="sidebar__nav">
@@ -2002,13 +2032,13 @@ function StudentSidebar({ activeView, setStudentView, user, onLogout }) {
         ))}
       </nav>
 
-      <PlatformLinks variant="sidebar" />
+      <PlatformLinks variant="sidebar" only={apps} />
 
       <div className="sidebar__user">
         <div className="sidebar__avatar">{user.name.charAt(0)}</div>
         <div className="sidebar__info">
           <div className="sidebar__name">{user.name}</div>
-          <div className="sidebar__prog">{user.program === 'kids' ? 'Kids Programme' : user.program === 'professionals' ? 'Professionals Programme' : 'Adults Programme'}</div>
+          <div className="sidebar__prog">{progLabel ? progLabel : user.program === 'kids' ? 'Kids Programme' : user.program === 'professionals' ? 'Professionals Programme' : 'Adults Programme'}</div>
         </div>
         <button className="sidebar__logout" onClick={onLogout} title="Sign out"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M10 3v7"/><path d="M6.4 5.4A7 7 0 1 0 13.6 5.4"/></svg></button>
       </div>
@@ -2091,7 +2121,7 @@ function StudentHome({ user, courses, completedMats, igaScores, setStudentView, 
         <button className="lib-banner" onClick={() => setStudentView('library')}>
           <span className="lib-banner__sym">▤</span>
           <span className="lib-banner__text">
-            <b>New in the IFABOK Library:</b> {IFABOK_LIBRARY[0].title.split(' — ')[0]}{IFABOK_LIBRARY[0].yoruba ? ' · ' + IFABOK_LIBRARY[0].yoruba : ''}
+            <b>New in the IFABOK Library:</b> {IFABOK_FEATURED.title.split(' — ')[0]}{IFABOK_FEATURED.yoruba ? ' · ' + IFABOK_FEATURED.yoruba : ''}
             <span className="lib-banner__sub">Read it here or download the PDF</span>
           </span>
           <span className="lib-banner__go">Open →</span>
@@ -2461,6 +2491,176 @@ function StudentApp({ user, onLogout, courses, setCourses, progress, setProgress
   );
 }
 
+// ─── PREMIUM IFA INTERNET SUITE: BUYER APP ("My Purchases") ──────────────────
+// Buyers of IFABOK books, courses and apps. They see only what an admin ticked
+// for them in Suite Buyers. The server (ifa-auth) blocks every other book file
+// and sign-in app, so this page only decides what to show.
+
+function BuyerApp({ user, onLogout, courses, progress, setProgress }) {
+  const [view, setView] = useState('purchases');
+  const [selectedCourseId, setSelectedCourseId] = useState(null);
+  const [selectedMaterialId, setSelectedMaterialId] = useState(null);
+  const [bookId, setBookId] = useState(null);
+
+  const completedMats = getCompletedMaterials(progress, user.id);
+  const myCourses = courses.filter(c => (user.enrolled || []).includes(c.id));
+  const selectedCourse = courses.find(c => c.id === selectedCourseId) || null;
+  const selectedMaterial = selectedCourse
+    ? selectedCourse.weeks.flatMap(w => w.materials).find(m => m.id === selectedMaterialId)
+    : null;
+  const book = bookId ? IFABOK_LIBRARY.find(m => m.id === bookId && (user.suiteBooks || []).includes(m.id)) : null;
+
+  function markComplete(matId) {
+    setProgress({ ...progress, [user.id]: { ...progress[user.id], completedMaterials: { ...completedMats, [matId]: true } } });
+  }
+  function navTo(v) { setView(v); setSelectedCourseId(null); setSelectedMaterialId(null); setBookId(null); }
+  function openCourse(id) { setSelectedCourseId(id); setSelectedMaterialId(null); setView('course'); }
+
+  const items = [
+    { id: 'purchases', label: 'My Purchases', short: 'Purchases', sym: '★' },
+    ...(myCourses.length ? [{ id: 'courses', label: 'My Courses', short: 'Courses', sym: '◈' }] : []),
+    { id: 'profile', label: 'Profile', short: 'Profile', sym: '◉' },
+  ];
+  const active = view === 'course' || view === 'material' ? 'courses' : view;
+  const apps = user.suiteApps || [];
+
+  return (
+    <div className="app-shell">
+      <StudentSidebar activeView={active} setStudentView={navTo} user={user} onLogout={onLogout}
+        items={items} apps={apps} sub="Premium IFA Internet Suite" progLabel={'Suite · ' + (SUITE_PROGRAM_LABEL[user.program] || 'Adults')} />
+      <main className="app-main">
+        {view === 'purchases' && !book && (
+          <BuyerPurchases user={user} myCourses={myCourses} completedMats={completedMats}
+            onReadBook={setBookId} onOpenCourse={openCourse} />
+        )}
+        {view === 'purchases' && book && <IfabokReader item={book} onBack={() => setBookId(null)} />}
+        {view === 'courses' && !selectedCourseId && (
+          <StudentCourseList user={user} courses={courses} completedMats={completedMats}
+            setStudentView={setView} setSelectedCourse={setSelectedCourseId} />
+        )}
+        {view === 'course' && selectedCourse && !selectedMaterialId && (
+          <StudentCourseDetail course={selectedCourse} completedMats={completedMats}
+            setStudentView={setView} setSelectedWeek={() => {}} setSelectedMaterial={setSelectedMaterialId}
+            onBack={() => { setSelectedCourseId(null); setView('courses'); }} />
+        )}
+        {view === 'material' && selectedMaterial && (
+          <MaterialViewer material={selectedMaterial}
+            isCompleted={!!completedMats[selectedMaterial.id]}
+            onComplete={markComplete}
+            onBack={() => { setSelectedMaterialId(null); setView('course'); }} />
+        )}
+        {view === 'profile' && <BuyerProfile user={user} myCourses={myCourses} />}
+      </main>
+      <MobileStudentNav activeView={active} setStudentView={navTo} onLogout={onLogout} user={user}
+        apps={apps} items={items.map(n => ({ ...n, label: n.short }))} />
+    </div>
+  );
+}
+
+function BuyerPurchases({ user, myCourses, completedMats, onReadBook, onOpenCourse }) {
+  const apps = SUITE_APP_CATALOG.filter(p => (user.suiteApps || []).includes(p.id));
+  const first = (user.name || '').split(' ')[0];
+  return (
+    <div className="buyer">
+      <div className="buyer-hero">
+        <div className="buyer-hero__badge">★ Premium IFA Internet Suite</div>
+        <h2 className="s-page-title">My Purchases</h2>
+        <p className="lib__sub">Ẹ kú àbọ̀{first ? ', ' + first : ''}! Here are the IFABOK books, apps{myCourses.length ? ' and courses' : ''} on your account.</p>
+        <div className="buyer-hero__counts">
+          <span><b>{(user.suiteBooks || []).length}</b> {(user.suiteBooks || []).length === 1 ? 'book' : 'books'}</span>
+          <span><b>{apps.length}</b> {apps.length === 1 ? 'app' : 'apps'}</span>
+          <span><b>{myCourses.length}</b> {myCourses.length === 1 ? 'course' : 'courses'}</span>
+        </div>
+      </div>
+
+      <section className="buyer-section">
+        <IfabokLibrary user={user} onRead={onReadBook} compact title="My Books"
+          sub="Read online or download the PDF to keep." />
+      </section>
+
+      <section className="buyer-section">
+        <h3 className="buyer-section__title">My Apps</h3>
+        <p className="lib__sub">Each app opens in a new tab, already signed in.</p>
+        {apps.length === 0 ? (
+          <div className="empty-state">No apps on your account yet.</div>
+        ) : (
+          <div className="buyer-apps">
+            {apps.map(p => (
+              <a key={p.id} className="buyer-app" href={p.href} target="_blank" rel="noopener noreferrer" style={{ '--plat-color': p.color }}>
+                <span className="buyer-app__sym">{p.sym}</span>
+                <span className="buyer-app__text">
+                  <span className="buyer-app__name">{p.label}</span>
+                  <span className="buyer-app__desc">{p.desc}</span>
+                </span>
+                <span className="buyer-app__go">Open ↗</span>
+              </a>
+            ))}
+          </div>
+        )}
+      </section>
+
+      {myCourses.length > 0 && (
+        <section className="buyer-section">
+          <h3 className="buyer-section__title">My Courses</h3>
+          <div className="buyer-courses">
+            {myCourses.map(c => {
+              const pct = getCourseProgress(c, completedMats);
+              return (
+                <button key={c.id} className="buyer-course" style={{ '--cc-color': c.color }} onClick={() => onOpenCourse(c.id)}>
+                  <span className="buyer-course__sym">{c.sym}</span>
+                  <span className="buyer-app__text">
+                    <span className="buyer-app__name">{c.title}</span>
+                    <span className="buyer-app__desc">{c.subtitle}</span>
+                  </span>
+                  <span className="buyer-course__pct">{pct}%</span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}
+
+function BuyerProfile({ user, myCourses }) {
+  const [showPw, setShowPw] = useState(false);
+  return (
+    <div className="s-profile">
+      <h2 className="s-page-title">My Profile</h2>
+      <div className="profile-card">
+        <div className="profile-avatar">{user.name.charAt(0)}</div>
+        <h3 className="profile-name">{user.name}</h3>
+        <div className="profile-role">Premium IFA Internet Suite · {SUITE_PROGRAM_LABEL[user.program] || 'Adults'}</div>
+        <div className="profile-stats">
+          <div className="profile-stat"><div className="profile-stat__val">{(user.suiteBooks || []).length}</div><div className="profile-stat__label">Books</div></div>
+          <div className="profile-stat"><div className="profile-stat__val">{(user.suiteApps || []).length}</div><div className="profile-stat__label">Apps</div></div>
+          <div className="profile-stat"><div className="profile-stat__val">{myCourses.length}</div><div className="profile-stat__label">Courses</div></div>
+        </div>
+        <div className="profile-info">
+          <div className="profile-info__row"><span>Username</span><span>{user.username}</span></div>
+          <div className="profile-info__row"><span>Account</span><span>Suite buyer</span></div>
+          <div className="profile-info__row"><span>Member since</span><span>{fmtDate(user.joinDate)}</span></div>
+          <div className="profile-info__row"><span>Status</span><span className="badge badge--approved">Active</span></div>
+        </div>
+      </div>
+      <div className="sync-card">
+        <div className="sync-card__header" onClick={() => setShowPw(v => !v)}>
+          <span className="sync-card__title">🔑 Change Password</span>
+          <span className="sync-card__hint">One password opens your books, apps and courses on any device.</span>
+          <span className="sync-card__chevron">{showPw ? '▲' : '▼'}</span>
+        </div>
+        {showPw && (
+          <div className="sync-card__body">
+            <input type="text" value={user.username} autoComplete="username" readOnly hidden />
+            <PasswordForm />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 // ─── IFABOK LIBRARY (students and admins) ─────────────────────────────────────
 
 function IfabokReader({ item, onBack }) {
@@ -2483,23 +2683,28 @@ function IfabokReader({ item, onBack }) {
   );
 }
 
-function IfabokLibrary({ user, isAdmin }) {
-  const [readingId, setReadingId] = useState(null);
-  const items = isAdmin ? IFABOK_LIBRARY : IFABOK_LIBRARY.filter(m => !m.programs || !user || !user.program || m.programs.includes(user.program));
+function IfabokLibrary({ user, isAdmin, onRead, title, sub, compact }) {
+  const [readingId, setReadingIdRaw] = useState(null);
+  const setReadingId = onRead || setReadingIdRaw;
+  const items = isAdmin ? IFABOK_LIBRARY
+    : user && user.role === 'suite' ? IFABOK_LIBRARY.filter(m => (user.suiteBooks || []).includes(m.id))   // Suite buyers: only the books they bought
+    : IFABOK_LIBRARY.filter(m => !m.programs || !user || !user.program || m.programs.includes(user.program));
   const reading = items.find(m => m.id === readingId);
   if (reading) return <IfabokReader item={reading} onBack={() => setReadingId(null)} />;
+  const isSuite = !isAdmin && user && user.role === 'suite';
 
   return (
     <div className="lib">
       <div className={isAdmin ? 'admin-page-header' : 's-courses__header'}>
         <div>
-          <h2 className={isAdmin ? 'admin-page-title' : 's-page-title'}>IFABOK Library</h2>
-          <p className="lib__sub">Read and download IFA Body of Knowledge materials{isAdmin ? ' — this is what your students see.' : '.'}</p>
+          {compact ? <h3 className="buyer-section__title">{title}</h3>
+            : <h2 className={isAdmin ? 'admin-page-title' : 's-page-title'}>{title || 'IFABOK Library'}</h2>}
+          <p className="lib__sub">{sub || <>Read and download IFA Body of Knowledge materials{isAdmin ? ' — this is what your students see. Suite buyers see only the books ticked for them in Suite Buyers.' : '.'}</>}</p>
         </div>
       </div>
 
       {items.length === 0 ? (
-        <div className="empty-state">No IFABOK materials for your programme yet.</div>
+        <div className="empty-state">{isSuite ? 'No books on your account yet. If you bought an IFABOK book, please contact the IFA Internet team.' : 'No IFABOK materials for your programme yet.'}</div>
       ) : (
         <div className="lib__grid">
           {items.map(m => (
@@ -2532,11 +2737,12 @@ function IfabokLibrary({ user, isAdmin }) {
         <div className="admin-panel lib__howto">
           <h3 className="lib__howto-title">Adding more IFABOK materials</h3>
           <ol>
-            <li>Upload the PDF and a cover image (JPG or PNG) to <code>public_html/ifa-lms/ifabok/</code> in cPanel File Manager.</li>
+            <li>Upload the PDF and a cover image (<code>NAME.pdf</code> and <code>NAME_cover.jpg</code>) to <code>ifainternet.org/ifa-lms/ifabok/</code> in cPanel File Manager.</li>
             <li>Add an entry for it to <code>IFABOK_LIBRARY</code> near the top of <code>ifa-lms/src/App.jsx</code>, and choose which programmes see it.</li>
+            <li>To sell it in the Premium IFA Internet Suite, also add <code>'book-id' =&gt; 'NAME'</code> to <code>SUITE_BOOKS</code> in <code>ifa-auth/lib.php</code>. It then appears as a tick box in Suite Buyers.</li>
             <li>Raise the <code>?v=</code> number for <code>App.jsx</code> in <code>ifa-lms/index.html</code> so browsers load the new list.</li>
           </ol>
-          <p className="lib__howto-note">Files in that folder open only for signed-in, approved IfaLMS accounts (students, premium users and admins).</p>
+          <p className="lib__howto-note">Files in that folder open only for signed-in, approved IfaLMS accounts: students, premium users and admins see every book; Suite buyers can open only the books ticked for them.</p>
         </div>
       )}
     </div>
@@ -2603,6 +2809,7 @@ function AdminSidebar({ activeView, setAdminView, onLogout, pendingCount }) {
   const nav = [
     { id: 'overview',  label: 'Overview',  sym: '◈' },
     { id: 'students',  label: 'Students',  sym: '◯' },
+    { id: 'buyers',    label: 'Suite Buyers', sym: '★' },
     { id: 'courses',   label: 'Courses',   sym: '⬡' },
     { id: 'library',   label: 'IFABOK Library', sym: '▤' },
     { id: 'analytics', label: 'Analytics', sym: '∿' },
@@ -3536,12 +3743,211 @@ function AdminApp({ onLogout, users, setUsers, courses, setCourses, progress, se
       <main className="app-main">
         {adminView === 'overview'  && <AdminOverview users={users} courses={courses} />}
         {adminView === 'students'  && <AdminStudents users={users} setUsers={setUsers} courses={courses} progress={progress} setProgress={setProgress} saveAll={saveAll} />}
+        {adminView === 'buyers'    && <AdminBuyers users={users} courses={courses} />}
         {adminView === 'courses'   && <AdminCourses courses={courses} setCourses={setCourses} saveAll={saveAll} />}
         {adminView === 'library'   && <IfabokLibrary isAdmin />}
         {adminView === 'analytics' && <AdminAnalytics users={users} courses={courses} progress={progress} />}
         {adminView === 'settings'  && <AdminSettings users={users} setUsers={setUsers} saveAll={saveAll} />}
       </main>
       <MobileAdminNav activeView={adminView} setAdminView={setAdminView} onLogout={onLogout} pendingCount={pendingCount} />
+    </div>
+  );
+}
+
+// ─── ADMIN: SUITE BUYERS (Premium IFA Internet Suite) ────────────────────────
+
+const EMPTY_BUYER = { id: '', name: '', username: '', password: '', program: 'kids', status: 'approved', suiteBooks: [], suiteApps: [], enrolled: [] };
+
+function AdminBuyers({ users, courses }) {
+  const [form, setForm] = useState(null);        // the buyer being added or edited
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [query, setQuery] = useState('');
+  const panelRef = useRef(null);
+
+  const buyers = users.filter(u => u.role === 'suite');
+  const q = query.trim().toLowerCase();
+  const shown = q ? buyers.filter(b => (b.name + ' ' + b.username).toLowerCase().includes(q)) : buyers;
+
+  useEffect(() => {
+    if (form && panelRef.current) panelRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, [form && form.id, !!form]);
+
+  function startAdd() { setError(''); setForm({ ...EMPTY_BUYER }); }
+  function startEdit(b) {
+    setError('');
+    setForm({ id: b.id, name: b.name, username: b.username, password: '', program: b.program || 'adults',
+      status: b.suspended ? 'suspended' : b.status, suiteBooks: b.suiteBooks || [], suiteApps: b.suiteApps || [], enrolled: b.enrolled || [] });
+  }
+  function toggle(key, id) {
+    setForm(f => ({ ...f, [key]: f[key].includes(id) ? f[key].filter(x => x !== id) : [...f[key], id] }));
+  }
+  async function save() {
+    setBusy(true); setError('');
+    try {
+      const s = await api('save_buyer', { ...form, id: form.id || undefined });
+      PUSH_STATE(s); setForm(null);
+    } catch (err) { setError(err.message); }
+    finally { setBusy(false); }
+  }
+  async function remove(b) {
+    if (!confirm(`Remove ${b.name}'s Suite account? They will lose access to their books, apps and courses. This cannot be undone.`)) return;
+    try { PUSH_STATE(await api('save_buyer', { id: b.id, remove: true })); if (form && form.id === b.id) setForm(null); }
+    catch (err) { alert(err.message); }
+  }
+
+  const isNew = form && !form.id;
+  const canSave = form && form.name.trim() && form.username.trim() && (!isNew || form.password.trim().length >= 8);
+
+  const editor = form && (
+    <div className="student-edit-panel buyer-editor" ref={panelRef}>
+      <h3 className="buyer-editor__title">{isNew ? 'New Suite buyer' : 'Edit ' + form.name}</h3>
+      <div className="student-edit-panel__grid">
+        <div className="add-student-form__field">
+          <label className="add-student-form__label">Full Name</label>
+          <input className="editor-input" placeholder="e.g. Ade Okafor" value={form.name}
+            onChange={e => setForm({ ...form, name: e.target.value })} />
+        </div>
+        <div className="add-student-form__field">
+          <label className="add-student-form__label">Username</label>
+          <input className="editor-input" placeholder="e.g. ade.okafor" value={form.username}
+            onChange={e => setForm({ ...form, username: e.target.value })} />
+        </div>
+        <div className="add-student-form__field">
+          <label className="add-student-form__label">{isNew ? 'Starting Password' : 'New Password'}</label>
+          <input className="editor-input" type="text" autoComplete="off" value={form.password}
+            placeholder={isNew ? 'At least 8 characters — they choose their own after' : 'Leave blank to keep their password'}
+            onChange={e => setForm({ ...form, password: e.target.value })} />
+        </div>
+        <div className="add-student-form__field">
+          <label className="add-student-form__label">Buyer Group</label>
+          <select className="editor-input" value={form.program} onChange={e => setForm({ ...form, program: e.target.value })}>
+            <option value="kids">Kids &amp; Teens</option>
+            <option value="adults">Adults</option>
+            <option value="professionals">Professionals</option>
+          </select>
+        </div>
+        <div className="add-student-form__field">
+          <label className="add-student-form__label">Status</label>
+          <select className="editor-input" value={form.status} onChange={e => setForm({ ...form, status: e.target.value })}>
+            <option value="approved">Active</option>
+            <option value="pending">Pending</option>
+            <option value="suspended">Suspended</option>
+          </select>
+        </div>
+      </div>
+
+      <div className="student-edit-panel__section">
+        <div className="add-student-form__label">Books they can read &amp; download</div>
+        <div className="buyer-picks">
+          {IFABOK_LIBRARY.map(m => {
+            const on = form.suiteBooks.includes(m.id);
+            return (
+              <label key={m.id} className={`buyer-pick buyer-pick--book${on ? ' buyer-pick--on' : ''}`} style={{ '--pick': m.color }}>
+                <input type="checkbox" checked={on} onChange={() => toggle('suiteBooks', m.id)} />
+                <img src={m.cover} alt="" loading="lazy" />
+                <span className="buyer-pick__text"><b>{m.title}</b><small>{m.edition}</small></span>
+              </label>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="student-edit-panel__section">
+        <div className="add-student-form__label">Apps they can open</div>
+        <div className="buyer-picks buyer-picks--apps">
+          {SUITE_APP_CATALOG.map(p => {
+            const on = form.suiteApps.includes(p.id);
+            return (
+              <label key={p.id} className={`buyer-pick${on ? ' buyer-pick--on' : ''}`} style={{ '--pick': p.color }}>
+                <input type="checkbox" checked={on} onChange={() => toggle('suiteApps', p.id)} />
+                <span className="buyer-pick__sym">{p.sym}</span>
+                <span className="buyer-pick__text"><b>{p.label}</b><small>{p.signin ? '🔒 Sign-in app — blocked unless ticked' : 'Free app — shown on their page'}</small></span>
+              </label>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="student-edit-panel__section">
+        <div className="add-student-form__label">Courses</div>
+        <div className="student-edit-courses">
+          {courses.map(c => {
+            const on = form.enrolled.includes(c.id);
+            return (
+              <button key={c.id} type="button" className={`s-course-pill${on ? ' s-course-pill--on' : ''}`} style={{ '--cc': c.color }}
+                onClick={() => toggle('enrolled', c.id)} title={on ? `Remove ${c.title}` : `Give access to ${c.title}`}>
+                <span className="s-course-pill__sym">{c.sym}</span>
+                <span className="s-course-pill__title">{c.title}</span>
+                <span className="s-course-pill__state">{on ? '✓' : '+'}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {error && <div className="settings-msg settings-msg--err" role="alert">{error}</div>}
+      <div className="student-edit-panel__actions buyer-editor__actions">
+        <button className="btn btn--ghost" onClick={() => { setForm(null); setError(''); }} disabled={busy}>Cancel</button>
+        <button className="btn btn--primary" onClick={save} disabled={!canSave || busy}>{busy ? 'Saving…' : isNew ? 'Create Buyer Account' : 'Save Changes'}</button>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="admin-students">
+      <div className="admin-page-header">
+        <div>
+          <h2 className="admin-page-title">Suite Buyers</h2>
+          <p className="lib__sub">Premium IFA Internet Suite accounts for kids, teens, adults and professionals who buy IFABOK books, courses and apps. Buyers see only what you tick for them.</p>
+        </div>
+        <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap' }}>
+          {buyers.length > 4 && (
+            <input className="editor-input buyer-search" placeholder="Search buyers" value={query} onChange={e => setQuery(e.target.value)} />
+          )}
+          <button className="btn btn--primary" onClick={() => form && isNew ? setForm(null) : startAdd()}>
+            {form && isNew ? '✕ Cancel' : '+ Add Buyer'}
+          </button>
+        </div>
+      </div>
+
+      {isNew && editor}
+
+      <div className="student-table buyer-table">
+        <div className="student-table__head">
+          <div>Buyer</div><div>Group</div><div>Books</div><div>Apps</div><div>Status</div><div>Actions</div>
+        </div>
+        {shown.length === 0 && <div className="empty-state">{buyers.length ? 'No buyers match that search.' : 'No Suite buyers yet. Use “+ Add Buyer” to create the first account.'}</div>}
+        {shown.map(b => {
+          const books = IFABOK_LIBRARY.filter(m => (b.suiteBooks || []).includes(m.id));
+          const apps = SUITE_APP_CATALOG.filter(p => (b.suiteApps || []).includes(p.id));
+          const editing = form && form.id === b.id;
+          return (
+            <div key={b.id} className="student-table__entry">
+              <div className={`student-table__row${editing ? ' student-table__row--editing' : ''}`}>
+                <div className="student-table__student">
+                  <div className="student-table__avatar">{b.name.charAt(0)}</div>
+                  <div>
+                    <div className="student-table__name">{b.name}</div>
+                    <div className="student-table__user">@{b.username}</div>
+                  </div>
+                </div>
+                <div><span className={`badge ${b.program === 'kids' ? 'badge--kids' : b.program === 'professionals' ? 'badge--professionals' : 'badge--adults'}`}>{SUITE_PROGRAM_LABEL[b.program] || 'Adults'}</span></div>
+                <div className="buyer-table__list">{books.length ? books.map(m => <span key={m.id} className="buyer-chip" style={{ '--pick': m.color }} title={m.title}>{m.title.split(' — ')[0].replace('Introduction to the IFA Body of Knowledge (IFABOK)', 'Intro to IFABOK')}</span>) : <span className="buyer-none">—</span>}</div>
+                <div className="buyer-table__list">{apps.length ? apps.map(p => <span key={p.id} className="buyer-chip" style={{ '--pick': p.color }}>{p.label}</span>) : <span className="buyer-none">—</span>}</div>
+                <div><span className={`badge ${b.suspended ? 'badge--suspended' : b.status === 'approved' ? 'badge--approved' : 'badge--pending'}`}>{b.suspended ? 'Suspended' : b.status === 'approved' ? 'Active' : 'Pending'}</span></div>
+                <div className="student-table__actions">
+                  <button className={`tbl-btn tbl-btn--edit${editing ? ' tbl-btn--active' : ''}`} onClick={() => editing ? setForm(null) : startEdit(b)}>
+                    {editing ? '✕' : 'Edit'}
+                  </button>
+                  <button className="tbl-btn tbl-btn--remove" onClick={() => remove(b)}>Remove</button>
+                </div>
+              </div>
+              {editing && editor}
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -3662,6 +4068,9 @@ function App() {
       courses={courses} setCourses={setCourses} progress={progress} setProgress={setProgress} saveAll={saveAll} />;
   } else if (currentUser.status === 'pending') {
     view = <PendingPage user={currentUser} onLogout={handleLogout} />;
+  } else if (currentUser.role === 'suite') {
+    const freshUser = users.find(u => u.id === currentUser.id) || currentUser;
+    view = <BuyerApp user={freshUser} onLogout={handleLogout} courses={courses} progress={progress} setProgress={setProgress} />;
   } else {
     const freshUser = users.find(u => u.id === currentUser.id) || currentUser;
     view = <StudentApp user={freshUser} onLogout={handleLogout}

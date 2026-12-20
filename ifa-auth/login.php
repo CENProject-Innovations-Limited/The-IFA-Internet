@@ -5,7 +5,7 @@ require __DIR__ . '/lib.php';
 $next = safe_next($_GET['next'] ?? $_POST['next'] ?? '/');
 $area = area_for(parse_url($next, PHP_URL_PATH) ?: '/');
 $u = current_user();
-if ($u && $area && can_enter($u, $area)) redirect($next);
+if ($u && $area && can_enter($u, $area, parse_url($next, PHP_URL_PATH) ?: null)) redirect($next);
 if ($u && must_change($u) && $u['status'] === 'approved') redirect(auth_url('account.php', ['must' => 1, 'next' => $next]));
 
 $err = ''; $username = '';
@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       end_session();
       start_session((int)$row['id']);
       if (must_change($row)) redirect(auth_url('account.php', ['must' => 1, 'next' => $next]));
-      if ($area && !in_array($row['role'], $area['roles'], true)) redirect(auth_url('login.php', ['next' => $next, 'denied' => 1]));
+      if ($area && !can_enter($row, $area, parse_url($next, PHP_URL_PATH) ?: null)) redirect(auth_url('login.php', ['next' => $next, 'denied' => 1]));
       redirect($next === '/' && $row['role'] === 'admin' ? auth_url('admin.php') : $next);
     }
   }

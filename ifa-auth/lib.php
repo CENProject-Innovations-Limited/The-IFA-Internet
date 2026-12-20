@@ -10,7 +10,7 @@ if (!is_file(__DIR__ . '/config.php')) {
 }
 require __DIR__ . '/config.php';
 
-const ROLES = ['student', 'premium', 'admin'];
+const ROLES = ['student', 'premium', 'suite', 'admin'];   // suite = Premium IFA Internet Suite buyer
 const STATUSES = ['pending', 'approved', 'suspended'];
 const PROGRAMS = ['adults', 'kids', 'professionals'];
 const COOKIE = 'ifa_auth';
@@ -148,7 +148,62 @@ function area_for(string $path): ?array {
   }
   return null;
 }
-function can_enter(?array $u, array $area): bool { return $u && $u['status'] === 'approved' && !must_change($u) && in_array($u['role'], $area['roles'], true); }
+/* $path: the exact web path being opened (guard.php passes it). Suite buyers only get the
+   books and apps they bought, so for them the path matters, not just the area. */
+function can_enter(?array $u, array $area, ?string $path = null): bool {
+  if (!$u || $u['status'] !== 'approved' || must_change($u)) return false;
+  if ($u['role'] === 'suite') return suite_allows($u, $area, $path);
+  return in_array($u['role'], $area['roles'], true);
+}
+
+/* ── Premium IFA Internet Suite (buyers of IFABOK books, courses and apps) ──
+   Admins tick what each buyer paid for in IfaLMS → Suite Buyers. It is kept in the
+   buyer's IfaLMS record (ifa_lms.data: suiteBooks, suiteApps). */
+const SUITE_BOOKS = [   // IfaLMS book id => file name stem in /ifa-lms/ifabok/ (STEM.pdf, STEM_cover.jpg)
+  'ifabok-intro-kids-teen'   => 'Introduction_to_IFABOK_Kids_Teen',
+  'ifabok-v1-kids-teen'      => 'IFABOK_V1_Kids_Teen',
+  'ifa-orisa-games-playbook' => 'Ifa_Orisa_Games_Student_Playbook',
+];
+const SUITE_APPS = [    // IfaLMS app id => web path. Apps without sign-in are open to all; these ids only shape the buyer's page.
+  'ifagram'            => '/ifagram/kids/',
+  'ifa-lens'           => '/ifa-lens/playground/',
+  'ifanote'            => '/ifa-notebook/env-pro/',
+  'ifa-code-lab'       => '/ifa-mathematics-toe-mathematics/ifa-code/ifa-code-lab/',
+  'ile-aro'            => '/ifa-labs/ile-aro/',
+  'ifa-periodic-table' => '/ifa-periodic-table/kids/',
+  'ifayor'             => '/ifa-yor/',
+  'ifa-computer'       => '/ifa-computing/kids/',
+  'ifa-games'          => 'https://www.playifagames.org/',
+  'ifai'               => 'https://www.ifainternet.org/ifai/',
+];
+function suite_owned(int $userId): array {
+  static $cache = [];
+  if (isset($cache[$userId])) return $cache[$userId];
+  try { $r = q('SELECT data FROM ifa_lms WHERE user_id = ?', [$userId])->fetchColumn(); }
+  catch (PDOException $e) { $r = false; }
+  $d = $r ? json_decode((string)$r, true) : null;
+  $pick = fn($k, $cat) => is_array($d[$k] ?? null) ? array_values(array_intersect($d[$k], array_keys($cat))) : [];
+  return $cache[$userId] = ['books' => $pick('suiteBooks', SUITE_BOOKS), 'apps' => $pick('suiteApps', SUITE_APPS)];
+}
+function suite_allows(array $u, array $area, ?string $path): bool {
+  $own = suite_owned((int)$u['id']);
+  if (!isset($area['prefix'])) return false;
+  if ($area['prefix'] === '/ifa-lms/ifabok/') {
+    if ($path === null || $path === $area['prefix']) return (bool)$own['books'];   // "is the library open to me at all?"
+    if (!str_starts_with($path, $area['prefix'])) return false;
+    $file = substr($path, strlen($area['prefix']));
+    foreach ($own['books'] as $b) {
+      $stem = SUITE_BOOKS[$b];
+      if ($file === "{$stem}.pdf" || preg_match('/^' . preg_quote($stem, '/') . '_cover\.(jpg|jpeg|png|webp)$/', $file)) return true;
+    }
+    return false;
+  }
+  foreach ($own['apps'] as $a) {
+    $p = SUITE_APPS[$a];
+    if ($p[0] === '/' && ($hit = area_for($p)) && $hit['prefix'] === $area['prefix']) return true;
+  }
+  return false;
+}
 function valid_username(string $u): bool { return (bool)preg_match('/^[a-z0-9][a-z0-9._-]{1,31}$/', $u); }
 /* "Taiwo A." → "taiwo.a" — the same rule IfaLMS usernames were converted with. */
 function norm_username(string $u): string {
@@ -172,6 +227,14 @@ function lms_schema(): void {
   )$tail");
   try { db()->query('SELECT must_change FROM ifa_users LIMIT 1'); }
   catch (PDOException $e) { db()->exec('ALTER TABLE ifa_users ADD must_change TINYINT NOT NULL DEFAULT 0'); }
+  if (!is_sqlite()) {   // if the role column is a MySQL ENUM, let it hold the new 'suite' role
+    $col = db()->query("SHOW COLUMNS FROM ifa_users LIKE 'role'")->fetch();
+    $type = (string)($col['Type'] ?? '');
+    if (stripos($type, 'enum(') === 0 && stripos($type, "'suite'") === false) {
+      $vals = substr($type, 5, -1) . ",'suite'";
+      db()->exec("ALTER TABLE ifa_users MODIFY role ENUM($vals)" . (($col['Null'] ?? '') === 'YES' ? ' NULL' : ' NOT NULL') . ($col['Default'] !== null ? ' DEFAULT ' . db()->quote((string)$col['Default']) : ''));
+    }
+  }
 }
 function password_problem(string $p): ?string {
   if (strlen($p) < 8) return 'Use at least 8 characters.';
