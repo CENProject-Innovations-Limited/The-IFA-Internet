@@ -2559,13 +2559,13 @@ function BuyerApp({ user, onLogout, courses, progress, setProgress }) {
 
 function BuyerPurchases({ user, myCourses, completedMats, onReadBook, onOpenCourse }) {
   const apps = SUITE_APP_CATALOG.filter(p => (user.suiteApps || []).includes(p.id));
-  const first = (user.name || '').split(' ')[0];
+  const name = (user.name || '').trim();   // full name, so "Mr Omolu" stays "Mr Omolu"
   return (
     <div className="buyer">
       <div className="buyer-hero">
         <div className="buyer-hero__badge">★ Premium IFA Internet Suite</div>
         <h2 className="s-page-title">My Purchases</h2>
-        <p className="lib__sub">Ẹ kú àbọ̀{first ? ', ' + first : ''}! Here are the IFABOK books, apps{myCourses.length ? ' and courses' : ''} on your account.</p>
+        <p className="lib__sub">Ẹ kú àbọ̀{name ? ', ' + name : ''}! Here are the IFABOK books, apps{myCourses.length ? ' and courses' : ''} on your account.</p>
         <div className="buyer-hero__counts">
           <span><b>{(user.suiteBooks || []).length}</b> {(user.suiteBooks || []).length === 1 ? 'book' : 'books'}</span>
           <span><b>{apps.length}</b> {apps.length === 1 ? 'app' : 'apps'}</span>
