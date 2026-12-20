@@ -172,6 +172,27 @@ section{padding:64px 0;border-top:1px solid var(--border)}
 .pascal{font:600 .78rem/1.6 var(--mono);color:var(--muted);word-break:break-word}
 .pascal b{color:var(--orisa)}
 
+/* Aebajiogbe numerals */
+.aeb{display:inline-block;height:1.5em;width:auto;vertical-align:-.35em;color:currentColor}
+.aebnum{display:inline-flex;direction:rtl;gap:.08em;align-items:center}
+.aebnum--lg .aeb{height:2.4em}
+.aebcell{display:inline-flex;direction:rtl;align-items:center;gap:.06em;padding:.15em .35em;border:1px solid var(--border-md);border-radius:6px}
+.yas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.yas__card{background:var(--bg-alt);border:1px solid var(--border);border-radius:12px;padding:14px}
+.yas__base{font:800 1.6rem/1 var(--head);color:var(--orisa)}
+.yas__card h4{font-size:1.02rem;margin:6px 0 2px}
+.yas__card .yo{font-size:.92rem}
+.yas__card p{font-size:.82rem;color:var(--muted);margin:6px 0 0}
+.glyphkey{display:flex;flex-wrap:wrap;gap:8px;direction:rtl;margin-top:10px}
+.glyphkey div{direction:ltr;width:64px;text-align:center;border:1px solid var(--border-md);border-radius:10px;padding:8px 4px 6px;background:var(--card)}
+.glyphkey .aeb{height:2.3em;color:var(--gold)}
+.glyphkey div.letter .aeb{color:var(--orisa)}
+.glyphkey b{display:block;font:700 .85rem/1.2 'Noto Sans',sans-serif;margin-top:4px}
+.glyphkey small{display:block;font-size:.66rem;color:var(--muted);line-height:1.2}
+.ysys-out .out__row>span:last-child{font-size:1.05rem}
+.ysys-out .aebnum .aeb{height:1.9em;color:var(--gold)}
+.ysys-out .latin{display:block;font:500 .8rem var(--mono);color:var(--muted);margin-top:4px;direction:ltr}
+
 /* disclaimer */
 .disclaimer{display:flex;gap:14px;align-items:flex-start;margin-top:30px;padding:16px 18px;border-radius:var(--r);background:rgba(245,197,24,.06);border:1px solid rgba(245,197,24,.3);max-width:860px}
 .disclaimer__icon{flex-shrink:0;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 .95rem/1 var(--head);color:#1a1300;background:var(--gold)}
@@ -248,6 +269,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
   .basis__mid{flex-direction:row}
   .facts{grid-template-columns:1fr 1fr}
   .presets{grid-template-columns:1fr 1fr}
+  .yas{grid-template-columns:1fr 1fr}
   .grid3{grid-template-columns:1fr}
 }
 @media (max-width:640px){
@@ -266,6 +288,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="aeb-style"></g></defs><symbol id="aeb-0" viewBox="0 0 40 60"><path d="M20 34 a8 9 0 1 0 0.1 0"/></symbol><symbol id="aeb-1" viewBox="0 0 40 60"><path d="M13 6 V54 M13 8 H22 C30 8 31 27 22 27 H13"/></symbol><symbol id="aeb-2" viewBox="0 0 40 60"><path d="M12 6 V54 M12 7 H21 C28 7 28 19 21 19 H12 M21 19 C29 19 29 32 21 32 H12"/></symbol><symbol id="aeb-3" viewBox="0 0 40 60"><path d="M12 6 V54 M12 7 H21 C29 7 29 28 21 28 H12 M21 28 C31 28 31 53 21 53 H12"/></symbol><symbol id="aeb-4" viewBox="0 0 40 60"><path d="M25 6 V54 M25 6 L13 26 L17 26"/></symbol><symbol id="aeb-5" viewBox="0 0 40 60"><path d="M30 7 H12 V54 M12 30 C30 26 32 54 16 54 H12"/></symbol><symbol id="aeb-6" viewBox="0 0 40 60"><path d="M10 7 H28 L14 27 M14 27 C4 36 7 54 19 54 C31 54 32 34 19 33 C15 33 12 35 11 38"/></symbol><symbol id="aeb-7" viewBox="0 0 40 60"><path d="M27 6 V54 M27 6 L13 20 L27 26"/></symbol><symbol id="aeb-8" viewBox="0 0 40 60"><path d="M30 12 C25 5 12 7 13 17 C13 25 20 28 25 29 C14 29 9 36 10 44 C11 54 25 56 30 47"/></symbol><symbol id="aeb-9" viewBox="0 0 40 60"><path d="M24 4 L30 10 C25 5 12 7 13 17 C13 25 20 28 25 29 C14 29 9 36 10 44 C11 54 25 56 30 47 L33 52"/></symbol><symbol id="aeb-A" viewBox="0 0 40 60"><path d="M26 6 V52 M26 6 L10 36 H34 M26 52 H32"/></symbol><symbol id="aeb-B" viewBox="0 0 40 60"><path d="M33 7 H12 V53 H29"/></symbol><symbol id="aeb-C" viewBox="0 0 40 60"><path d="M30 6 V54 M30 6 L13 32 C8 44 12 54 21 54 H30"/></symbol><symbol id="aeb-D" viewBox="0 0 40 60"><path d="M30 6 C28 26 18 42 9 54 M11 30 H35"/></symbol><symbol id="aeb-E" viewBox="0 0 40 60"><path d="M12 6 V54 M12 7 H21 C31 7 32 30 21 30 H18 C16 30 16 24 20 22"/></symbol><symbol id="aeb-F" viewBox="0 0 58 60"><path d="M24 22 C8 20 4 52 18 52 C26 52 28 46 28 38 V8 H54 M28 8 V40 C28 56 48 56 48 40 V14"/></symbol></svg>
 
 <nav class="nav" aria-label="Main">
   <div class="wrap">
@@ -618,6 +641,30 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
 
     <h3 style="font-size:1.15rem;margin-top:30px">Every field and discipline</h3>
     <div class="presets" id="presets"></div>
+
+    <div id="yoruba-arithmetic" style="margin-top:44px">
+      <div class="tag">African Indigenous Mathematics</div>
+      <h3 class="h2" style="font-size:clamp(1.4rem,3vw,2rem)">The Yorùbá System of Arithmetic</h3>
+      <p class="lead">The Yorùbá Systems of Arithmetic are primarily four. We are developing them formally with the Ifá–Òrìṣà Formal Systems: the <b>Odù Ifá</b>, the <b>Odù Òrìṣà</b>, the <b>Aebajiogbe System</b>, and the <b>Ìṣẹ̀ṣe Standards, Conventions and Traditions</b>. Numbers in all four systems are written formally with <b>Aebajiogbe numerals</b> (the Odùduwà script), <b>from right to left</b>: the first, highest digit stands on the right.</p>
+      <div class="yas">
+        <div class="yas__card"><div class="yas__base">2</div><h4>Binary (Ifá) System</h4><div class="yo">Òǹkà Aléjì</div><p>Two symbols, òdo and ení. The number code of the Odù Ifá (IfaBin).</p></div>
+        <div class="yas__card"><div class="yas__base">10</div><h4>Decimal</h4><div class="yo">Òǹkà Alẹ́wàá</div><p>The Aebajiogbe–Odùduwà Numeral System: ten symbols, òdo to ẹ̀sán (0–9).</p></div>
+        <div class="yas__card"><div class="yas__base">16</div><h4>Hexadecimal (Òrìṣà) System</h4><div class="yo">Òǹkà Alẹ́rìndínlógún</div><p>OrisaHex: Aebajiogbe 0–9, then the first six Aebajiogbe letters A, E, Ba, Ji, O, Gb for 10–15.</p></div>
+        <div class="yas__card"><div class="yas__base">20</div><h4>Vigesimal</h4><div class="yo">Alógún</div><p>Counting in twenties (ogún), the base of traditional Yorùbá counting.</p></div>
+      </div>
+
+      <h4 style="font-size:1.05rem;margin-top:24px">Aebajiogbe numerals and OrisaHex letters (read right to left)</h4>
+      <div class="glyphkey" id="glyphKey"></div>
+      <p class="note" style="margin-top:8px">In OrisaHex the Latin hex letters A–F are replaced by the first six Aebajiogbe symbols: A → <b>A</b>, B → <b>E</b>, C → <b>Ba</b>, D → <b>Ji</b>, E → <b>O</b>, F → <b>Gb</b>. Glyphs are drawn after the Odùduwà alphabet chart on <a href="https://www.omniglot.com/writing/oduduwa.htm" target="_blank" rel="noopener">Omniglot</a>; see also <a href="https://worldscriptsexplorer.page/" target="_blank" rel="noopener">World Scripts Explorer</a>.</p>
+
+      <div class="card" style="margin-top:18px">
+        <div class="row">
+          <div class="field" style="flex:1"><label for="ysIn">A whole number (decimal)</label><input type="text" class="wide" id="ysIn" value="2026" inputmode="numeric" autocomplete="off" /></div>
+        </div>
+        <div class="out ysys-out" id="ysOut"></div>
+        <p class="note" style="margin:10px 0 0">Vigesimal places hold values 0–19. Until a formal Alógún digit set is fixed, each place is written as an Aebajiogbe decimal number in its own box.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -730,6 +777,12 @@ var HEX = '0123456789ABCDEF';
 function comb(n,k){var r=1;for(var i=1;i<=k;i++){r=r*(n-k+i)/i}return Math.round(r)}
 var WAYS = ODU.map(function(_,k){return comb(16,k)});
 function hexOf(n){return n===16?'10':HEX[n]}
+// ── Aebajiogbe numerals (formal writing, right to left) ──
+var AEB_NAME={'0':'òdo','1':'ení','2':'èjì','3':'ẹ̀ta','4':'ẹ̀rin','5':'àrún','6':'ẹ̀fà','7':'èje','8':'ẹ̀jọ','9':'ẹ̀sán','A':'A','B':'E','C':'Ba','D':'Ji','E':'O','F':'Gb'};
+function aebGlyph(c){c=String(c).toUpperCase();var w=c==='F'?58:40;return '<svg class="aeb" viewBox="0 0 '+w+' 60" role="img" aria-label="'+AEB_NAME[c]+'" style="aspect-ratio:'+w+'/60"><use href="#aeb-'+c+'" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
+function aebNum(digits){ // digits: most significant first; shown right to left
+  return '<span class="aebnum" title="'+esc(digits)+' (read right to left)">'+String(digits).toUpperCase().split('').map(aebGlyph).join('')+'</span>';
+}
 function el(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function binGlyphs(str){ // IfaBin glyphs: 1 = IfaLine | (Ogbe), 0 = IfaCircle O (Oyeku)
@@ -819,7 +872,7 @@ el('btnIbo').onclick=function(){
 (function(){
   var max=WAYS[8], tb=el('oduTable').tBodies[0];
   tb.innerHTML=ODU.map(function(o,k){
-    return '<tr data-n="'+k+'" tabindex="0"><td class="n">'+k+'</td><td><span class="yo">'+o.yo+'</span>'+(o.alt?' <span class="note">('+o.alt+')</span>':'')+(k===0?' <span class="note">closed · Oyeku</span>':'')+'</td><td>'+o.lu+'</td><td class="hx">'+hexOf(k)+'</td><td class="mono">'+WAYS[k].toLocaleString()+'</td><td><div class="prob"><div class="bar" style="width:'+Math.max(2,WAYS[k]/max*120)+'px"></div>'+(WAYS[k]/65536*100).toFixed(3)+'%</div></td></tr>';
+    return '<tr data-n="'+k+'" tabindex="0"><td class="n">'+k+'</td><td><span class="yo">'+o.yo+'</span>'+(o.alt?' <span class="note">('+o.alt+')</span>':'')+(k===0?' <span class="note">closed · Oyeku</span>':'')+'</td><td>'+o.lu+'</td><td class="hx">'+aebNum(hexOf(k))+' <small class="note">'+hexOf(k)+'</small></td><td class="mono">'+WAYS[k].toLocaleString()+'</td><td><div class="prob"><div class="bar" style="width:'+Math.max(2,WAYS[k]/max*120)+'px"></div>'+(WAYS[k]/65536*100).toFixed(3)+'%</div></td></tr>';
   }).join('');
   function pick(tr){var n=+tr.dataset.n;for(var i=0;i<16;i++)shells[i]=i<n;
     // spread the open shells around the mat
@@ -831,7 +884,7 @@ el('btnIbo').onclick=function(){
 function highlightRow(n){[].forEach.call(el('oduTable').tBodies[0].rows,function(r){r.classList.toggle('on',+r.dataset.n===n)})}
 
 // hex digit strip
-el('hexDigits').innerHTML=ODU.slice(0,16).map(function(o,k){return '<div class="hexd'+(k===0?' zero':'')+'"><b>'+HEX[k]+'</b><small>'+o.yo+'</small></div>'}).join('');
+el('hexDigits').innerHTML=ODU.slice(0,16).map(function(o,k){return '<div class="hexd'+(k===0?' zero':'')+'"><b>'+aebGlyph(HEX[k])+'</b><small>'+HEX[k]+(k>9?' · '+AEB_NAME[HEX[k]]:'')+'<br>'+o.yo+'</small></div>'}).join('');
 
 // ── Calculator: tabs ─────────────────────────────────────
 var tabs=[].slice.call(document.querySelectorAll('.calc__tabs [role=tab]'));
@@ -841,7 +894,7 @@ tabs.forEach(function(t){t.onclick=function(){selectTab(t.id)}});
 
 // ── Converter ────────────────────────────────────────────
 function oduDigits(hex){ // one chip per OrisaHex digit
-  return '<span style="display:flex;flex-wrap:wrap;gap:6px">'+hex.split('').map(function(c){var k=HEX.indexOf(c);return '<span class="hexd'+(k===0?' zero':'')+'" style="width:auto;padding:6px 8px"><b>'+c+'</b><small>'+ODU[k].yo+'</small></span>'}).join('')+'</span>';
+  return '<span style="display:flex;flex-wrap:wrap;gap:6px;direction:rtl" title="Read right to left">'+hex.split('').map(function(c){var k=HEX.indexOf(c);return '<span class="hexd'+(k===0?' zero':'')+'" style="width:auto;padding:6px 8px"><b>'+aebGlyph(c)+'</b><small>'+c+' · '+ODU[k].yo+'</small></span>'}).join('')+'</span>';
 }
 function parseBig(s,mode){
   s=s.trim().replace(/[\s_]/g,'');
@@ -881,7 +934,8 @@ function renderConv(){
   if(v===null){el('convOut').innerHTML='';return}
   var f=fmtAll(v);
   out+=outRow('Decimal',f.dec);
-  out+=outRow('OrisaHex',f.sign+'0x'+f.hex+(f.hex.length===6?' <span class="swatch" style="background:#'+f.hex+';margin-left:10px"></span>colour #'+f.hex:''));
+  out+=outRow('OrisaHex (Aebajiogbe)',f.sign+aebNum(f.hex)+'<span class="note" style="margin-left:10px">right to left</span>');
+  out+=outRow('OrisaHex (Latin)',f.sign+'0x'+f.hex+(f.hex.length===6?' <span class="swatch" style="background:#'+f.hex+';margin-left:10px"></span>colour #'+f.hex:''));
   out+=outRow('Odù Òrìṣà digits',oduDigits(f.hex));
   out+=outRow('IfaBin',f.sign+'<span class="glyphs">'+binGlyphs(group(f.bin,4))+'</span><br><span class="note">'+group(f.bin,4)+' · | = IfaLine (Ogbe, 1) · O = IfaCircle (Oyeku, 0)</span>');
   var abs=v<0n?-v:v;
@@ -918,6 +972,7 @@ function renderArith(){
   else {if(B===0n){el('arithOut').innerHTML='<div class="err">Division by Òpìrá (0) has no answer.</div>';return} if(op==='/'){R=A/B;rem=A%B}else R=A%B}
   var fa=fmtAll(A), fb=fmtAll(B), fr=fmtAll(R);
   out+=outRow('A','0x'+fa.hex+' = '+fa.dec)+outRow('B','0x'+fb.hex+' = '+fb.dec);
+  out+=outRow('Result (Aebajiogbe)',fr.sign+aebNum(fr.hex)+(rem!==null?' remainder '+aebNum(rem.toString(16)):''));
   out+=outRow('Result (OrisaHex)',fr.sign+'0x'+fr.hex+(rem!==null?' remainder 0x'+rem.toString(16).toUpperCase():''));
   out+=outRow('Result (decimal)',fr.dec+(rem!==null?' remainder '+rem.toString():''));
   out+=outRow('Odù Òrìṣà digits',oduDigits(fr.hex));
@@ -1092,9 +1147,24 @@ el('bnReset').onclick=function(){sim.fill(0);simN=0;drawBinom()};
   el('pascalRow').innerHTML=WAYS.map(function(w,k){return k===8?'<b>'+w.toLocaleString('en-US')+'</b>':w.toLocaleString('en-US')}).join(' · ');
 })();
 
+// ── The Yorùbá System of Arithmetic ─────────────────────
+el('glyphKey').innerHTML=HEX.split('').map(function(c,k){return '<div class="'+(k>9?'letter':'')+'">'+aebGlyph(c)+'<b>'+(k>9?AEB_NAME[c]:k)+'</b><small>'+(k>9?'= '+k+' (hex '+c+')':AEB_NAME[c])+'</small></div>'}).join('');
+function renderYS(){
+  var raw=el('ysIn').value.replace(/[\s,_]/g,''), out='';
+  if(!/^[0-9]+$/.test(raw)){el('ysOut').innerHTML=raw?'<div class="err">Type a whole number using 0–9.</div>':'';return}
+  var v=BigInt(raw), bin=v.toString(2), dec=v.toString(10), hex=v.toString(16).toUpperCase(), vig=[], t=v;
+  if(t===0n)vig=[0];while(t>0n){vig.unshift(Number(t%20n));t/=20n}
+  out+=outRow('Òǹkà Aléjì · base 2',aebNum(bin)+'<span class="latin">'+group(bin,4)+' · '+bin.length+' IfaBit'+(bin.length>1?'s':'')+'</span>');
+  out+=outRow('Òǹkà Alẹ́wàá · base 10',aebNum(dec)+'<span class="latin">'+v.toLocaleString('en-US')+'</span>');
+  out+=outRow('Òǹkà Alẹ́rìndínlógún · base 16',aebNum(hex)+'<span class="latin">0x'+hex+' · '+hex.split('').map(function(c){return AEB_NAME[c]}).join(' · ')+'</span>');
+  out+=outRow('Alógún · base 20','<span class="aebnum" style="gap:.3em">'+vig.map(function(d){return '<span class="aebcell">'+aebNum(String(d))+'</span>'}).join('')+'</span><span class="latin">'+vig.join(' · ')+' (twenties places, highest on the right)</span>');
+  el('ysOut').innerHTML=out;
+}
+el('ysIn').addEventListener('input',renderYS);
+
 // ── Start ────────────────────────────────────────────────
 [0,3,5,6,9,12,14].forEach(function(i){shells[i]=true});
-drawShells(false); renderConv(); renderArith(); buildGrid(); drawD8(); drawD16(); drawBinom();
+drawShells(false); renderConv(); renderArith(); buildGrid(); drawD8(); drawD16(); drawBinom(); renderYS();
 })();
 </script>
 </body>
