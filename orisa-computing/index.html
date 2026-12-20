@@ -212,6 +212,16 @@ section{padding:64px 0;border-top:1px solid var(--border)}
 /* hex */
 .hexline{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0;direction:rtl}
 .hexline>*{direction:ltr}
+.hexline.hexgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.hexgrid .hexd{width:auto;padding:10px 4px 8px}
+.hexgrid .hexd small{font-size:.68rem}
+.hexgrid--cowrie .hexd{padding:8px 4px 6px}
+.cw16{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;direction:rtl;width:min(84px,90%);margin:2px auto 6px}
+.cw16 svg{width:100%;height:auto;display:block}
+.hexd .cwnum{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 6px;font:700 .75rem/1 var(--mono);color:var(--muted)}
+.hexd .cwnum .aeb{font-size:1.7em;color:var(--gold);padding:0}
+.hexd.zero .cwnum .aeb{color:var(--orisa)}
+.hexview{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:4px}
 .hexd{width:52px;text-align:center;border:1px solid var(--border-md);border-radius:10px;padding:8px 0 6px;background:var(--card)}
 .hexd b{display:block;font:800 1.3rem/1.15 var(--mono);color:var(--gold)}
 .hexd small{font-size:.62rem;color:var(--muted);display:block;margin-top:4px;line-height:1.2}
@@ -582,8 +592,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
         <p style="margin:0"><b>Learn hexadecimal:</b> <a href="https://learn.sparkfun.com/tutorials/hexadecimal/introduction" target="_blank" rel="noopener">SparkFun: Hexadecimal</a> · <a href="https://www.thenational.academy/pupils/lessons/hexadecimal/video" target="_blank" rel="noopener">Oak National Academy lesson</a> · <a href="https://en.wikipedia.org/wiki/Hexadecimal" target="_blank" rel="noopener">Wikipedia</a></p>
       </div>
       <div class="card">
-        <div class="note" style="margin-bottom:6px">The sixteen OrisaHex digits</div>
-        <div class="hexline" id="hexDigits" style="margin-top:6px"></div>
+        <div class="hexview">
+          <div class="note" id="hexCaption">The sixteen OrisaHex digits</div>
+          <span class="toggle" role="group" aria-label="Chart view">
+            <button id="hvDigits" aria-pressed="true">Digits</button>
+            <button id="hvCowrie" aria-pressed="false">4 × 4 Orisa Matrix</button>
+          </span>
+        </div>
+        <div class="hexline hexgrid" id="hexDigits" style="margin-top:10px"></div>
+        <p class="note" id="hexCowrieNote" hidden style="margin:0 0 10px">Each Odù is drawn as its cast: sixteen cowries, with as many mouth-up (open) as the Odù's number, filled right to left. Òpìrá (0) is all closed; Márùnlá (15) has one closed cowrie left.</p>
         <div class="note">Then Mẹ́rìndínlógún (16) = <code>10</code>: one full round of sixteen, carried to the next place.</div>
       </div>
     </div>
@@ -895,7 +912,22 @@ el('btnIbo').onclick=function(){
 function highlightRow(n){[].forEach.call(el('oduTable').tBodies[0].rows,function(r){r.classList.toggle('on',+r.dataset.n===n)})}
 
 // hex digit strip
-el('hexDigits').innerHTML=ODU.slice(0,16).map(function(o,k){return '<div class="hexd'+(k===0?' zero':'')+'"><b>'+aebGlyph(HEX[k])+'</b><small>'+HEX[k]+(k>9?' · '+AEB_NAME[HEX[k]]:'')+'<br>'+o.yo+'</small></div>'}).join('');
+function drawHexChart(cowrie){
+  var g=el('hexDigits');
+  g.classList.toggle('hexgrid--cowrie',cowrie);
+  el('hvDigits').setAttribute('aria-pressed',!cowrie); el('hvCowrie').setAttribute('aria-pressed',cowrie);
+  el('hexCaption').textContent=cowrie?'The 16 Odù Òrìṣà as a 4 × 4 Orisa Matrix of cowries':'The sixteen OrisaHex digits';
+  el('hexCowrieNote').hidden=!cowrie;
+  g.innerHTML=ODU.slice(0,16).map(function(o,k){
+    var label=HEX[k]+(k>9?' · '+AEB_NAME[HEX[k]]:'');
+    if(!cowrie)return '<div class="hexd'+(k===0?' zero':'')+'"><b>'+aebGlyph(HEX[k])+'</b><small>'+label+'<br>'+o.yo+'</small></div>';
+    var cw='';for(var i=0;i<16;i++)cw+=cowrieSVG(i<k);
+    return '<div class="hexd'+(k===0?' zero':'')+'" role="img" aria-label="'+o.yo+': '+k+' of 16 cowries open"><div class="cw16">'+cw+'</div><div class="cwnum">'+aebGlyph(HEX[k])+'<span>'+label+'</span></div><small>'+o.yo+'</small></div>';
+  }).join('');
+}
+el('hvDigits').onclick=function(){drawHexChart(false)};
+el('hvCowrie').onclick=function(){drawHexChart(true)};
+drawHexChart(false);
 
 // ── Calculator: tabs ─────────────────────────────────────
 var tabs=[].slice.call(document.querySelectorAll('.calc__tabs [role=tab]'));
