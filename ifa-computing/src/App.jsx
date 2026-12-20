@@ -1765,6 +1765,7 @@ function Footer() {
           <nav className="footer__links">
             <a href="https://ifainternet.org" className="footer__link" target="_blank" rel="noopener noreferrer">← IFA Internet</a>
             <a href="https://toe.cenproject.org/ifa-computer/" className="footer__link" target="_blank" rel="noopener noreferrer">Ifa Computer</a>
+            <a href="/orisa-computing/" className="footer__link">Orisa Computing</a>
             <a href="https://toe.cenproject.org/ifabit-overview/" className="footer__link" target="_blank" rel="noopener noreferrer">IfaBit</a>
             <a href="https://toe.cenproject.org/ifa-information/" className="footer__link" target="_blank" rel="noopener noreferrer">Ifa Information</a>
             <a href="https://toe.cenproject.org/ifa-algorithm/" className="footer__link" target="_blank" rel="noopener noreferrer">Ifa Algorithm</a>
@@ -1775,6 +1776,9 @@ function Footer() {
           <span className="footer__copy">© CENProject — toe.cenproject.org</span>
           <span className="footer__axiom">"Consciousness-Energy (CEN) is everything that really exists."</span>
         </div>
+        <p style={{ margin: '16px 0 0', fontSize: '0.8rem', lineHeight: 1.6, color: 'var(--text-muted)' }}>
+          <strong style={{ color: 'var(--gold)' }}>Disclaimer:</strong> {IFA_DISCLAIMER}
+        </p>
       </div>
     </footer>
   );
@@ -1859,16 +1863,105 @@ function AbacusPromoSection() {
   );
 }
 
+// ── Disclaimer ───────────────────────────────────────────────
+const IFA_DISCLAIMER = 'The Ifa Computing Platform is built strictly for educational, research, and technology development purposes. It is not designed or intended as a tool to train as a Babaláwo/Ìyánífá. The study and practice of Ifá divination as a Babaláwo or Ìyánífá requires direct initiation, mentorship, and transmission within the living Ifá/Òrìṣà tradition — something no digital platform can provide or replace.';
+
+function DisclaimerSection() {
+  const css = ".dsc{padding:28px 0 8px}" +
+    ".dsc__box{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:14px;background:rgba(245,197,24,.06);border:1px solid rgba(245,197,24,.3);max-width:900px;margin:0 auto}" +
+    ".dsc__icon{flex-shrink:0;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:#1a1300;background:#f5c518}" +
+    ".dsc__box p{margin:0;font-size:.92rem;line-height:1.6;color:#d6dcea}.dsc__box b{color:#f5c518}";
+  return (
+    <section className="dsc" aria-label="Disclaimer">
+      <style>{css}</style>
+      <div className="container">
+        <div className="dsc__box" role="note">
+          <span className="dsc__icon" aria-hidden="true">!</span>
+          <p><b>Disclaimer:</b> {IFA_DISCLAIMER}</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ── Orisa Computing (the Dual of Ifa Computing) ──────────────
+function OrisaComputingSection() {
+  const css = ".orx{padding:72px 0;background:#070c14}" +
+    ".orx__card{display:grid;gap:30px;border-radius:28px;border:1.5px solid rgba(233,73,138,.3);background:linear-gradient(140deg,#1a0d1c 0%,#0a0f1e 55%,#10122a 100%);padding:44px 40px}" +
+    "@media(min-width:860px){.orx__card{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);padding:56px;align-items:center}}" +
+    ".orx__badge{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(233,73,138,.14);color:#ffb3d1;font-weight:700;font-size:.85rem;margin-bottom:16px}" +
+    ".orx__title{font-size:clamp(2rem,4.6vw,3rem);font-weight:900;line-height:1.08;margin:0 0 10px;color:#fff}" +
+    ".orx__title span{color:#e9498a}" +
+    ".orx__desc{color:#b7c2d9;font-size:1.02rem;line-height:1.65;margin:0 0 16px;max-width:60ch}" +
+    ".orx__cta{display:inline-block;padding:15px 30px;border-radius:16px;background:#e9498a;color:#fff;font-weight:800;text-decoration:none;transition:transform .2s,box-shadow .2s}" +
+    ".orx__cta:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(233,73,138,.35)}" +
+    ".orx__duo{display:grid;grid-template-columns:1fr 1fr;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}" +
+    ".orx__col{padding:18px}.orx__col:first-child{background:rgba(233,73,138,.08);border-right:1px solid rgba(255,255,255,.08)}.orx__col:last-child{background:rgba(245,197,24,.06)}" +
+    ".orx__lbl{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}" +
+    ".orx__col:first-child .orx__lbl{color:#e9498a}.orx__col:last-child .orx__lbl{color:#f5c518}" +
+    ".orx__col ul{list-style:none;margin:0;padding:0;font-size:.88rem;line-height:1.55;color:#e8ecf5}.orx__col li{padding:3px 0}" +
+    "@media(max-width:600px){.orx__card{padding:32px 20px}.orx__duo{grid-template-columns:1fr}.orx__col:first-child{border-right:0;border-bottom:1px solid rgba(255,255,255,.08)}}";
+  return (
+    <section id="orisa-computing" className="orx" aria-labelledby="orx-title">
+      <style>{css}</style>
+      <div className="container">
+        <div className="orx__card">
+          <div>
+            <div className="orx__badge">The Dual of Ifa Computing</div>
+            <h2 className="orx__title" id="orx-title">Orisa Computing: <span>ComputoN</span></h2>
+            <p className="orx__desc">
+              Ifa Computing (ComputoE) is the Ogbe-Based, Energy-Based Computer. Its Dual is the Orisa Computer, the
+              Computer of Nothing: the Oyeku-Based, Anergy-Based Computer that starts from Nothing, the IfaCircle (0),
+              and computes with the sixteen cowries of Odù Ẹẹ́rìndínlógún (Odù Òrìṣà).
+            </p>
+            <p className="orx__desc">
+              The Orisa Computing System brings the 16 Orisa Matrix (0 + 16D), OrisaHex (Orisa hexadecimal computing),
+              a working Orisa Calculator with the OrisaDeterminant, and the Yorùbá System of Arithmetic written in
+              Aebajiogbe numerals.
+            </p>
+            <a className="orx__cta" href="/orisa-computing/">Explore Orisa Computing →</a>
+          </div>
+          <div className="orx__duo">
+            <div className="orx__col">
+              <div className="orx__lbl">Orisa Computer</div>
+              <ul>
+                <li>Basis: Oyeku (Anergy)</li>
+                <li>Ẹẹ́rìndínlógún · 16 cowries</li>
+                <li>0 + 16D · OrisaMatrix</li>
+                <li>OrisaHex (base 16)</li>
+                <li>Àtẹ Òrìṣà (OrisaBoard)</li>
+              </ul>
+            </div>
+            <div className="orx__col">
+              <div className="orx__lbl">Ifa Computer</div>
+              <ul>
+                <li>Basis: Ogbe (Energy)</li>
+                <li>Odù Ifá · 256 Odù</li>
+                <li>0 + 8D · IfaMatrix</li>
+                <li>IfaBin (base 2)</li>
+                <li>Ọpọ́n Ifá (IfaBoard)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
 function App() {
   return (
     <>
       <Header />
       <main>
         <HeroSection />
+        <DisclaimerSection />
         <PillarsSection />
         <IfaBitSection />
         <ComputingSystemsSection />
         <IfaBinaryEncoding />
+        <OrisaComputingSection />
         <InformationSection />
         <AlgorithmSection />
         <LanguageSection />
