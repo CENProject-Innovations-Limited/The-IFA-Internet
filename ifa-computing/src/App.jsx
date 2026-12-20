@@ -380,7 +380,7 @@ const LANG_FEATURES = [
 // ── Computer Types ─────────────────────────────────────────────
 const COMPUTER_TYPES = [
   { name: 'Ifa Computer',       bits: '256-iBit', system: 'Odu Ifa (256)',       accent: '#f5c518' },
-  { name: 'Oosa Computer',      bits: '16-iBit',  system: 'Erindinlogun (16)',    accent: '#e9498a' },
+  { name: 'Oosa Computer',      bits: '16-iBit',  system: 'Erindinlogun (16)',    accent: '#e9498a', href: '/orisa-computing/', cta: 'Orisa Computing →' },
   { name: 'I Ching System',     bits: '64-iBit',  system: 'I Ching (64)',         accent: '#4361ee' },
   { name: 'Classical Computer', bits: 'Bit',      system: 'Binary (0|1)',         accent: '#8b92a8' },
   { name: 'Quantum Computer',   bits: 'Qubit',    system: 'Superposition',        accent: '#0099ff' },
@@ -587,6 +587,7 @@ function Header() {
           <a className="nav-link" href="#information">Information</a>
           <a className="nav-link" href="#algorithm">Algorithm</a>
           <a className="nav-link" href="#language">Language</a>
+          <a className="nav-link" href="/orisa-computing/" style={{ color: '#e9498a' }}>Orisa Computing</a>
           <a className="nav-link" href="kids/">Kids 🌟</a>
           <a
             className="nav-link nav-link--cta"
@@ -782,13 +783,19 @@ function PillarsSection() {
         <div className="comp-types">
           <div className="comp-types__label">Ifa Computer Systems</div>
           <div className="comp-types__row">
-            {COMPUTER_TYPES.map((c, i) => (
-              <div key={i} className="comp-type" style={{ '--ct-accent': c.accent }}>
-                <div className="comp-type__name">{c.name}</div>
-                <div className="comp-type__bits">{c.bits}</div>
-                <div className="comp-type__system">{c.system}</div>
-              </div>
-            ))}
+            {COMPUTER_TYPES.map((c, i) => {
+              const inner = (
+                <>
+                  <div className="comp-type__name">{c.name}</div>
+                  <div className="comp-type__bits">{c.bits}</div>
+                  <div className="comp-type__system">{c.system}</div>
+                  {c.cta && <div className="comp-type__system" style={{ color: c.accent, fontWeight: 700, marginTop: 4 }}>{c.cta}</div>}
+                </>
+              );
+              return c.href
+                ? <a key={i} href={c.href} className="comp-type" style={{ '--ct-accent': c.accent, textDecoration: 'none', color: 'inherit' }}>{inner}</a>
+                : <div key={i} className="comp-type" style={{ '--ct-accent': c.accent }}>{inner}</div>;
+            })}
           </div>
         </div>
       </div>
@@ -1774,6 +1781,84 @@ function Footer() {
 }
 
 // ── App ────────────────────────────────────────────────────────
+// ── Ifa Abacus Project Promo ───────────────────────────────────
+function AbacusPromoSection() {
+  const css = ".abx{padding:72px 0;background:#070c14}" +
+    ".abx__card{display:grid;gap:36px;align-items:center;border-radius:28px;border:1.5px solid rgba(245,197,24,.22);background:linear-gradient(140deg,#0d1430 0%,#0a0f1e 55%,#141026 100%);padding:44px 40px;overflow:hidden}" +
+    "@media(min-width:860px){.abx__card{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);padding:56px}}" +
+    ".abx__tray{width:100%;max-width:460px;margin:0 auto;display:block;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}" +
+    ".abx__badge{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(245,197,24,.12);color:#f5c518;font-weight:700;font-size:.85rem;margin-bottom:16px}" +
+    ".abx__title{font-size:clamp(2rem,4.6vw,3rem);font-weight:900;line-height:1.08;margin:0 0 10px;color:#fff}" +
+    ".abx__yo{font-size:clamp(1.1rem,2.2vw,1.35rem);font-weight:700;color:#f5c518;margin:0 0 16px}" +
+    ".abx__desc{color:#b7c2d9;font-size:1.02rem;line-height:1.65;margin:0 0 20px;max-width:58ch}" +
+    ".abx__chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}" +
+    ".abx__chips li{padding:7px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:#e8ecf5;font-size:.88rem}" +
+    ".abx__chips b{color:#00d9b8;font-weight:700}" +
+    ".abx__cta{display:inline-block;padding:15px 34px;border-radius:16px;background:linear-gradient(135deg,#f5c518,#e08a1e);color:#1a1205;font-weight:800;text-decoration:none;transition:transform .2s,box-shadow .2s}" +
+    ".abx__cta:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(245,197,24,.3)}" +
+    "@media(max-width:600px){.abx__card{padding:32px 20px}}";
+  const rods = [0, 1, 2, 3, 4, 5, 6];
+  const up = [1, 0, 1, 0, 0, 1, 0];
+  const low = [2, 4, 1, 3, 0, 1, 1];
+  return (
+    <section id="ifa-abacus" className="abx" aria-labelledby="abx-title">
+      <style>{css}</style>
+      <div className="container">
+        <div className="abx__card">
+          <svg className="abx__tray" viewBox="0 0 440 300" role="img" aria-label="Ẹ̀rọ Ọpọ́n Ifá Ìṣirò: an Ifá tray counting board with cowrie beads">
+            <defs>
+              <radialGradient id="abxCowrie" cx="0.38" cy="0.3">
+                <stop offset="0" stopColor="#fffdf6" />
+                <stop offset="0.6" stopColor="#efdcb8" />
+                <stop offset="1" stopColor="#c7a26c" />
+              </radialGradient>
+            </defs>
+            <rect x="10" y="22" width="420" height="262" rx="42" fill="#55301a" />
+            <rect x="24" y="36" width="392" height="234" rx="32" fill="#7a4722" />
+            <rect x="42" y="54" width="356" height="198" rx="22" fill="#f2dc95" />
+            <rect x="42" y="118" width="356" height="10" fill="#4a2a12" />
+            {rods.map(k => {
+              const x = 80 + k * 47;
+              const beads = [];
+              beads.push(<ellipse key="u" cx={x} cy={up[k] ? 104 : 74} rx="19" ry="10" fill="url(#abxCowrie)" stroke="#6b4224" strokeWidth="1.5" />);
+              for (let j = 0; j < 4; j++) {
+                const y = j < low[k] ? 142 + j * 22 : 166 + j * 22;
+                beads.push(<ellipse key={'l' + j} cx={x} cy={y} rx="19" ry="10" fill="url(#abxCowrie)" stroke="#6b4224" strokeWidth="1.5" />);
+              }
+              return (
+                <g key={k}>
+                  <rect x={x - 2} y="54" width="4" height="198" fill="#5a3414" />
+                  {beads}
+                </g>
+              );
+            })}
+            <circle cx="220" cy="22" r="18" fill="#55301a" stroke="#3b200e" strokeWidth="3" />
+            <ellipse cx="220" cy="22" rx="9" ry="6" fill="url(#abxCowrie)" />
+          </svg>
+          <div>
+            <span className="abx__badge">New · Ifá Computing for Kids</span>
+            <h2 id="abx-title" className="abx__title">The Ifa Abacus Project</h2>
+            <p className="abx__yo">Ẹ̀rọ Ọpọ́n Ifá Ìṣirò (Ọpọ́nfáṣirò)</p>
+            <p className="abx__desc">
+              The carved Ifá Tablet (IfaTab) turned into a counting board. Count, add and subtract with
+              cowries, palm nuts and kola nuts, count in twenties like Yorùbá does, and discover how the
+              Èjìodù is a byte: the IfaByte.
+            </p>
+            <ul className="abx__chips">
+              <li><b>Soroban</b> · cowries</li>
+              <li><b>Suanpan</b> · palm nuts</li>
+              <li><b>Ogún board</b> · base 20</li>
+              <li><b>Èjìodù</b> · the IfaByte</li>
+              <li><b>Ọpọ́nfáṣirò</b> · the physical device</li>
+            </ul>
+            <a href="/ifa-computing/kids/abacus/" className="abx__cta">Open the Ifa Abacus →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function App() {
   return (
     <>
@@ -1789,6 +1874,7 @@ function App() {
         <LanguageSection />
         <IfaComputersSection />
         <KidsPromoSection />
+        <AbacusPromoSection />
         <ComputerCTASection />
       </main>
       <Footer />
