@@ -161,6 +161,12 @@ section{padding:64px 0;border-top:1px solid var(--border)}
 .dd__btns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
 .toggle.toggle--gold button[aria-pressed=true]{background:var(--gold);color:#1a1300}
 
+/* disclaimer */
+.disclaimer{display:flex;gap:14px;align-items:flex-start;margin-top:30px;padding:16px 18px;border-radius:var(--r);background:rgba(245,197,24,.06);border:1px solid rgba(245,197,24,.3);max-width:860px}
+.disclaimer__icon{flex-shrink:0;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 .95rem/1 var(--head);color:#1a1300;background:var(--gold)}
+.disclaimer p{margin:0;font-size:.9rem;color:#d6dcea}
+.disclaimer b{color:var(--gold)}
+
 /* hex */
 .hexline{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
 .hexd{width:52px;text-align:center;border:1px solid var(--border-md);border-radius:10px;padding:8px 0 6px;background:var(--card)}
@@ -281,6 +287,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
         <a class="btn" href="#orisa-computer">Cast the cowries</a>
         <a class="btn btn--gold" href="https://ifainternet.org/ifa-computing/">Ifa Computing ↗</a>
       </div>
+      <aside class="disclaimer" role="note" aria-label="Disclaimer"><span class="disclaimer__icon" aria-hidden="true">!</span><p><b>Disclaimer:</b> The Orisa Computing Platform is built strictly for educational, research, and technology development purposes. It is not designed or intended as a tool to train as an Ọlọ́rìṣà/Bàbá Òrìṣà. The study and practice of Òrìṣà divination as an Ọlọ́rìṣà requires direct initiation, mentorship, and transmission within the living Ifá/Òrìṣà tradition — something no digital platform can provide or replace.</p></aside>
     </div>
     <svg class="hero__art" viewBox="0 0 400 400" role="img" aria-label="Sixteen cowries around an empty IfaCircle">
       <defs>
@@ -661,6 +668,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
 </section>
 
 <footer>
+  <div class="wrap" style="margin-bottom:16px"><p style="margin:0;max-width:900px"><b>Disclaimer:</b> The Orisa Computing Platform is built strictly for educational, research, and technology development purposes. It is not designed or intended as a tool to train as an Ọlọ́rìṣà/Bàbá Òrìṣà. The study and practice of Òrìṣà divination as an Ọlọ́rìṣà requires direct initiation, mentorship, and transmission within the living Ifá/Òrìṣà tradition — something no digital platform can provide or replace.</p></div>
   <div class="wrap">
     <span>© CENProject · The IFA Internet · Orisa Computing (ComputoN)</span>
     <span><a href="https://ifainternet.org/ifa-computing/">Ifa Computing</a> · <a href="https://toe.cenproject.org/ifa-computer/">TOE Ifa Computer</a> · <a href="https://ifainternet.org/ifa-lms/">IfaLMS</a></span>
