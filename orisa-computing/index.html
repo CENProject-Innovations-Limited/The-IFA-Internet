@@ -226,6 +226,8 @@ section{padding:64px 0;border-top:1px solid var(--border)}
 .btable .cw16{width:52px;margin:0;gap:1px}
 .btable .rng{font-family:var(--mono);white-space:nowrap}
 .btable .rng .aeb{color:var(--gold);font-size:1.7em}
+.btable td.rng--aeb{text-align:right}
+.btable td.rng--aeb span[style*=orisa] .aeb{color:var(--orisa)}
 .btable .yo{font-weight:600}
 .bx{margin-top:18px}
 .bx__digits{display:flex;flex-wrap:wrap;gap:6px;direction:rtl}
@@ -1417,8 +1419,8 @@ var BASE_NAME=['Nullary','Unary','Binary','Ternary','Quaternary','Quinary','Sena
 var ARITY=['nullary (0-ary)','unary (1-ary)','binary (2-ary)','ternary (3-ary)','quaternary (4-ary)','quinary (5-ary)','senary (6-ary)','septenary (7-ary)','octonary (8-ary)','nonary (9-ary)','denary (10-ary)','undenary (11-ary)','duodenary (12-ary)','tredenary (13-ary)','quattuordenary (14-ary)','quindenary (15-ary)','hexadecimal (16-ary)'];
 function baseDigits(b){if(b===0)return [];if(b===1)return [1];var d=[];for(var i=0;i<b;i++)d.push(i);return d}
 function rangeCell(b,form){
-  if(b===0)return form==='yo'?'<span class="yo">òfo</span> · Nothing':'∅ (no digits)';
-  if(b===1)return form==='h'?'1 (tally)':form==='a'?aebGlyph('1')+' <span class="note">tally</span>':'<span class="yo">ení</span> (tally)';
+  if(b===0)return form==='yo'?'<span class="yo">òfo</span> · Nothing':form==='a'?'<span style="color:var(--orisa)">'+aebGlyph('0')+'</span>':'∅ (no digits)';
+  if(b===1)return form==='h'?'1 (tally)':form==='a'?'<span class="note">tally</span> '+aebGlyph('1'):'<span class="yo">ení</span> (tally)';
   var hi=b-1, hiHex=HEX[hi];
   if(form==='h')return '0 – '+(hi>9?hi+' ('+hiHex+')':hi);
   if(form==='a')return '<span class="aebnum" style="gap:.4em">'+aebGlyph('0')+'<span class="note">…</span>'+aebGlyph(hiHex)+'</span>';
@@ -1433,7 +1435,7 @@ function rangeCell(b,form){
       '<td><span class="yo">'+ODU[b].yo+'</span>'+(b===0?'<br><span class="note">Oyeku · Nothing</span>':'')+'</td>'+
       '<td>IfaBase '+b+'<br><span class="yo">'+IFA16[b]+'</span></td>'+
       '<td>'+BASE_NAME[b]+'</td><td class="note">'+ARITY[b]+'</td>'+
-      '<td class="rng">'+rangeCell(b,'h')+'</td><td class="rng">'+rangeCell(b,'a')+'</td><td>'+rangeCell(b,'yo')+'</td></tr>';
+      '<td class="rng">'+rangeCell(b,'h')+'</td><td class="rng rng--aeb">'+rangeCell(b,'a')+'</td><td>'+rangeCell(b,'yo')+'</td></tr>';
   }
   tb.innerHTML=h;
   el('bxBase').innerHTML=ODU.map(function(o,b){return '<option value="'+b+'"'+(b===16?' selected':'')+'>'+b+' · '+o.yo+' ('+BASE_NAME[b]+')</option>'}).join('');
