@@ -1103,7 +1103,7 @@ el('btnIbo').onclick=function(){
 (function(){
   var max=WAYS[8], tb=el('oduTable').tBodies[0];
   tb.innerHTML=ODU.map(function(o,k){
-    return '<tr data-n="'+k+'" tabindex="0"><td class="n">'+k+'</td><td><span class="yo">'+o.yo+'</span>'+(o.alt?' <span class="note">('+o.alt+')</span>':'')+(k===0?' <span class="note">closed · Oyeku</span>':'')+'</td><td>'+o.lu+'</td><td class="hx">'+aebNum(hexOf(k))+' <small class="note">'+hexOf(k)+'</small></td><td class="mono">'+WAYS[k].toLocaleString()+'</td><td><div class="prob"><div class="bar" style="width:'+Math.max(2,WAYS[k]/max*120)+'px"></div>'+(WAYS[k]/65536*100).toFixed(3)+'%</div></td></tr>';
+    return '<tr data-n="'+k+'" tabindex="0"><td class="n">'+k+'</td><td><span class="yo">'+o.yo+'</span>'+(o.alt?' <span class="note">('+o.alt+')</span>':'')+(k===0?' <span class="note">closed · Oyeku</span>':'')+'</td><td>'+o.lu+'</td><td class="hx"><small class="note">'+hexOf(k)+'</small> '+aebNum(hexOf(k))+'</td><td class="mono">'+WAYS[k].toLocaleString()+'</td><td><div class="prob"><div class="bar" style="width:'+Math.max(2,WAYS[k]/max*120)+'px"></div>'+(WAYS[k]/65536*100).toFixed(3)+'%</div></td></tr>';
   }).join('');
   function pick(tr){var n=+tr.dataset.n;for(var i=0;i<16;i++)shells[i]=i<n;
     // spread the open shells around the mat
