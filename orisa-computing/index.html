@@ -1429,7 +1429,7 @@ function rangeCell(b,form){
   for(var b=0;b<=16;b++){
     var cw='';for(var i=0;i<16;i++)cw+=cowrieSVG(i<b);
     h+='<tr data-b="'+b+'" tabindex="0"><td class="bn">'+b+'</td><td><div class="cw16">'+cw+'</div></td>'+
-      '<td>OrisaBase '+b+'<br><span class="yo">ìpìlòǹkà '+YO_NUM[b]+'</span></td>'+
+      '<td>OrisaBase '+b+'<br><span class="yo">ìpìlòǹkà '+YO_NUM[b]+'</span><br><span class="yo" style="color:var(--orisa)">'+ODU[b].yo+'</span></td>'+
       '<td><span class="yo">'+ODU[b].yo+'</span>'+(b===0?'<br><span class="note">Oyeku · Nothing</span>':'')+'</td>'+
       '<td>IfaBase '+b+'<br><span class="yo">'+IFA16[b]+'</span></td>'+
       '<td>'+BASE_NAME[b]+'</td><td class="note">'+ARITY[b]+'</td>'+
