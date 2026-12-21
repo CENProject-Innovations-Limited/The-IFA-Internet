@@ -203,6 +203,35 @@ section{padding:64px 0;border-top:1px solid var(--border)}
 .ysys-out .aebnum .aeb{font-size:1.9em;color:var(--gold)}
 .ysys-out .latin{display:block;font:500 .8rem var(--mono);color:var(--muted);margin-top:4px;direction:ltr}
 
+/* Ifa-Orisa bases */
+.bases-world{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.bw{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.bw b{display:block;font:800 1.35rem/1 var(--head);color:var(--orisa)}
+.bw h4{font-size:.92rem;margin:6px 0 2px}
+.bw p{font-size:.78rem;color:var(--muted);margin:0}
+.arity{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.arity span{font:600 .75rem/1 var(--mono);padding:.45em .7em;border-radius:999px;border:1px solid var(--border-md);color:var(--muted)}
+.arity span b{color:var(--gold)}
+.btable{width:100%;border-collapse:collapse;font-size:.86rem;min-width:1080px}
+.btable th,.btable td{padding:9px 10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
+.btable th{font:700 .68rem/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);background:var(--card2)}
+.btable th.grp-af{color:var(--orisa)}
+.btable th.grp-mod{color:var(--gold)}
+.btable tbody tr{cursor:pointer;transition:background .15s}
+.btable tbody tr:hover{background:rgba(255,255,255,.03)}
+.btable tr.on{background:var(--orisa-dim)}
+.btable td.bn{font:800 1.1rem/1 var(--head);color:var(--orisa);text-align:center}
+.btable .cw16{width:52px;margin:0;gap:1px}
+.btable .rng{font-family:var(--mono);white-space:nowrap}
+.btable .rng .aeb{color:var(--gold);font-size:1.7em}
+.btable .yo{font-weight:600}
+.bx{margin-top:18px}
+.bx__digits{display:flex;flex-wrap:wrap;gap:6px;direction:rtl}
+.bx__digits>div{direction:ltr;min-width:58px;text-align:center;border:1px solid var(--border-md);border-radius:10px;padding:6px 6px 5px;background:var(--bg-alt)}
+.bx__digits b{display:block;font:700 1rem/1.1 var(--mono)}
+.bx__digits .aeb{color:var(--gold);font-size:1.7em}
+.bx__digits small{display:block;font-size:.66rem;color:var(--muted);line-height:1.2;margin-top:3px}
+
 /* disclaimer */
 .disclaimer{display:flex;gap:14px;align-items:flex-start;margin-top:30px;padding:16px 18px;border-radius:var(--r);background:rgba(245,197,24,.06);border:1px solid rgba(245,197,24,.3);max-width:860px}
 .disclaimer__icon{flex-shrink:0;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 .95rem/1 var(--head);color:#1a1300;background:var(--gold)}
@@ -291,6 +320,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
   .facts{grid-template-columns:1fr 1fr}
   .presets{grid-template-columns:1fr 1fr}
   .yas{grid-template-columns:1fr 1fr}
+  .bases-world{grid-template-columns:1fr 1fr}
   .grid3{grid-template-columns:1fr}
 }
 @media (max-width:640px){
@@ -319,6 +349,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
       <a href="#matrix">16 Orisa Matrix</a>
       <a href="#d8-d16">0 + 8D vs 0 + 16D</a>
       <a href="#hex">OrisaHex</a>
+      <a href="#bases">Ifa-Orisa Bases</a>
       <a href="#calculator">Orisa Calculator</a>
       <a href="#tools">Duals</a>
       <a href="https://ifainternet.org/ifa-computing/">Ifa Computing ↗</a>
@@ -605,6 +636,65 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
         <div class="note">Then Mẹ́rìndínlógún (16) = <code>10</code>: one full round of sixteen, carried to the next place.</div>
         <div class="note" style="margin-top:6px">These Odù are the <b>16 OrisaSets</b>, Duals of the <a href="https://toe.cenproject.org/ifa-set-theory-toe-set-theory/" target="_blank" rel="noopener">256 IfaSets</a>. They are <b>OrisaNumbers</b>, the Dual of <a href="https://ifainternet.org/ifa-number/">IfaNumbers</a>.</div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── IFA-ORISA BASES ──────────────────────────────────── -->
+<section id="bases">
+  <div class="wrap">
+    <div class="tag">Number Base · Ìpìlẹ̀ Òǹkà (Ìpìlòǹkà)</div>
+    <h2 class="h2">Ifa-Orisa Bases: The Ifa-Orisa Number Base System</h2>
+    <h3 style="font-size:clamp(1.1rem,2.4vw,1.35rem);color:var(--gold);margin:-4px 0 18px">The 256 IfaBases and 16 OrisaBases</h3>
+    <p class="lead">The 256 Odù Ifá are the <b>IfaBases</b> (Ifa Bases), and the 16 Odù Òrìṣà of Ẹẹ́rìndínlógún are the <b>16 OrisaBases</b> (Orisa Bases): the General, Fundamental and Universal Bases for every field and subject. In Mathematics, they are <b>Energies that manifest as number bases</b>. Ẹẹ́rìndínlógún is the <b>OrisaNumber Base System</b>.</p>
+
+    <div class="grid2" style="margin-top:22px">
+      <div class="card">
+        <h3 style="font-size:1.15rem;margin-bottom:8px">What is a number base?</h3>
+        <p style="font-size:.93rem;color:var(--muted)">A <b>number base</b> (radix), in Yorùbá <span class="yo">ìpìlẹ̀ òǹkà</span> or <span class="yo">ìpìlòǹkà</span>, is how many different digits a number system uses before it carries to the next place. Base 10 uses ten digits, 0 to 9; after 9 it carries and writes 10. Base 2 uses two digits, 0 and 1; base 16 uses sixteen, 0 to F.</p>
+        <p style="font-size:.93rem;color:var(--muted);margin:0">Each place is worth the base times the place to its right. In base 10, 345 = 3 × 100 + 4 × 10 + 5. In base 16, <code>2A</code> = 2 × 16 + 10 = 42.</p>
+      </div>
+      <div class="card">
+        <h3 style="font-size:1.15rem;margin-bottom:8px">Arity: how many choices per place</h3>
+        <p style="font-size:.93rem;color:var(--muted);margin:0">The <b>arity</b> of a system is the number of values one place (or one input) can take. A base-<i>n</i> system is <i>n</i>-ary. The names run nullary (0), unary (1), binary (2), ternary (3), quaternary (4) and on to hexadecimal (16). Ifá is binary (each mark single or double); Ẹẹ́rìndínlógún counts in sixteens, so it is hexadecimal (16-ary).</p>
+        <div class="arity"><span><b>0</b> nullary</span><span><b>1</b> unary</span><span><b>2</b> binary</span><span><b>3</b> ternary</span><span><b>4</b> quaternary</span><span><b>8</b> octal</span><span><b>10</b> decimal</span><span><b>12</b> duodecimal</span><span><b>16</b> hexadecimal</span><span><b>20</b> vigesimal</span><span><b>60</b> sexagesimal</span></div>
+      </div>
+    </div>
+
+    <h3 style="font-size:1.15rem;margin-top:26px">Number systems around the world</h3>
+    <div class="bases-world">
+      <div class="bw"><b>1</b><h4>Tally (unary)</h4><p>Notches on bones, such as the Ishango bone from the Congo, more than 20,000 years old.</p></div>
+      <div class="bw"><b>2</b><h4>Binary</h4><p>Ifá's single and double marks; modern computers' 0 and 1.</p></div>
+      <div class="bw"><b>5</b><h4>Quinary</h4><p>Counting on one hand; used in many languages and on the abacus.</p></div>
+      <div class="bw"><b>8</b><h4>Octal</h4><p>The Yuki of California count the spaces between fingers; computers use octal too.</p></div>
+      <div class="bw"><b>10</b><h4>Decimal</h4><p>Hindu-Arabic numerals 0–9, Chinese rod numerals, and the Aebajiogbe numerals.</p></div>
+      <div class="bw"><b>12</b><h4>Duodecimal</h4><p>Dozens, 12 months and 12-hour clocks.</p></div>
+      <div class="bw"><b>16</b><h4>Hexadecimal</h4><p>Ẹẹ́rìndínlógún (OrisaHex) and computing: colours, memory, Unicode.</p></div>
+      <div class="bw"><b>20</b><h4>Vigesimal</h4><p>Yorùbá counting (ogún, Alógún), the Maya and many other peoples.</p></div>
+      <div class="bw"><b>60</b><h4>Sexagesimal</h4><p>Babylonian mathematics: 60 minutes, 60 seconds, 360 degrees.</p></div>
+    </div>
+
+    <h3 style="font-size:1.15rem;margin-top:30px">The Ifa-Orisa Number Base table</h3>
+    <p class="note" style="margin:0 0 10px">Each OrisaBase is drawn as its cast (open cowries = the base). Tap a row to explore that base below. Digit ranges are shown in Hindu-Arabic, Aebajiogbe (read right to left) and Yorùbá forms.</p>
+    <div class="tbl-scroll">
+      <table class="btable" id="baseTable">
+        <thead>
+          <tr><th class="grp-af" colspan="5">African Mathematics</th><th class="grp-mod" colspan="2">Modern system</th><th colspan="3">Digit range</th></tr>
+          <tr><th>Base</th><th>Cowries</th><th>OrisaBase (Ìpìlòǹkà)</th><th>Odù Òrìṣà</th><th>IfaBase (Odù Ifá)</th><th>Name</th><th>Arity</th><th>Hindu-Arabic</th><th>Aebajiogbe</th><th>Yorùbá</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note" style="margin-top:10px">OrisaBases 0–15 pair with the 16 principal Odù Ifá in their traditional order (Ogbè, Ọ̀yẹ̀kú, Ìwòrì … Òfún). OrisaBase 16, Mẹ́rìndínlógún, completes the round and pairs with Ogbè Ọ̀yẹ̀kú, the first of the 240 combined Odù that take the IfaBases on to 256.</p>
+
+    <div class="card bx" id="baseExplorer">
+      <div class="row">
+        <div class="field"><label for="bxBase">OrisaBase</label><select id="bxBase"></select></div>
+        <div class="field" style="flex:1"><label for="bxNum">Write a whole number in this base</label><input type="text" class="wide" id="bxNum" value="2026" inputmode="numeric" autocomplete="off" /></div>
+      </div>
+      <div id="bxHead" style="margin:14px 0 8px;font:800 1.15rem/1.3 var(--head)"></div>
+      <div class="bx__digits" id="bxDigits"></div>
+      <div class="out ysys-out" id="bxOut"></div>
     </div>
   </div>
 </section>
@@ -1207,9 +1297,62 @@ function renderYS(){
 }
 el('ysIn').addEventListener('input',renderYS);
 
+// ── Ifa-Orisa Number Bases ──────────────────────────────
+var IFA16=['Ogbè','Ọ̀yẹ̀kú','Ìwòrì','Òdí','Ìrosùn','Ọ̀wọ́nrín','Ọ̀bàrà','Ọ̀kànràn','Ògúndá','Ọ̀sá','Ìká','Òtúrúpọ̀n','Òtúrá','Ìrẹtẹ̀','Ọ̀ṣẹ́','Òfún','Ogbè Ọ̀yẹ̀kú'];
+var YO_NUM=['òdo','ení','èjì','ẹ̀ta','ẹ̀rin','àrún','ẹ̀fà','èje','ẹ̀jọ','ẹ̀sán','ẹ̀wá','ọ̀kànlá','èjìlá','ẹ̀tàlá','ẹ̀rìnlá','ẹ̀ẹ́dógún','ẹẹ́rìndínlógún'];
+var BASE_NAME=['Nullary','Unary','Binary','Ternary','Quaternary','Quinary','Senary','Septenary','Octal','Nonary','Decimal','Undecimal','Duodecimal','Tridecimal','Tetradecimal','Pentadecimal','Hexadecimal'];
+var ARITY=['nullary (0-ary)','unary (1-ary)','binary (2-ary)','ternary (3-ary)','quaternary (4-ary)','quinary (5-ary)','senary (6-ary)','septenary (7-ary)','octonary (8-ary)','nonary (9-ary)','denary (10-ary)','undenary (11-ary)','duodenary (12-ary)','tredenary (13-ary)','quattuordenary (14-ary)','quindenary (15-ary)','hexadecimal (16-ary)'];
+function baseDigits(b){if(b===0)return [];if(b===1)return [1];var d=[];for(var i=0;i<b;i++)d.push(i);return d}
+function rangeCell(b,form){
+  if(b===0)return form==='yo'?'<span class="yo">òfo</span> · Nothing':'∅ (no digits)';
+  if(b===1)return form==='h'?'1 (tally)':form==='a'?aebGlyph('1')+' <span class="note">tally</span>':'<span class="yo">ení</span> (tally)';
+  var hi=b-1, hiHex=HEX[hi];
+  if(form==='h')return '0 – '+(hi>9?hi+' ('+hiHex+')':hi);
+  if(form==='a')return '<span class="aebnum" style="gap:.4em">'+aebGlyph('0')+'<span class="note">…</span>'+aebGlyph(hiHex)+'</span>';
+  return '<span class="yo">òdo</span> – <span class="yo">'+YO_NUM[hi]+'</span>';
+}
+(function(){
+  var tb=el('baseTable').tBodies[0], h='';
+  for(var b=0;b<=16;b++){
+    var cw='';for(var i=0;i<16;i++)cw+=cowrieSVG(i<b);
+    h+='<tr data-b="'+b+'" tabindex="0"><td class="bn">'+b+'</td><td><div class="cw16">'+cw+'</div></td>'+
+      '<td>OrisaBase '+b+'<br><span class="yo">ìpìlòǹkà '+YO_NUM[b]+'</span></td>'+
+      '<td><span class="yo">'+ODU[b].yo+'</span>'+(b===0?'<br><span class="note">Oyeku · Nothing</span>':'')+'</td>'+
+      '<td>IfaBase '+b+'<br><span class="yo">'+IFA16[b]+'</span></td>'+
+      '<td>'+BASE_NAME[b]+'</td><td class="note">'+ARITY[b]+'</td>'+
+      '<td class="rng">'+rangeCell(b,'h')+'</td><td class="rng">'+rangeCell(b,'a')+'</td><td>'+rangeCell(b,'yo')+'</td></tr>';
+  }
+  tb.innerHTML=h;
+  el('bxBase').innerHTML=ODU.map(function(o,b){return '<option value="'+b+'"'+(b===16?' selected':'')+'>'+b+' · '+o.yo+' ('+BASE_NAME[b]+')</option>'}).join('');
+  function pick(tr){el('bxBase').value=tr.dataset.b;renderBX();el('baseExplorer').scrollIntoView({behavior:'smooth',block:'center'})}
+  tb.addEventListener('click',function(e){var tr=e.target.closest('tr');if(tr)pick(tr)});
+  tb.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){var tr=e.target.closest('tr');if(tr){e.preventDefault();pick(tr)}}});
+})();
+function toBase(v,b){if(v===0n)return [0];var out=[],B=BigInt(b);while(v>0n){out.unshift(Number(v%B));v/=B}return out}
+function renderBX(){
+  var b=+el('bxBase').value, raw=el('bxNum').value.replace(/[\s,_]/g,''), out='';
+  [].forEach.call(el('baseTable').tBodies[0].rows,function(r){r.classList.toggle('on',+r.dataset.b===b)});
+  el('bxHead').innerHTML='OrisaBase '+b+' · <span class="yo">ìpìlòǹkà '+YO_NUM[b]+'</span> · <span class="yo">'+ODU[b].yo+'</span> · IfaBase <span class="yo">'+IFA16[b]+'</span> · '+BASE_NAME[b];
+  var ds=baseDigits(b);
+  el('bxDigits').innerHTML=b===0?'<div style="min-width:200px"><b>∅</b><small>No digits: the base of Nothing (Òpìrá, Oyeku)</small></div>':
+    ds.map(function(d){return '<div><b>'+d+'</b>'+aebGlyph(HEX[d])+'<small>'+YO_NUM[d]+'</small></div>'}).join('');
+  if(!/^[0-9]+$/.test(raw)){el('bxOut').innerHTML=raw?'<div class="err">Type a whole number using 0–9.</div>':'';return}
+  var v=BigInt(raw);
+  if(b===0){out+=outRow('In OrisaBase 0',v===0n?'Òpìrá: Nothing, the IfaCircle (0)':'Only Nothing (0) lives in the nullary base; '+v.toLocaleString('en-US')+' cannot be written here.');el('bxOut').innerHTML=out;return}
+  if(b===1){var n=Number(v>200n?200n:v);out+=outRow('Unary (tally)',v===0n?'(no marks)':new Array(n+1).join('|')+(v>200n?' … ('+v.toLocaleString('en-US')+' marks)':''));el('bxOut').innerHTML=out;return}
+  var dg=toBase(v,b);
+  out+=outRow('Decimal',v.toLocaleString('en-US'));
+  out+=outRow('Hindu-Arabic, base '+b,dg.map(function(d){return d>9?'('+d+')':d}).join(' ')+(b>10?'<span class="latin">digits above 9 in brackets; hex form '+dg.map(function(d){return HEX[d]}).join('')+'</span>':''));
+  out+=outRow('Aebajiogbe, base '+b,aebNum(dg.map(function(d){return HEX[d]}).join(''))+'<span class="latin">read right to left</span>');
+  out+=outRow('Yorùbá digits',dg.map(function(d){return '<span class="yo">'+YO_NUM[d]+'</span>'}).join(' · '));
+  out+=outRow('Places',dg.length+' digit'+(dg.length>1?'s':'')+' · each place is worth '+b+' × the place to its right');
+  el('bxOut').innerHTML=out;
+}
+el('bxBase').addEventListener('change',renderBX); el('bxNum').addEventListener('input',renderBX);
+
 // ── Start ────────────────────────────────────────────────
 [0,3,5,6,9,12,14].forEach(function(i){shells[i]=true});
-drawShells(false); renderConv(); renderArith(); buildGrid(); drawD8(); drawD16(); drawBinom(); renderYS();
+drawShells(false); renderConv(); renderArith(); buildGrid(); drawD8(); drawD16(); drawBinom(); renderYS(); renderBX();
 })();
 </script>
 </body>
