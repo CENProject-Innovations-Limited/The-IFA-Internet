@@ -232,6 +232,36 @@ section{padding:64px 0;border-top:1px solid var(--border)}
 .bx__digits .aeb{color:var(--gold);font-size:1.7em}
 .bx__digits small{display:block;font-size:.66rem;color:var(--muted);line-height:1.2;margin-top:3px}
 
+/* Ifa-Orisa absolute zero */
+.az{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);gap:16px;margin-top:22px;align-items:stretch}
+.az__side{border-radius:var(--r-lg);padding:18px;border:1px solid;display:flex;flex-direction:column;gap:10px}
+.az__side--orisa{background:linear-gradient(170deg,rgba(76,141,255,.10),var(--card) 60%);border-color:rgba(76,141,255,.35)}
+.az__side--ifa{background:linear-gradient(170deg,rgba(245,197,24,.10),var(--card) 60%);border-color:rgba(245,197,24,.35)}
+.az__side h3{font-size:1.15rem}
+.az__state{font:800 1.15rem/1.2 var(--head)}
+.az__side--orisa .az__state{color:#8db8ff}
+.az__side--ifa .az__state{color:var(--gold)}
+.az__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;direction:rtl;max-width:240px;margin:0 auto;width:100%}
+.az__grid svg{width:100%;height:auto;display:block;transition:transform .35s}
+.az__grid .flip{animation:azflip .4s ease}
+@keyframes azflip{0%{transform:rotateY(90deg)}100%{transform:none}}
+.az__kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.84rem}
+.az__kv span:nth-child(odd){color:var(--dim)}
+.az__kv span:nth-child(even){font-family:var(--mono)}
+.az__mid{display:flex;flex-direction:column;align-items:center;gap:8px}
+.thermo{position:relative;width:38px;flex:1;min-height:260px;border-radius:19px;background:#0a0f1c;border:2px solid var(--border-md);overflow:hidden}
+.thermo__fill{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(0deg,#4c8dff,#e9498a 60%,#f5c518);transition:height .4s}
+.thermo__lbl{font:700 .72rem/1.3 var(--mono);color:var(--muted);text-align:center}
+.thermo__val{font:800 1.05rem/1.1 var(--head);text-align:center}
+.az__ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-top:16px}
+.az__ctl input[type=range]{width:min(420px,100%);accent-color:var(--orisa)}
+.az__banner{margin-top:14px;padding:14px 16px;border-radius:12px;text-align:center;font:800 1.1rem/1.35 var(--head);border:1px solid var(--border-md);background:var(--card)}
+.az__banner.on{border-color:var(--gold);background:linear-gradient(90deg,rgba(76,141,255,.16),rgba(245,197,24,.16));box-shadow:0 0 24px rgba(245,197,24,.15)}
+.entropy{display:flex;align-items:flex-end;gap:2px;height:70px;margin-top:6px}
+.entropy i{flex:1;background:rgba(233,73,138,.35);border-radius:2px 2px 0 0}
+.entropy i.on{background:var(--orisa)}
+@media (max-width:860px){.az{grid-template-columns:minmax(0,1fr)}.az__mid{flex-direction:row;flex-wrap:wrap;justify-content:center}.thermo{min-height:0;height:38px;width:min(320px,90%);flex:none}.thermo__fill{top:0;bottom:0;right:auto;height:auto!important;transition:width .4s;background:linear-gradient(90deg,#4c8dff,#e9498a 60%,#f5c518)}}
+
 /* disclaimer */
 .disclaimer{display:flex;gap:14px;align-items:flex-start;margin-top:30px;padding:16px 18px;border-radius:var(--r);background:rgba(245,197,24,.06);border:1px solid rgba(245,197,24,.3);max-width:860px}
 .disclaimer__icon{flex-shrink:0;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 .95rem/1 var(--head);color:#1a1300;background:var(--gold)}
@@ -347,6 +377,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
       <a href="#basis">OrisaBasis</a>
       <a href="#orisa-computer">The Orisa Computer</a>
       <a href="#matrix">16 Orisa Matrix</a>
+      <a href="#absolute-zero">Absolute Zero</a>
       <a href="#d8-d16">0 + 8D vs 0 + 16D</a>
       <a href="#hex">OrisaHex</a>
       <a href="#bases">Ifa-Orisa Bases</a>
@@ -513,7 +544,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
   <div class="wrap">
     <div class="tag">The 16 Orisa Matrix System</div>
     <h2 class="h2">Ẹẹ́rìndínlógún: 0 + 16 Odù Òrìṣà</h2>
-    <p class="lead">The cast has seventeen outcomes: <b>0</b>, Òpìrá (all closed, the Oyeku State, nothing), plus the <b>16</b> Odù Òrìṣà. Tap a row to lay that Odù on the mat above. The chance column shows how often each count comes up if every cowrie had an even chance of landing open.</p>
+    <p class="lead">The cast has seventeen outcomes: <b>0</b>, Òpìrá (all closed, the Oyeku State, nothing, <a href="https://en.wikipedia.org/wiki/Absolute_zero" target="_blank" rel="noopener">absolute zero</a> (total zero) in Ifa-Orisa Systems), plus the <b>16</b> Odù Òrìṣà. Tap a row to lay that Odù on the mat above. The chance column shows how often each count comes up if every cowrie had an even chance of landing open.</p>
     <div class="tbl-scroll" style="margin-top:22px">
       <table class="odu-table" id="oduTable">
         <thead><tr><th style="text-align:center">Open</th><th>Yorùbá (Nigeria)</th><th>Lucumí (Cuba)</th><th style="text-align:center">OrisaHex</th><th>Ways of 65,536</th><th>Chance</th></tr></thead>
@@ -554,6 +585,80 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
       <div class="card"><b class="yo">Order doesn't matter</b><p style="font-size:.9rem;color:var(--muted);margin:6px 0 0">Ifá reads a <i>pattern</i> (which marks are single or double), so its 256 Odù are all equally likely. Ẹẹ́rìndínlógún reads a <i>count</i>, so the middle Odù appear often and the end Odù are very rare: the binomial distribution.</p></div>
       <div class="card"><b class="yo">Senior Odù are rare</b><p style="font-size:.9rem;color:var(--muted);margin:6px 0 0">Òpìrá (0) and Mẹ́rìndínlógún (16) each have just 1 way in 65,536. The rarity of 13–16 fits their senior status in the tradition.</p></div>
     </div>
+  </div>
+</section>
+
+<!-- ── IFA-ORISA ABSOLUTE ZERO ─────────────────────────── -->
+<section id="absolute-zero">
+  <div class="wrap">
+    <div class="tag">Interactive · Total Zero and Total One</div>
+    <h2 class="h2">Ifa-Orisa Absolute Zero: Ogbe-Opira as Ifa Absolute One and Orisa Absolute Zero</h2>
+    <p class="lead"><b>Absolute Orisa Zero</b>, Oyeku, is the OrisaState reached when all sixteen shells face down: Òpìrá, <b>Total Zero</b>. Its Dual is the <b>IfaState</b> reached when all sixteen palm nuts (ikin) face up: Ogbe, <b>Total One</b>, the Ifa Absolute One. Together they are <b>Ogbe-Òpìrá</b>. Slide the energy down and watch both sides reach their absolute State at the same moment.</p>
+
+    <div class="az">
+      <div class="az__side az__side--orisa">
+        <h3>Orisa side · cowries</h3>
+        <div class="az__state" id="azOrisaState"></div>
+        <div class="az__grid" id="azCowries" aria-label="Sixteen cowries"></div>
+        <div class="az__kv">
+          <span>Shells face up</span><span id="azOpen"></span>
+          <span>Odù Òrìṣà</span><span id="azOdu" style="font-family:inherit"></span>
+          <span>Arrangements W</span><span id="azW"></span>
+          <span>Entropy S = k ln W</span><span id="azS"></span>
+        </div>
+      </div>
+      <div class="az__mid">
+        <div class="thermo__lbl">Energy<br>(illustrative)</div>
+        <div class="thermo" aria-hidden="true"><div class="thermo__fill" id="azFill"></div></div>
+        <div class="thermo__val" id="azTemp"></div>
+        <div class="thermo__lbl" id="azTempC"></div>
+      </div>
+      <div class="az__side az__side--ifa">
+        <h3>Ifa side · ikin (palm nuts)</h3>
+        <div class="az__state" id="azIfaState"></div>
+        <div class="az__grid" id="azIkin" aria-label="Sixteen ikin"></div>
+        <div class="az__kv">
+          <span>Nuts face up</span><span id="azUp"></span>
+          <span>IfaState</span><span id="azIfa" style="font-family:inherit"></span>
+          <span>Arrangements W</span><span id="azW2"></span>
+          <span>Entropy S = k ln W</span><span id="azS2"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="az__ctl">
+      <label for="azSlider" class="note">Energy: shells still face up (16 → 0)</label>
+      <input type="range" id="azSlider" min="0" max="16" value="12" step="1" />
+      <button class="btn btn--sm btn--orisa" id="azCool">Cool to absolute</button>
+      <button class="btn btn--sm" id="azHeat">Heat (random)</button>
+    </div>
+    <div class="az__banner" id="azBanner" aria-live="polite"></div>
+
+    <div class="grid2" style="margin-top:22px">
+      <div class="card">
+        <h3 style="font-size:1.15rem;margin-bottom:6px">Entropy across the 17 States</h3>
+        <p class="note" style="margin:0">Boltzmann's entropy S = k ln W counts the ways W a State can happen. With 8 shells up there are 12,870 ways and the entropy is highest. At Total Zero (all down) and Total One (all up) there is exactly <b>one</b> way, so S = k ln 1 = 0: perfect order, as the third law of thermodynamics describes for a perfect crystal at absolute zero.</p>
+        <div class="entropy" id="azEntropy" aria-hidden="true"></div>
+        <div class="note" style="display:flex;justify-content:space-between"><span>16 up</span><span>8</span><span>0 up</span></div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:1.15rem;margin-bottom:6px">Modern absolute zero and the Ifa-Orisa absolutes</h3>
+        <div class="tbl-scroll" style="border:0;background:none">
+          <table class="vs">
+            <thead><tr><th></th><th>Physics</th><th>Ifa-Orisa Systems</th></tr></thead>
+            <tbody>
+              <tr><td>Name</td><td>Absolute zero, 0 K</td><td>Orisa Absolute Zero (Òpìrá, Oyeku) · Ifa Absolute One (Ogbe)</td></tr>
+              <tr><td>Value</td><td>0 K = −273.15 °C = −459.67 °F</td><td>Total Zero: 0 of 16 shells up · Total One: 16 of 16 nuts up</td></tr>
+              <tr><td>Order</td><td>Lowest energy; entropy of a perfect crystal is 0 (third law)</td><td>One arrangement only, W = 1, so S = 0</td></tr>
+              <tr><td>Reachable?</td><td>Never exactly: the third law forbids reaching 0 K in a finite number of steps. Labs reach billionths of a kelvin.</td><td>Yes: a discrete cast reaches Total Zero or Total One in at most 16 steps.</td></tr>
+              <tr><td>Motion left</td><td>Zero-point energy: quantum systems still jitter at 0 K</td><td>Oyeku is Nothing, the empty State from which the Odù are counted</td></tr>
+              <tr><td>Dual</td><td>No dual "absolute one" temperature (negative temperatures exist only in special systems)</td><td>Ogbe-Òpìrá: Total One and Total Zero as one Dual pair</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <p class="note" style="margin-top:10px">The energy scale on the thermometer is a teaching picture: it maps 16 shells up to room temperature (about 300 K) and 0 shells up to 0 K. It is not a physical measurement.</p>
   </div>
 </section>
 
@@ -1350,9 +1455,50 @@ function renderBX(){
 }
 el('bxBase').addEventListener('change',renderBX); el('bxNum').addEventListener('input',renderBX);
 
+// ── Ifa-Orisa Absolute Zero ──────────────────────────────
+function ikinSVG(up){
+  return up
+    ? '<svg viewBox="0 0 40 54" aria-hidden="true"><ellipse cx="20" cy="29" rx="16" ry="21" fill="#6b3f1f" stroke="#3a210f" stroke-width="1.6"/><ellipse cx="20" cy="23" rx="11" ry="10" fill="#8a5630"/><circle cx="15" cy="22" r="2.6" fill="#f5c518"/><circle cx="25" cy="22" r="2.6" fill="#f5c518"/><circle cx="20" cy="29" r="2.6" fill="#f5c518"/><circle cx="20" cy="15" r="2.6" fill="#f5c518"/></svg>'
+    : '<svg viewBox="0 0 40 54" aria-hidden="true"><ellipse cx="20" cy="29" rx="16" ry="21" fill="#4a2b15" stroke="#2a170a" stroke-width="1.6"/><path d="M8 30 Q20 38 32 30" fill="none" stroke="#2a170a" stroke-width="1.6"/><path d="M10 22 Q20 28 30 22" fill="none" stroke="#2a170a" stroke-width="1.2" opacity=".6"/></svg>';
+}
+var azPrev=-1;
+function drawAZ(n){ // n = shells still face up; nuts face up = 16-n
+  var up=16-n, cw='', ik='';
+  for(var i=0;i<16;i++){cw+=cowrieSVG(i<n);ik+=ikinSVG(i<up)}
+  el('azCowries').innerHTML=cw; el('azIkin').innerHTML=ik;
+  if(azPrev>=0&&azPrev!==n){var lo=Math.min(azPrev,n),hi=Math.max(azPrev,n);
+    for(var j=lo;j<hi;j++){var c=el('azCowries').children[j];if(c)c.classList.add('flip');var k=el('azIkin').children[15-j];if(k)k.classList.add('flip')}}
+  azPrev=n;
+  var W=WAYS[n], S=Math.log(W);
+  el('azOpen').textContent=n+' of 16'; el('azUp').textContent=up+' of 16';
+  el('azOdu').innerHTML='<span class="yo">'+ODU[n].yo+'</span>';
+  el('azIfa').innerHTML=up===16?'<span class="yo">Ogbe</span>: Total One':up===0?'<span class="yo">Oyeku</span> on the Ifa side':up+' nuts toward Ogbe';
+  el('azW').textContent=W.toLocaleString('en-US'); el('azW2').textContent=W.toLocaleString('en-US');
+  el('azS').textContent=S.toFixed(2)+' k'; el('azS2').textContent=S.toFixed(2)+' k';
+  el('azOrisaState').textContent=n===0?'Orisa Absolute Zero · Total Zero':n===16?'All shells up · Mẹ́rìndínlógún':'OrisaState: '+n+' up';
+  el('azIfaState').textContent=up===16?'Ifa Absolute One · Total One':up===0?'All nuts down':'IfaState: '+up+' up';
+  var T=n/16*300;
+  el('azFill').style.height=(n/16*100)+'%'; el('azFill').style.width=(n/16*100)+'%';
+  el('azTemp').textContent=T.toFixed(T<10?2:0)+' K'; el('azTempC').textContent=(T-273.15).toFixed(2)+' °C';
+  var b=el('azBanner'); b.classList.toggle('on',n===0);
+  b.innerHTML=n===0?'Ogbe-Òpìrá reached: <span style="color:#8db8ff">Orisa Absolute Zero</span> (all shells down) and <span style="color:var(--gold)">Ifa Absolute One</span> (all nuts up), in one Dual State.':
+    'Still '+n+' shell'+(n===1?'':'s')+' up and '+n+' nut'+(n===1?'':'s')+' down. Keep cooling: '+n+' step'+(n===1?'':'s')+' to the absolute State.';
+  el('azSlider').value=n;
+  [].forEach.call(el('azEntropy').children,function(bar,i){bar.classList.toggle('on',16-i===n)});
+}
+(function(){
+  var max=Math.log(WAYS[8]), h='';
+  for(var i=0;i<=16;i++){var n=16-i;h+='<i style="height:'+Math.max(3,Math.log(WAYS[n])/max*100)+'%" title="'+n+' up: S = '+Math.log(WAYS[n]).toFixed(2)+' k"></i>'}
+  el('azEntropy').innerHTML=h;
+})();
+el('azSlider').addEventListener('input',function(){drawAZ(+this.value)});
+var azTimer=null;
+el('azCool').onclick=function(){clearInterval(azTimer);azTimer=setInterval(function(){var n=+el('azSlider').value;if(n<=0){clearInterval(azTimer);return}drawAZ(n-1)},280)};
+el('azHeat').onclick=function(){clearInterval(azTimer);var r=new Uint8Array(16);crypto.getRandomValues(r);var n=0;for(var i=0;i<16;i++)n+=r[i]&1;drawAZ(n)};
+
 // ── Start ────────────────────────────────────────────────
 [0,3,5,6,9,12,14].forEach(function(i){shells[i]=true});
-drawShells(false); renderConv(); renderArith(); buildGrid(); drawD8(); drawD16(); drawBinom(); renderYS(); renderBX();
+drawShells(false); renderConv(); renderArith(); buildGrid(); drawD8(); drawD16(); drawBinom(); renderYS(); renderBX(); drawAZ(12);
 })();
 </script>
 </body>
