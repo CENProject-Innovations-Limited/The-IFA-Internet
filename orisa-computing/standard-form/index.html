@@ -139,7 +139,41 @@ section{padding:64px 0;border-top:1px solid var(--border)}
 .chipsx span{font:600 .85rem/1 'Noto Sans';padding:.5em .8em;border-radius:999px;border:1px solid var(--border-md);color:var(--muted)}
 .chipsx b{color:var(--gold)}
 .review{margin-top:22px;border-left:3px solid var(--gold);padding:12px 16px;background:var(--gold-dim);border-radius:0 var(--r) var(--r) 0;font-size:.9rem;color:#dfe5f1;max-width:900px}
-@media (max-width:640px){.bases2{grid-template-columns:minmax(0,1fr)}.orow{grid-template-columns:minmax(0,1fr);gap:4px}}
+/* tables read right to left: open scrolled to the right (Number/Power first) */
+.tbl{direction:rtl;-webkit-overflow-scrolling:touch}
+.tbl > table{direction:rtl}
+@media (max-width:960px){
+  .hero__grid,.grid2{grid-template-columns:minmax(0,1fr)}
+  .hero__art{max-width:260px}
+}
+@media (max-width:640px){
+  section{padding:44px 0}
+  .wrap{padding:0 16px}
+  .hero{padding:40px 0 36px}
+  .hero__grid{gap:24px}
+  .hero__aka span{font-size:.75rem}
+  .hero__cta .btn{flex:1 1 auto;justify-content:center}
+  .lead{font-size:1rem}
+  .h2{font-size:1.55rem}
+  .disclaimer{padding:12px 14px}
+  .bases2{grid-template-columns:minmax(0,1fr)}
+  .orow{grid-template-columns:minmax(0,1fr);gap:4px;padding:10px 12px}
+  .st{font-size:.84rem}
+  .st th,.st td{padding:8px 8px}
+  #tensT,#nlaT{min-width:0!important}
+  .st td .note{white-space:nowrap;font-size:.76rem}
+  .st th{font-size:.64rem;letter-spacing:.04em}
+  #powT td{white-space:nowrap}
+  .brand{padding:12px 0}
+  #powT{min-width:560px}
+  .btn,.btn--sm{min-height:40px}
+  .conv .ex .btn{min-width:52px;justify-content:center}
+  .nav .wrap{height:52px;gap:12px}
+  .nav__links a{padding:10px 2px}
+  .brand{font-size:.95rem}
+  .chipsx span{font-size:.8rem}
+  .sources{padding-left:16px}
+}
 </style>
 </head>
 <body>
@@ -225,7 +259,7 @@ section{padding:64px 0;border-top:1px solid var(--border)}
     <div class="tag">Agbára Mẹ́wàá · Powers of ten</div>
     <h2 class="h2">The Yorùbá powers of ten</h2>
     <p class="lead">Each power of ten has a Yorùbá name. From a million upward, the names follow the Adeniyan-Adebayo Yorùbá numbering system: <span class="yo">ẹgbẹ̀lẹ́gbẹ̀</span> (10⁶), then <span class="yo">ẹgbẹ̀lẹ́gbèjì</span> (10⁹), <span class="yo">ẹgbẹ̀lẹ́gbẹ̀ta</span> (10¹²) and on, each step a thousand times bigger. The table reads right to left.</p>
-    <div class="tbl"><table class="st" id="powT"><thead><tr><th>Power</th><th>Aebajiogbe</th><th>Hindu-Arabic</th><th>Yorùbá name</th><th>Built as</th></tr></thead><tbody></tbody></table></div>
+    <div class="tbl"><table class="st" id="powT"><thead><tr><th>Power</th><th>Yorùbá name</th><th>Aebajiogbe</th><th>Hindu-Arabic</th><th>Built as</th></tr></thead><tbody></tbody></table></div>
     <p class="note" style="margin-top:10px"><span class="yo">Ọ̀kẹ́</span>, the traditional 20,000, is 2 × 10⁴: <span class="yo">ẹgbẹ̀wá méjì</span> (ẹ̀wáwàágọ́rùn méjì).</p>
   </div>
 </section>
@@ -318,7 +352,7 @@ el('nlaT').tBodies[0].innerHTML=nb;
 var pw='';[0,1,2,3,4,5,6,7,8,9,12,15,18,21,24,27,30,33].forEach(function(n){
   var ha=n<=12?Number('1e'+n).toLocaleString('en-US'):'1 followed by '+n+' zeros';
   var ab=n<=12?'<span class="aebx">'+aeb('1'+'0'.repeat(n))+'</span>':'<span class="aebx">'+aeb('10')+'<span class="sup">'+aeb(String(n))+'</span></span>';
-  pw+='<tr><td class="n">10<sup>'+n+'</sup></td><td class="aebc">'+ab+'</td><td class="m">'+ha+'</td><td><span class="yo">'+P(n)+'</span></td><td class="note">'+(n===0?'one, the unit':BUILT[n]||(n%3?'compound':'Adeniyan-Adebayo name'))+'</td></tr>';
+  pw+='<tr><td class="n">10<sup>'+n+'</sup></td><td><span class="yo">'+P(n)+'</span></td><td class="aebc">'+ab+'</td><td class="m">'+ha+'</td><td class="note">'+(n===0?'one, the unit':BUILT[n]||(n%3?'compound':'Adeniyan-Adebayo name'))+'</td></tr>';
 });
 el('powT').tBodies[0].innerHTML=pw;
 
