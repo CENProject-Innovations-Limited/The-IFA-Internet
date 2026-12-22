@@ -831,7 +831,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
       <div class="bm__head" id="bmHead"></div>
       <div class="bm__grid" id="bmGrid"></div>
       <h4 style="margin-top:26px">The OrisaBasis Matrix</h4>
-      <p class="note" style="margin:0">In the Orisa Matrix of Ẹẹ́rìndínlógún, Òpìrá (all sixteen cowries closed) is Èjìọ̀yẹ̀kú, and Mẹ́rìndínlógún (all sixteen open) is Èjìogbè, its Dual. Ọ̀yẹ̀kú (4 closed, 4 open) is the Dual of Ogbè (4 open, 4 closed): every cowrie flips. Read right to left, starting from the OrisaBasis, Ọ̀yẹ̀kú.</p>
+      <p class="note" style="margin:0">In the Orisa Matrix of Ẹẹ́rìndínlógún, Òpìrá (all sixteen cowries closed) is Èjìọ̀yẹ̀kú, and Mẹ́rìndínlógún (all sixteen open) is Èjìogbè, its Dual. Ọ̀yẹ̀kú (8 closed, 8 open) is the Dual of Ogbè (8 open, 8 closed): every cowrie flips. Read right to left, starting from the OrisaBasis, Ọ̀yẹ̀kú.</p>
       <div class="view-sw" id="obmSw" role="group" aria-label="Show the OrisaBasis Matrix as"><span>Show as:</span><button type="button" class="btn btn--sm" data-v="cw" aria-pressed="true">Ẹẹ́rìndínlógún (cowries)</button><button type="button" class="btn btn--sm" data-v="ifa" aria-pressed="false">Ifá Bases (marks)</button></div>
       <div class="obm" id="obm"></div>
     </div>
@@ -1499,12 +1499,12 @@ function rangeCell(b,form){
   (function(){
     function cwp(f){var c='';for(var i=0;i<16;i++)c+=cowrieSVG(f(i));return '<div class="cw16">'+c+'</div>'}
     function legs(m,n){var l='';for(var i=0;i<4;i++)l+='<span>'+m+'</span>';var d='<div>'+l+'</div>';return '<div class="legs">'+(n===2?d+d:d)+'</div>'}
-    var OG=function(i){return Math.floor(i/4)%2===0}, OY=function(i){return Math.floor(i/4)%2===1};
+    var OG=function(i){return i<8}, OY=function(i){return i>=8};
     var cells={
       cw:{
         h:['Ọ̀yẹ̀kú','OrisaBasis · Anergy · IfaCircle (0)','Ogbè','IfaBasis · Energy · IfaLine (1)'],
         r:['Principal','Méjì'],
-        c:[[cwp(OY),'Ọ̀yẹ̀kú','4 closed, 4 open · the Dual of Ogbè'],[cwp(OG),'Ogbè','4 open, 4 closed'],
+        c:[[cwp(OY),'Ọ̀yẹ̀kú','8 closed, 8 open · the Dual of Ogbè'],[cwp(OG),'Ogbè','8 open, 8 closed'],
            [cwp(function(){return false}),'Èjìọ̀yẹ̀kú','Òpìrá · OrisaBase 0 · all 16 closed · Total Zero'],[cwp(function(){return true}),'Èjìogbè','Mẹ́rìndínlógún · OrisaBase 16 · all 16 open']]},
       ifa:{
         h:['Ọ̀yẹ̀kú','IfaBase 1 · all double marks','Ogbè','IfaBase 0 · all single marks'],
