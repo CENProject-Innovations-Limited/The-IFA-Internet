@@ -229,6 +229,21 @@ section{padding:64px 0;border-top:1px solid var(--border)}
 .btable td.rng--aeb{text-align:right}
 .btable td.rng--aeb span[style*=orisa] .aeb{color:var(--orisa)}
 .btable .yo{font-weight:600}
+.ochar{margin-top:34px;padding-top:26px;border-top:1px solid var(--border)}
+.ochar__h{font:700 clamp(1.1rem,2.4vw,1.35rem)/1.35 'Noto Sans',sans-serif;color:var(--gold);margin:0 0 14px}
+.ochar__row{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px}
+.ochar__row figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:3px;direction:ltr}
+.ochar__row svg{width:100%;max-width:34px;height:auto;color:var(--gold);fill:currentColor}
+.ochar__row figcaption{font:700 .7rem/1 var(--mono,monospace);color:var(--muted)}
+.ochar__ex{display:grid;gap:8px;margin-top:16px}
+.ochar__ex > div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--border);border-radius:10px}
+.ochar__ex code{font-size:1.05rem}
+.ochar__code{display:inline-flex;align-items:center;gap:6px}
+.obw{display:inline-flex;direction:ltr;unicode-bidi:isolate;align-items:center;gap:2px;vertical-align:middle}
+.obw svg.obr{height:30px;width:12px;overflow:visible}
+.obw--orisa{color:#00d9b8} .obw--ifa{color:var(--gold)}
+.obw .obin{color:var(--text);fill:currentColor;display:inline-flex}
+@media (max-width:640px){.ochar__row{grid-template-columns:repeat(6,minmax(0,1fr))}.ochar__ex > div{grid-template-columns:1fr;gap:2px}}
 .bm{margin:6px 0 22px;padding:20px;border-radius:var(--r-lg);border:1px solid rgba(233,73,138,.3);background:linear-gradient(160deg,rgba(233,73,138,.08),var(--card) 55%)}
 .bm h4{font:700 1.02rem/1.4 'Noto Sans',sans-serif;margin:0 0 4px}
 .bm__head{display:flex;justify-content:center;margin:14px 0 10px}
@@ -784,6 +799,27 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
         <p class="note" id="hexCowrieNote" hidden style="margin:0 0 10px">Each Odù is drawn as its cast: sixteen cowries, with as many mouth-up (open) as the Odù's number, filled right to left. Òpìrá (0) is all closed; Márùnlá (15) has one closed cowrie left.</p>
         <div class="note">Then Mẹ́rìndínlógún (16) = <code>10</code>: one full round of sixteen, carried to the next place.</div>
         <div class="note" style="margin-top:6px">These Odù are the <b>16 OrisaSets</b>, Duals of the <a href="https://toe.cenproject.org/ifa-set-theory-toe-set-theory/" target="_blank" rel="noopener">256 IfaSets</a>. They are <b>OrisaNumbers</b>, the Dual of <a href="https://ifainternet.org/ifa-number/">IfaNumbers</a>.</div>
+      </div>
+    </div>
+
+    <div class="ochar" id="orisachars">
+      <h3 class="ochar__h">Orisa Characters (Orisachar): OrisaHex in OrisaLang</h3>
+      <div class="grid2" style="align-items:center">
+        <div>
+          <p style="color:var(--muted)">Each of the 17 Odù Òrìṣà (0 + 16) has a small form, an <b>Orisa Meta-Character</b> or <b>Orisachar</b>, for technical writing and programming in Ifa-Orisa Communications: an open cowrie becomes a dot, a closed cowrie an empty place. Orisachars are the meta-arguments (Orisa Arguments) of the <b>Dual IfaBracket</b> (OrisaBracket), as the 16 Ifa Meta-Characters (Ifachar) are the arguments of the <b>IfaBracket</b>.</p>
+          <p style="color:var(--muted)">One use: in OrisaHex the ordinary prefix <code>0x</code> is replaced by the OrisaBracket enclosing the Orisachar for 16 (Mẹ́rìndínlógún), and in IfaBin <code>0b</code> is replaced by the IfaBracket enclosing the Ifachar for 2 (Ìwòrì). The same Ifa-Orisa Bracket Notation works for every Ifa and Orisa Base.</p>
+          <p style="margin:0"><a class="btn btn--sm" href="https://ifainternet.org/ifa-language/#orisa-characters">Explore the Orisa Characters on IfaLang →</a></p>
+        </div>
+        <div class="card">
+          <div class="ochar__row" id="ocharRow" dir="rtl" aria-label="The 17 Orisa Characters"></div>
+          <div class="ochar__ex">
+            <div><span class="note">Hexadecimal</span><code>0x7EA</code></div>
+            <div><span class="note">OrisaHex · OrisaLang</span><span class="ochar__code"><span id="ocharPrefix"></span><code>7EA</code></span></div>
+            <div><span class="note">Binary</span><code>0b11111101010</code></div>
+            <div><span class="note">IfaBin · IfaLang</span><span class="ochar__code"><span id="ocharIfaPrefix"></span><code>11111101010</code></span></div>
+          </div>
+          <p class="note" style="margin:8px 0 0">2026 written in OrisaHex and IfaBin.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -1615,6 +1651,20 @@ el('azHeat').onclick=function(){clearInterval(azTimer);var r=new Uint8Array(16);
 // ── Start ────────────────────────────────────────────────
 [0,3,5,6,9,12,14].forEach(function(i){shells[i]=true});
 drawShells(false); renderConv(); renderArith(); buildGrid(); drawD8(); drawD16(); drawBinom(); renderYS(); renderBX(); drawAZ(12);
+})();
+</script>
+<script>
+(function(){
+  var SQUA='M 96,8 L 52,8 C 0,108 0,244 52,344 L 96,344', KET='M 6,8 L 50,8 C 102,108 102,244 50,344 L 6,344';
+  function br(p){return '<svg class="obr" viewBox="'+(p===SQUA?'-14 0 124 352':'-6 0 120 352')+'" aria-hidden="true"><path d="'+p+'" fill="none" stroke="currentColor" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
+  function oc(n,h){var c='';for(var i=0;i<16;i++){var r=Math.floor(i/4),col=3-(i%4),cx=9+col*15.3,cy=9+r*15.3;c+=i<n?'<circle cx="'+cx+'" cy="'+cy+'" r="6.2"/>':'<circle cx="'+cx+'" cy="'+cy+'" r="5" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".32"/>'}return '<svg viewBox="0 0 64 64"'+(h?' width="'+h+'" height="'+h+'"':'')+' role="img" aria-label="'+n+' of 16 cowries open">'+c+'</svg>'}
+  function ic(m,h){var R=[16,46,76,106],c='';m.forEach(function(x,r){c+=x===1?'<circle cx="30" cy="'+R[r]+'" r="7.6"/>':'<circle cx="17" cy="'+R[r]+'" r="7.6"/><circle cx="43" cy="'+R[r]+'" r="7.6"/>'});return '<svg viewBox="0 0 60 122" height="'+h+'" width="'+(h*60/122)+'" aria-hidden="true">'+c+'</svg>'}
+  var row=document.getElementById('ocharRow');
+  if(row){var h='';for(var n=0;n<=16;n++)h+='<figure>'+oc(n)+'<figcaption>'+n+'</figcaption></figure>';row.innerHTML=h}
+  var p=document.getElementById('ocharPrefix');
+  if(p)p.innerHTML='<span class="obw obw--orisa">'+br(KET)+'<span class="obin">'+oc(16,20)+'</span>'+br(SQUA)+'</span>';
+  var q=document.getElementById('ocharIfaPrefix');
+  if(q)q.innerHTML='<span class="obw obw--ifa">'+br(SQUA)+'<span class="obin">'+ic([2,1,1,2],24)+'</span>'+br(KET)+'</span>';
 })();
 </script>
 </body>

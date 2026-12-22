@@ -441,6 +441,10 @@ function Header({ section, onSection, laws, activeId, onSelect, ifaplUrl }) {
             onClick={() => onSection('chars')}
           >16 Characters <span className="new-badge">New</span></button>
           <button
+            className={'header__sec-btn header__sec-btn--chars' + (section === 'ochars' ? ' header__sec-btn--active' : '')}
+            onClick={() => onSection('ochars')}
+          >Orisa Characters <span className="new-badge">New</span></button>
+          <button
             className={'header__sec-btn' + (section === 'orisa' ? ' header__sec-btn--active' : '')}
             onClick={() => onSection('orisa')}
           >OrisaLang <span className="dev-badge">Under Development</span></button>
@@ -2428,7 +2432,7 @@ function IlefeLangsSection() {
 // APP ROOT
 // ════════════════════════════════════════════════════════════
 function App() {
-  const HASH_SECTIONS = { characters: 'chars', orisalang: 'orisa', 'periodic-table': 'pt', ilefelangs: 'ilelang' };
+  const HASH_SECTIONS = { characters: 'chars', 'orisa-characters': 'ochars', orisalang: 'orisa', 'periodic-table': 'pt', ilefelangs: 'ilelang' };
   const sectionFromHash = () => HASH_SECTIONS[(window.location.hash || '').replace('#', '')] || 'ifalang';
   const [section,  setSection]  = useState(sectionFromHash);
   useEffect(() => {
@@ -2528,10 +2532,11 @@ function App() {
       )}
 
       {section === 'chars' && (window.IfaCharactersLab ? <window.IfaCharactersLab /> : null)}
+      {section === 'ochars' && (window.OrisaCharactersLab ? <window.OrisaCharactersLab /> : null)}
 
       {section === 'ilelang' && <IlefeLangsSection />}
 
-      {(section === 'ifalang' || section === 'orisa' || section === 'ilelang' || section === 'chars') && <AppFooter />}
+      {(section === 'ifalang' || section === 'orisa' || section === 'ilelang' || section === 'chars' || section === 'ochars') && <AppFooter />}
 
       {section === 'pt' && (
         !oduData
