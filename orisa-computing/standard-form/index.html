@@ -242,7 +242,7 @@ section{padding:64px 0;border-top:1px solid var(--border)}
       <div class="ex" id="exBtns"></div>
       <div class="out" id="out" aria-live="polite"></div>
     </div>
-    <div class="review"><b>For review.</b> The reading of the decimal point as <span class="yo">ààmì</span>, of negative powers as <span class="yo">ìdá</span> (a part of), the joined forms such as <span class="yo">ẹ̀wátalémẹ́rin</span>, and the compound names for 10⁷ and 10⁸ (<span class="yo">ẹ̀wá ẹgbẹ̀lẹ́gbẹ̀</span>, <span class="yo">ẹ̀wáwàá ẹgbẹ̀lẹ́gbẹ̀</span>) are proposals built from the pattern above.</div>
+    <div class="review"><b>For review.</b> The reading of negative powers as <span class="yo">ìdá</span> (a part of), the joined forms such as <span class="yo">ẹ̀wátalémẹ́rin</span>, and the compound names for 10⁷ and 10⁸ (<span class="yo">ẹ̀wá ẹgbẹ̀lẹ́gbẹ̀</span>, <span class="yo">ẹ̀wáwàá ẹgbẹ̀lẹ́gbẹ̀</span>) are proposals built from the pattern above.</div>
   </div>
 </section>
 
@@ -357,7 +357,7 @@ function run(){
   if(!r){o.innerHTML='<div class="orow"><span>Result</span><span class="v err">Enter a number, such as 2026, 0.0035 or 6.02e23.</span></div>';return}
   if(r.zero){o.innerHTML='<div class="orow"><span>Standard form</span><span class="v m">0</span></div><div class="orow"><span>Yorùbá</span><span class="v"><span class="yo">òdo</span> · zero has no standard form</span></div>';return}
   var a=r.digits[0]+(r.digits.length>1?'.'+r.digits.slice(1):''), n=r.n, sg=r.neg?'−':'';
-  var aWords=r.digits.split('').map(function(c,i){return (i===1?'ààmì ':'')+DIG[+c]}).join(' ');
+  var aWords=r.digits.split('').map(function(c,i){return (i===1?'tondó ':'')+DIG[+c]}).join(' ');
   var p=P(n), rows=[];
   rows.push(['Standard form','<span class="v m">'+sg+a+' × 10'+sup(n)+'</span>']);
   rows.push(['Aebajiogbe (right to left)','<span class="v"><span class="aebx">'+(r.neg?'<span class="op">−</span>':'')+aeb(a)+'<span class="op">×</span>'+aeb('10')+'<span class="sup">'+(n<0?'<span class="op">−</span>':'')+aeb(String(Math.abs(n)))+'</span></span></span>']);
