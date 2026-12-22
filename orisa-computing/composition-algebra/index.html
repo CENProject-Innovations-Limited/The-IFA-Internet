@@ -173,6 +173,15 @@ input[type=range]{width:100%;accent-color:var(--orisa)}
 .fc .row span:first-child{color:var(--dim)}
 .fc .row span:last-child{text-align:right}
 .fc .marks{display:flex;justify-content:center;gap:14px;margin:12px 0 6px}
+.fc .cw4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;direction:rtl;width:62%;margin:12px auto 6px}
+.fc .cw4 svg{display:block;width:100%;height:auto}
+.fc .cwlbl{text-align:center;font:600 .78rem/1.2 'Noto Sans',sans-serif;color:var(--muted);margin-top:12px}
+.four .v-ifa{display:none}
+.four.show-ifa .v-ifa{display:block}
+.four.show-ifa .v-ifa.marks{display:flex}
+.four.show-ifa .v-cw{display:none}
+.view-sw{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:22px}
+.view-sw span{font-size:.85rem;color:var(--muted);margin-right:4px}
 .fc .marks .mk{font-size:1.15rem;height:1.15rem}
 
 /* pairing table */
@@ -346,7 +355,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
     <h2 class="h2">The Orisa Composition Algebras</h2>
     <p class="sub">A distinguished class of four: Èjìlá Ṣẹ̀bọ̀ra, Ẹ̀tàlá (Ẹ̀tàlá Ṣẹ̀bọ̀ra), Ẹ̀rìnlá (Ẹ̀rìnlá Ṣẹ̀bọ̀ra), Márùnlá (Márùnlá Ṣẹ̀bọ̀ra)</p>
     <p class="lead">In <span class="yo">Ẹẹ́rìndínlógún</span>, each Odù Òrìṣà is a count of open cowries. Two Odù Òrìṣà compose when the open shells of the second fall on shells the first left closed: the counts add. There are many Orisa Composition Algebras, but four are distinguished. Each is <b>Ogbè (8)</b> composed with one of <b>Ìròsùn (4), Ọ̀ṣẹ́ (5), Ọ̀bàrà (6), Òdí (7)</b>, and each represents an Amúlù Odù Ifá: Ogbè Ìrosùn, Ogbè Ọ̀ṣẹ́, Ogbè Ọ̀bàrà and Ogbè Òdí.</p>
-    <div class="four" id="four"></div>
+    <div class="view-sw" id="fourSw" role="group" aria-label="Show the four as"><span>Show as:</span><button class="btn btn--sm" data-v="cw" aria-pressed="true">Ẹẹ́rìndínlógún cowries</button><button class="btn btn--sm" data-v="ifa" aria-pressed="false">Ifá marks (| and ||)</button></div>
+    <div class="four" id="four" style="margin-top:14px"></div>
 
     <div class="oc">
       <div class="card">
@@ -526,7 +536,8 @@ el('cA').addEventListener('change',comp); el('cB').addEventListener('change',com
 el('four').innerHTML=FOUR.map(function(f){
   return '<div class="fc"><div class="n">'+f.n+'<span class="aeb" title="OrisaHex '+f.hexN+'">'+AEB[f.hex]+'</span></div>'+
     '<h3>'+ODU[f.n]+(f.alt?' <span style="font-size:.8em;font-weight:700">('+f.alt+')</span>':'')+'</h3><div class="ifa-n">Ogbè '+OJU[f.ifaL][0]+' <span class="note">('+f.short+')</span></div>'+
-    '<div class="marks">'+legHTML(OJU[f.ifaL][1],'Left')+legHTML(OJU[0][1],'Right')+'</div>'+
+    '<div class="cwlbl v-cw">'+f.n+' of 16 cowries open</div><div class="cw4 v-cw" aria-label="'+f.n+' of 16 cowries open">'+Array.from({length:16},function(_,i){return cowrieSVG(i<f.n)}).join('')+'</div>'+
+    '<div class="cwlbl v-ifa">Ifá marks · Ogbè '+OJU[f.ifaL][0]+'</div><div class="marks v-ifa">'+legHTML(OJU[f.ifaL][1],'Left')+legHTML(OJU[0][1],'Right')+'</div>'+
     '<div class="row"><span>Composition</span><span>Ogbè (8) ∘ '+ODU[f.b]+' ('+f.b+')</span></div>'+
     '<div class="row"><span>Hurwitz partner</span><span>'+f.hw+' · '+f.dim+'D</span></div></div>';
 }).join('');
@@ -535,6 +546,12 @@ el('pairBody').innerHTML=FOUR.map(function(f){
     '<td style="white-space:nowrap">'+f.hexN+' <span class="aeb" style="color:var(--gold)">'+AEB[f.hex]+'</span></td><td class="mono">'+f.n.toString(2)+'</td>'+
     '<td class="big">'+f.hw+' <span style="font:500 .85rem \'Noto Sans\';color:var(--muted)">'+f.hwN+'</span></td><td>'+f.dim+' = 2<sup>'+(f.b-4)+'</sup></td></tr>';
 }).join('');
+
+el('fourSw').addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b)return;
+  el('four').classList.toggle('show-ifa',b.dataset.v==='ifa');
+  [].forEach.call(el('fourSw').querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+});
 
 // ── Orisa composer ──
 var sA=el('sA'), sB=el('sB');
