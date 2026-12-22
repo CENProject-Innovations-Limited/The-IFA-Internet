@@ -241,6 +241,22 @@ section{padding:64px 0;border-top:1px solid var(--border)}
 .bmc span{font-size:.8rem;font-weight:600;color:var(--gold);text-align:center;line-height:1.2}
 .bm__head .bmc{width:calc((min(760px,100%) - 30px)/4)}
 .bm__head .bmc b{color:var(--orisa)}
+.obm{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:10px;direction:rtl;max-width:620px;margin:14px auto 0;align-items:stretch}
+.obm > *{direction:ltr}
+.obm__h{text-align:center;font:800 .95rem/1.25 var(--head);padding:6px 4px}
+.obm__h small{display:block;font:600 .72rem/1.3 'Noto Sans',sans-serif;color:var(--muted)}
+.obm__h.oy{color:var(--orisa)} .obm__h.og{color:var(--gold)}
+.obm__r{display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font:700 .78rem/1 'Noto Sans',sans-serif;color:var(--muted);padding:4px}
+.obc{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;border-radius:14px;border:1px solid var(--border);background:var(--card2);text-align:center}
+.obc.oy{border-color:rgba(233,73,138,.45)} .obc.og{border-color:rgba(245,197,24,.45)}
+.obc .cw16{width:min(84px,70%);margin:0 auto}
+.obc b{font:800 1.05rem/1.2 var(--head);color:var(--gold)}
+.obc span{font-size:.78rem;color:var(--muted);line-height:1.3}
+.obc .legs{display:flex;gap:16px;justify-content:center;font:800 1.4rem/1.05 var(--mono);color:var(--gold)}
+.obc .legs div{display:flex;flex-direction:column;align-items:center}
+.obc .legs span{display:block;color:var(--gold);font-size:1.15rem;line-height:1;height:1.05rem;overflow:hidden;letter-spacing:.12em}
+.obc .legs div{gap:7px}
+.obm__dual{grid-column:2 / span 2;text-align:center;font:700 .78rem/1.2 var(--mono);letter-spacing:.08em;color:var(--muted)}
 @media (max-width:640px){.bm{padding:14px}.bm__grid{gap:6px}.bmc{padding:8px 3px}.bmc span{font-size:.68rem}.bm__head .bmc{width:calc((100% - 18px)/4)}}
 .bx{margin-top:0}
 .bx__digits{display:flex;flex-wrap:wrap;gap:6px;direction:rtl}
@@ -810,6 +826,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
       <p class="note" style="margin:0">Òpìrá (0), Nothing, stands at the head. Below it, OrisaBases 1 to 16 form the 4 × 4 Orisa Matrix, read right to left. Tap an Odù to explore that base.</p>
       <div class="bm__head" id="bmHead"></div>
       <div class="bm__grid" id="bmGrid"></div>
+      <h4 style="margin-top:26px">The OrisaBasis Matrix</h4>
+      <p class="note" style="margin:0">Ọ̀yẹ̀kú is the Dual of Ogbè. In the Orisa Matrix, Òpìrá (all cowries closed) is Èjìọ̀yẹ̀kú, and Mẹ́rìndínlógún (all cowries open) is Èjìogbè, its Dual. Read right to left, starting from the OrisaBasis, Ọ̀yẹ̀kú.</p>
+      <div class="obm" id="obm"></div>
     </div>
     <div class="tbl-scroll tbl-scroll--rtl">
       <table class="btable" id="baseTable">
@@ -1469,9 +1488,22 @@ function rangeCell(b,form){
   }
   tb.innerHTML=h;
   function bmCell(b){var c='';for(var i=0;i<16;i++)c+=cowrieSVG(i<b);
-    return '<button type="button" class="bmc" data-b="'+b+'" aria-label="OrisaBase '+b+', '+ODU[b].yo+'"><div class="cw16">'+c+'</div><b>'+b+'</b><span>'+ODU[b].yo+'</span></button>'}
+    return '<button type="button" class="bmc" data-b="'+b+'" aria-label="OrisaBase '+b+', '+ODU[b].yo+'"><div class="cw16">'+c+'</div><b>'+b+'</b><span>'+ODU[b].yo+(b===0?'<br><small style="color:var(--muted);font-weight:600">Èjìọ̀yẹ̀kú</small>':b===16?'<br><small style="color:var(--muted);font-weight:600">Èjìogbè</small>':'')+'</span></button>'}
   el('bmHead').innerHTML=bmCell(0);
   var gm='';for(var k=1;k<=16;k++)gm+=bmCell(k);el('bmGrid').innerHTML=gm;
+  (function(){
+    function cw(n){var c='';for(var i=0;i<16;i++)c+=cowrieSVG(i<n);return '<div class="cw16">'+c+'</div>'}
+    function legs(m){var l='';for(var i=0;i<4;i++)l+='<span>'+m+'</span>';return '<div class="legs"><div>'+l+'</div><div>'+l+'</div></div>'}
+    el('obm').innerHTML=
+      '<div></div><div class="obm__h oy">Ọ̀yẹ̀kú<small>OrisaBasis · Anergy · IfaCircle (0)</small></div><div class="obm__h og">Ogbè<small>IfaBasis · Energy · IfaLine (1)</small></div>'+
+      '<div class="obm__r">Ẹẹ́rìndínlógún</div>'+
+      '<div class="obc oy">'+cw(0)+'<b>Òpìrá</b><span>OrisaBase 0 · all 16 cowries closed · Total Zero</span></div>'+
+      '<div class="obc og">'+cw(16)+'<b>Mẹ́rìndínlógún</b><span>OrisaBase 16 · all 16 cowries open</span></div>'+
+      '<div class="obm__r">Odù Ifá</div>'+
+      '<div class="obc oy">'+legs('||')+'<b>Èjìọ̀yẹ̀kú</b><span>Ọ̀yẹ̀kú Méjì · all double marks</span></div>'+
+      '<div class="obc og">'+legs('|')+'<b>Èjìogbè</b><span>Ogbè Méjì · all single marks · Total One</span></div>'+
+      '<div></div><div class="obm__dual">Ọ̀yẹ̀kú ⟷ Ogbè · DUAL</div>';
+  })();
   el('baseMatrix').addEventListener('click',function(e){var c=e.target.closest('.bmc');if(c)pick(c)});
   el('bxBase').innerHTML=ODU.map(function(o,b){return '<option value="'+b+'"'+(b===16?' selected':'')+'>'+b+' · '+o.yo+' ('+BASE_NAME[b]+')</option>'}).join('');
   function pick(tr){el('bxBase').value=tr.dataset.b;renderBX();el('baseExplorer').scrollIntoView({behavior:'smooth',block:'center'})}
