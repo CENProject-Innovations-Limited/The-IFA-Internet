@@ -229,6 +229,19 @@ section{padding:64px 0;border-top:1px solid var(--border)}
 .btable td.rng--aeb{text-align:right}
 .btable td.rng--aeb span[style*=orisa] .aeb{color:var(--orisa)}
 .btable .yo{font-weight:600}
+.bm{margin:6px 0 22px;padding:20px;border-radius:var(--r-lg);border:1px solid rgba(233,73,138,.3);background:linear-gradient(160deg,rgba(233,73,138,.08),var(--card) 55%)}
+.bm h4{font:800 1.05rem/1.3 var(--head);margin:0 0 4px}
+.bm__head{display:flex;justify-content:center;margin:14px 0 10px}
+.bm__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;direction:rtl;max-width:760px;margin:0 auto}
+.bmc{direction:ltr;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border-radius:14px;border:1px solid var(--border);background:var(--card2);cursor:pointer;color:var(--text);font:inherit;transition:.15s}
+.bmc:hover{border-color:var(--orisa)}
+.bmc.on{border-color:var(--orisa);background:var(--orisa-dim)}
+.bmc .cw16{width:min(72px,80%);margin:0 auto}
+.bmc b{font:800 1.1rem/1 var(--head);color:var(--orisa)}
+.bmc span{font-size:.8rem;font-weight:600;color:var(--gold);text-align:center;line-height:1.2}
+.bm__head .bmc{width:calc((min(760px,100%) - 30px)/4)}
+.bm__head .bmc b{color:var(--orisa)}
+@media (max-width:640px){.bm{padding:14px}.bm__grid{gap:6px}.bmc{padding:8px 3px}.bmc span{font-size:.68rem}.bm__head .bmc{width:calc((100% - 18px)/4)}}
 .bx{margin-top:18px}
 .bx__digits{display:flex;flex-wrap:wrap;gap:6px;direction:rtl}
 .bx__digits>div{direction:ltr;min-width:58px;text-align:center;border:1px solid var(--border-md);border-radius:10px;padding:6px 6px 5px;background:var(--bg-alt)}
@@ -792,6 +805,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
 
     <h3 style="font-size:1.15rem;margin-top:30px">The Ifa-Orisa Number Base table</h3>
     <p class="note" style="margin:0 0 10px">The table reads right to left, starting with African Mathematics on the right. Each OrisaBase is drawn as its cast (open cowries = the base). Tap a row to explore that base below. Digit ranges are shown in Hindu-Arabic, Aebajiogbe (read right to left) and Yorùbá forms.</p>
+    <div class="bm" id="baseMatrix">
+      <h4>The 17 Odù Ẹẹ́rìndínlógún as a 4 × 4 Orisa Matrix</h4>
+      <p class="note" style="margin:0">Òpìrá (0), Nothing, stands at the head. Below it, OrisaBases 1 to 16 form the 4 × 4 Orisa Matrix, read right to left. Tap an Odù to explore that base.</p>
+      <div class="bm__head" id="bmHead"></div>
+      <div class="bm__grid" id="bmGrid"></div>
+    </div>
     <div class="tbl-scroll tbl-scroll--rtl">
       <table class="btable" id="baseTable">
         <thead>
@@ -1447,6 +1466,11 @@ function rangeCell(b,form){
       '<td class="rng">'+rangeCell(b,'h')+'</td><td class="rng rng--aeb">'+rangeCell(b,'a')+'</td><td>'+rangeCell(b,'yo')+'</td></tr>';
   }
   tb.innerHTML=h;
+  function bmCell(b){var c='';for(var i=0;i<16;i++)c+=cowrieSVG(i<b);
+    return '<button type="button" class="bmc" data-b="'+b+'" aria-label="OrisaBase '+b+', '+ODU[b].yo+'"><div class="cw16">'+c+'</div><b>'+b+'</b><span>'+ODU[b].yo+'</span></button>'}
+  el('bmHead').innerHTML=bmCell(0);
+  var gm='';for(var k=1;k<=16;k++)gm+=bmCell(k);el('bmGrid').innerHTML=gm;
+  el('baseMatrix').addEventListener('click',function(e){var c=e.target.closest('.bmc');if(c)pick(c)});
   el('bxBase').innerHTML=ODU.map(function(o,b){return '<option value="'+b+'"'+(b===16?' selected':'')+'>'+b+' · '+o.yo+' ('+BASE_NAME[b]+')</option>'}).join('');
   function pick(tr){el('bxBase').value=tr.dataset.b;renderBX();el('baseExplorer').scrollIntoView({behavior:'smooth',block:'center'})}
   tb.addEventListener('click',function(e){var tr=e.target.closest('tr');if(tr)pick(tr)});
@@ -1456,6 +1480,7 @@ function toBase(v,b){if(v===0n)return [0];var out=[],B=BigInt(b);while(v>0n){out
 function renderBX(){
   var b=+el('bxBase').value, raw=el('bxNum').value.replace(/[\s,_]/g,''), out='';
   [].forEach.call(el('baseTable').tBodies[0].rows,function(r){r.classList.toggle('on',+r.dataset.b===b)});
+  [].forEach.call(document.querySelectorAll('#baseMatrix .bmc'),function(c){c.classList.toggle('on',+c.dataset.b===b)});
   el('bxHead').innerHTML='OrisaBase '+b+' · <span class="yo">ìpìlòǹkà '+YO_NUM[b]+'</span> · <span class="yo">'+ODU[b].yo+'</span> · IfaBase <span class="yo">'+IFA16[b]+'</span> · '+BASE_NAME[b];
   var ds=baseDigits(b);
   el('bxDigits').innerHTML=b===0?'<div style="min-width:200px"><b>∅</b><small>No digits: the base of Nothing (Òpìrá, Oyeku)</small></div>':
