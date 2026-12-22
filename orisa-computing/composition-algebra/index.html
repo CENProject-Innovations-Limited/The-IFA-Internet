@@ -133,7 +133,7 @@ section{padding:64px 0;border-top:1px solid var(--border)}
 .odu{display:flex;gap:18px;justify-content:center;margin:10px 0 14px}
 .leg{display:flex;flex-direction:column;align-items:center;gap:6px}
 .leg small{font:700 .66rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
-.mk{font:800 1.5rem/1 var(--mono);color:var(--gold);letter-spacing:.18em;height:1.5rem}
+.mk{font:800 1.6rem/1 var(--mono);color:var(--gold);letter-spacing:.12em;height:1.6rem}
 .oduname{font:800 1.5rem/1.15 var(--head);text-align:center}
 .kind{display:block;text-align:center;font:700 .75rem/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-top:6px}
 .compose{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px 14px;align-items:center;justify-content:center;margin-top:8px}
@@ -436,7 +436,7 @@ var FOUR=[
   {n:13,alt:'Ẹ̀tàlá Ṣẹ̀bọ̀ra',b:5,ifaL:14,short:'Ogbèṣẹ́',hex:'D',hexN:'Ji',hw:'ℂ',hwN:'Complex numbers',dim:2},
   {n:14,alt:'Ẹ̀rìnlá Ṣẹ̀bọ̀ra',b:6,ifaL:6,short:'Ogbèbàrà',hex:'E',hexN:'O',hw:'ℍ',hwN:'Quaternions',dim:4},
   {n:15,alt:'Márùnlá Ṣẹ̀bọ̀ra',b:7,ifaL:3,short:'Ogbèdí',hex:'F',hexN:'Gb',hw:'𝕆',hwN:'Octonions',dim:8}];
-function mk(m){return m===1?'I':'II'}
+function mk(m){return m===1?'|':'||'}
 function legHTML(marks,label){return '<div class="leg"><small>'+label+'</small>'+marks.map(function(m){return '<div class="mk">'+mk(m)+'</div>'}).join('')+'</div>'}
 function ifaName(r,l){return r===l?OJU[r][0]+' Méjì':OJU[r][0]+' '+OJU[l][0]}
 function cowrieSVG(open){
