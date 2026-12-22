@@ -344,7 +344,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
   <div class="wrap">
     <div class="tag">Òòṣà Dídá · Orisa Algebra</div>
     <h2 class="h2">The Orisa Composition Algebras</h2>
-    <p class="sub">A distinguished class of four: Èjìlá Ṣẹ̀bọ̀ra, Ẹ̀tàlá, Ẹ̀rìnlá, Márùnlá</p>
+    <p class="sub">A distinguished class of four: Èjìlá Ṣẹ̀bọ̀ra, Ẹ̀tàlá (Ẹ̀tàlá Ṣẹ̀bọ̀ra), Ẹ̀rìnlá (Ẹ̀rìnlá Ṣẹ̀bọ̀ra), Márùnlá (Márùnlá Ṣẹ̀bọ̀ra)</p>
     <p class="lead">In <span class="yo">Ẹẹ́rìndínlógún</span>, each Odù Òrìṣà is a count of open cowries. Two Odù Òrìṣà compose when the open shells of the second fall on shells the first left closed: the counts add. There are many Orisa Composition Algebras, but four are distinguished. Each is <b>Ogbè (8)</b> composed with one of <b>Ìròsùn (4), Ọ̀ṣẹ́ (5), Ọ̀bàrà (6), Òdí (7)</b>, and each represents an Amúlù Odù Ifá: Ogbè Ìrosùn, Ogbè Ọ̀ṣẹ́, Ogbè Ọ̀bàrà and Ogbè Òdí.</p>
     <div class="four" id="four"></div>
 
@@ -433,9 +433,9 @@ var OJU=[['Ogbè',[1,1,1,1]],['Ọ̀yẹ̀kú',[2,2,2,2]],['Ìwòrì',[2,1,1,2]]
 var AEB={'C':'\u0644\u0627','D':'\u062A','E':'\u062E','F':'\u0621'};
 var FOUR=[
   {n:12,b:4,ifaL:4,short:'Ogbèrosùn',hex:'C',hexN:'Ba',hw:'ℝ',hwN:'Real numbers',dim:1},
-  {n:13,b:5,ifaL:14,short:'Ogbèṣẹ́',hex:'D',hexN:'Ji',hw:'ℂ',hwN:'Complex numbers',dim:2},
-  {n:14,b:6,ifaL:6,short:'Ogbèbàrà',hex:'E',hexN:'O',hw:'ℍ',hwN:'Quaternions',dim:4},
-  {n:15,b:7,ifaL:3,short:'Ogbèdí',hex:'F',hexN:'Gb',hw:'𝕆',hwN:'Octonions',dim:8}];
+  {n:13,alt:'Ẹ̀tàlá Ṣẹ̀bọ̀ra',b:5,ifaL:14,short:'Ogbèṣẹ́',hex:'D',hexN:'Ji',hw:'ℂ',hwN:'Complex numbers',dim:2},
+  {n:14,alt:'Ẹ̀rìnlá Ṣẹ̀bọ̀ra',b:6,ifaL:6,short:'Ogbèbàrà',hex:'E',hexN:'O',hw:'ℍ',hwN:'Quaternions',dim:4},
+  {n:15,alt:'Márùnlá Ṣẹ̀bọ̀ra',b:7,ifaL:3,short:'Ogbèdí',hex:'F',hexN:'Gb',hw:'𝕆',hwN:'Octonions',dim:8}];
 function mk(m){return m===1?'I':'II'}
 function legHTML(marks,label){return '<div class="leg"><small>'+label+'</small>'+marks.map(function(m){return '<div class="mk">'+mk(m)+'</div>'}).join('')+'</div>'}
 function ifaName(r,l){return r===l?OJU[r][0]+' Méjì':OJU[r][0]+' '+OJU[l][0]}
@@ -525,13 +525,13 @@ el('cA').addEventListener('change',comp); el('cB').addEventListener('change',com
 // ── the four cards + pairing table ──
 el('four').innerHTML=FOUR.map(function(f){
   return '<div class="fc"><div class="n">'+f.n+'<span class="aeb" title="OrisaHex '+f.hexN+'">'+AEB[f.hex]+'</span></div>'+
-    '<h3>'+ODU[f.n]+'</h3><div class="ifa-n">Ogbè '+OJU[f.ifaL][0]+' <span class="note">('+f.short+')</span></div>'+
+    '<h3>'+ODU[f.n]+(f.alt?' <span style="font-size:.8em;font-weight:700">('+f.alt+')</span>':'')+'</h3><div class="ifa-n">Ogbè '+OJU[f.ifaL][0]+' <span class="note">('+f.short+')</span></div>'+
     '<div class="marks">'+legHTML(OJU[f.ifaL][1],'Left')+legHTML(OJU[0][1],'Right')+'</div>'+
     '<div class="row"><span>Composition</span><span>Ogbè (8) ∘ '+ODU[f.b]+' ('+f.b+')</span></div>'+
     '<div class="row"><span>Hurwitz partner</span><span>'+f.hw+' · '+f.dim+'D</span></div></div>';
 }).join('');
 el('pairBody').innerHTML=FOUR.map(function(f){
-  return '<tr><td><b class="yo">'+ODU[f.n]+'</b> ('+f.n+')</td><td>Ogbè (8) ∘ '+ODU[f.b]+' ('+f.b+')</td><td>Ogbè '+OJU[f.ifaL][0]+' ('+f.short+')</td>'+
+  return '<tr><td><b class="yo">'+ODU[f.n]+'</b>'+(f.alt?' <span class="yo">('+f.alt+')</span>':'')+' ('+f.n+')</td><td>Ogbè (8) ∘ '+ODU[f.b]+' ('+f.b+')</td><td>Ogbè '+OJU[f.ifaL][0]+' ('+f.short+')</td>'+
     '<td><span class="aeb" style="color:var(--gold)">'+AEB[f.hex]+'</span> '+f.hexN+'</td><td class="mono">'+f.n.toString(2)+'</td>'+
     '<td class="big">'+f.hw+' <span style="font:500 .85rem \'Noto Sans\';color:var(--muted)">'+f.hwN+'</span></td><td>'+f.dim+' = 2<sup>'+(f.b-4)+'</sup></td></tr>';
 }).join('');
