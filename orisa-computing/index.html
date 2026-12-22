@@ -1512,16 +1512,17 @@ function rangeCell(b,form){
         c:[[legs('||',1),'Ọ̀yẹ̀kú','One leg · four double marks'],[legs('|',1),'Ogbè','One leg · four single marks'],
            [legs('||',2),'Ọ̀yẹ̀kú Méjì','Èjìọ̀yẹ̀kú · both legs Ọ̀yẹ̀kú'],[legs('|',2),'Èjìogbè','Ogbè Méjì · both legs Ogbè']]}
     };
-    function draw(v){var d=cells[v],c=d.c;
+    function draw(v){var d=cells[v],c=d.c,ifa=v==='ifa';
+      // read right to left: Orisa view starts from Ọ̀yẹ̀kú (OrisaBasis); Ifá view starts from Ogbè (IfaBasis)
+      var H=ifa?[[d.h[2],d.h[3],'og'],[d.h[0],d.h[1],'oy']]:[[d.h[0],d.h[1],'oy'],[d.h[2],d.h[3],'og']];
+      var R1=ifa?[[c[1],'og'],[c[0],'oy']]:[[c[0],'oy'],[c[1],'og']];
+      var R2=ifa?[[c[3],'og'],[c[2],'oy']]:[[c[2],'oy'],[c[3],'og']];
+      function cell(x){return '<div class="obc '+x[1]+'">'+x[0][0]+'<b>'+x[0][1]+'</b><span>'+x[0][2]+'</span></div>'}
       el('obm').innerHTML=
-        '<div></div><div class="obm__h oy">'+d.h[0]+'<small>'+d.h[1]+'</small></div><div class="obm__h og">'+d.h[2]+'<small>'+d.h[3]+'</small></div>'+
-        '<div class="obm__r">'+d.r[0]+'</div>'+
-        '<div class="obc oy">'+c[0][0]+'<b>'+c[0][1]+'</b><span>'+c[0][2]+'</span></div>'+
-        '<div class="obc og">'+c[1][0]+'<b>'+c[1][1]+'</b><span>'+c[1][2]+'</span></div>'+
-        '<div class="obm__r">'+d.r[1]+'</div>'+
-        '<div class="obc oy">'+c[2][0]+'<b>'+c[2][1]+'</b><span>'+c[2][2]+'</span></div>'+
-        '<div class="obc og">'+c[3][0]+'<b>'+c[3][1]+'</b><span>'+c[3][2]+'</span></div>'+
-        '<div></div><div class="obm__dual">Ọ̀yẹ̀kú ⟷ Ogbè · DUAL</div>';
+        '<div></div><div class="obm__h '+H[0][2]+'">'+H[0][0]+'<small>'+H[0][1]+'</small></div><div class="obm__h '+H[1][2]+'">'+H[1][0]+'<small>'+H[1][1]+'</small></div>'+
+        '<div class="obm__r">'+d.r[0]+'</div>'+cell(R1[0])+cell(R1[1])+
+        '<div class="obm__r">'+d.r[1]+'</div>'+cell(R2[0])+cell(R2[1])+
+        '<div></div><div class="obm__dual">'+(ifa?'Ogbè ⟷ Ọ̀yẹ̀kú':'Ọ̀yẹ̀kú ⟷ Ogbè')+' · DUAL</div>';
     }
     draw('cw');
     el('obmSw').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;draw(b.dataset.v);
