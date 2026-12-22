@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ifa-Orisa Composition Algebra: Ifá Dídá and Òòṣà Dídá | The IFA Internet</title>
+<meta name="description" content="Composition algebra in modern and ancient systems: Hurwitz's four (ℝ, ℂ, ℍ, 𝕆), Brahmagupta's bhāvanā, sikidy, and the African origin of algebra in Ifá Dídá (Ifa Algebra) and Òòṣà Dídá (Orisa Algebra): the 240 Amúlù Odù and the four distinguished Orisa Composition Algebras." />
+<meta name="keywords" content="composition algebra, Ifa Algebra, Ifá Dídá, Òòṣà Dídá, Orisa Algebra, Amúlù Odù, 240 Amulu Odu, Èjìlá Ṣẹ̀bọ̀ra, Ẹ̀tàlá, Ẹ̀rìnlá, Márùnlá, Ogbè Ìrosùn, Ogbè Ọ̀ṣẹ́, Ogbè Ọ̀bàrà, Ogbè Òdí, Hurwitz theorem, octonions, quaternions, Cayley-Dickson, Brahmagupta bhavana, sikidy, African mathematics, Isese Mathematics, IfaGebra, Orisa Computing" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://ifainternet.org/orisa-computing/composition-algebra/" />
+<meta name="theme-color" content="#06080e" />
+<link rel="icon" type="image/png" href="../../src/assets/itoe_favicon.png" />
+<link rel="apple-touch-icon" href="../../src/assets/itoe_favicon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://ifainternet.org/orisa-computing/composition-algebra/" />
+<meta property="og:title" content="Ifa-Orisa Composition Algebra | The IFA Internet" />
+<meta property="og:description" content="The 240 Amúlù Odù (Ifa Composition Algebras) and the four distinguished Orisa Composition Algebras, beside Hurwitz's ℝ, ℂ, ℍ, 𝕆." />
+<meta property="og:site_name" content="The IFA Internet" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Ifa-Orisa Composition Algebra | The IFA Internet" />
+<meta name="twitter:description" content="Ifá Dídá and Òòṣà Dídá: the African origin of algebra, and composition algebra from Brahmagupta to Hurwitz." />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Ifa-Orisa Composition Algebra: Ifá Dídá and Òòṣà Dídá","url":"https://ifainternet.org/orisa-computing/composition-algebra/","description":"Composition algebra in modern and ancient systems, and the Ifa-Orisa Composition Algebras of the Orisa Computer System: the 240 Amúlù Odù and the four distinguished Orisa Composition Algebras (Èjìlá Ṣẹ̀bọ̀ra, Ẹ̀tàlá, Ẹ̀rìnlá, Márùnlá).","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"The IFA Internet","url":"https://ifainternet.org/"},"publisher":{"@type":"Organization","name":"CENProject","url":"https://cenproject.org/"},"about":["Composition algebra","Ifa Algebra","Orisa Algebra","African mathematics","Hurwitz's theorem"],"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"The IFA Internet","item":"https://ifainternet.org/"},{"@type":"ListItem","position":2,"name":"Orisa Computing","item":"https://ifainternet.org/orisa-computing/"},{"@type":"ListItem","position":3,"name":"Composition Algebra","item":"https://ifainternet.org/orisa-computing/composition-algebra/"}]}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#06080e; --card:#0c1220; --card2:#101828;
+  --border:rgba(255,255,255,.08); --border-md:rgba(255,255,255,.14);
+  --text:#e8ecf5; --muted:#8a9ab6; --dim:#5d6b85;
+  --orisa:#e9498a; --orisa-dim:rgba(233,73,138,.12); --gold:#f5c518; --gold-dim:rgba(245,197,24,.12);
+  --teal:#00d9b8; --blue:#4c8dff; --ok:#4cc38a; --bad:#ff6b6b;
+  --r:12px; --r-lg:18px;
+  --mono:'JetBrains Mono',ui-monospace,monospace; --head:'Baloo 2',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 'Noto Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)} a:hover{color:#5ff0d8}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.15;margin:0}
+p{margin:0 0 .9em}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+section{padding:64px 0;border-top:1px solid var(--border)}
+.tag{display:inline-block;font:700 .72rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--orisa);margin-bottom:12px}
+.h2{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;margin-bottom:14px}
+.sub{font:700 1.1rem/1.3 var(--head);color:var(--gold);margin:-4px 0 14px}
+.lead{color:var(--muted);font-size:1.05rem;max-width:780px}
+.yo{color:var(--gold);font-weight:600}
+.note{font-size:.84rem;color:var(--dim)}
+.btn{display:inline-flex;align-items:center;gap:.45em;padding:.62em 1.1em;border-radius:999px;border:1px solid var(--border-md);background:transparent;color:var(--text);font:700 .9rem/1 'Noto Sans',sans-serif;cursor:pointer;text-decoration:none;transition:.18s}
+.btn:hover{border-color:var(--orisa);color:var(--text)}
+.btn--orisa{background:var(--orisa);border-color:var(--orisa);color:#fff}
+.btn--orisa:hover{background:#ff5c9d;color:#fff}
+.btn--gold{border-color:rgba(245,197,24,.5);color:var(--gold)}
+.btn--sm{padding:.45em .85em;font-size:.8rem}
+.btn[aria-pressed="true"]{background:var(--orisa-dim);border-color:var(--orisa);color:#fff}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:22px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@font-face{font-family:'Aebajiogbe Oduduwa';src:url('../fonts/Aebajiogbe_oduduwa_font-Regular.woff') format('woff');font-display:block}
+.aeb{display:inline-block;font-family:'Aebajiogbe Oduduwa',serif;font-weight:400;font-size:1.5em;line-height:1;direction:rtl;unicode-bidi:isolate;vertical-align:-.12em;padding:0 .14em}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(6,8,14,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:58px}
+.brand{font:800 1.05rem/1 var(--head);color:var(--text);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--orisa)}
+.nav__links{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.nav__links::-webkit-scrollbar{display:none}
+.nav__links a{color:var(--muted);text-decoration:none;font-size:.85rem;white-space:nowrap}
+.nav__links a:hover{color:var(--text)}
+
+/* hero */
+.hero{padding:76px 0 60px;border-top:0;background:radial-gradient(70% 90% at 85% 10%,rgba(233,73,138,.16),transparent 60%),radial-gradient(60% 70% at 0% 100%,rgba(245,197,24,.07),transparent 60%)}
+.crumb{font-size:.82rem;color:var(--dim);margin-bottom:14px}
+.crumb a{color:var(--muted)}
+.hero__grid{display:grid;grid-template-columns:1.3fr .85fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.2rem,5.4vw,3.7rem);font-weight:800;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--orisa)}
+.hero__aka{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.hero__aka span{font-size:.8rem;padding:.35em .75em;border-radius:999px;background:var(--orisa-dim);color:#ffb3d1;border:1px solid rgba(233,73,138,.3)}
+.hero__cta{display:flex;flex-wrap:wrap;gap:10px}
+.hero__art{max-width:380px;width:100%;justify-self:center}
+.eq{font:700 clamp(1.1rem,2.4vw,1.5rem)/1.3 var(--mono);color:var(--gold);text-align:center;margin-top:14px}
+.disclaimer{display:flex;gap:14px;align-items:flex-start;margin-top:30px;padding:16px 18px;border-radius:var(--r);background:rgba(245,197,24,.06);border:1px solid rgba(245,197,24,.3);max-width:860px}
+.disclaimer__icon{flex-shrink:0;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 .95rem/1 var(--head);color:#1a1300;background:var(--gold)}
+.disclaimer p{margin:0;font-size:.9rem;color:#d6dcea}
+.disclaimer b{color:var(--gold)}
+
+/* Hurwitz four */
+.hw{border-radius:var(--r-lg);padding:20px;border:1px solid var(--border);background:var(--card);position:relative}
+.hw b.sym{display:block;font:800 2.6rem/1 var(--head);color:var(--gold)}
+.hw h3{font-size:1.15rem;margin:6px 0 2px}
+.hw .dim{font:700 .74rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--orisa)}
+.hw p{font-size:.86rem;color:var(--muted);margin:8px 0 0}
+.hw.lost{opacity:.85;border-style:dashed}
+.chain{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:700 .9rem/1 var(--mono);color:var(--muted);margin:22px 0 6px}
+.chain b{color:var(--gold);font-size:1.2rem}
+
+/* tester */
+.tester{margin-top:26px}
+.tester__btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.vec{font:500 .82rem/1.5 var(--mono);color:#cfd6e6;word-break:break-word}
+.vec b{color:var(--muted);font-weight:700}
+.verdict{margin-top:12px;padding:12px 14px;border-radius:var(--r);font-weight:700}
+.verdict.ok{background:rgba(76,195,138,.12);border:1px solid rgba(76,195,138,.4);color:#9be3bf}
+.verdict.bad{background:rgba(255,107,107,.1);border:1px solid rgba(255,107,107,.4);color:#ffb4b4}
+
+/* timeline */
+.tl{list-style:none;margin:26px 0 0;padding:0;position:relative}
+.tl:before{content:'';position:absolute;left:118px;top:6px;bottom:6px;width:2px;background:var(--border-md)}
+.tl li{display:grid;grid-template-columns:104px 1fr;gap:30px;padding:10px 0;position:relative}
+.tl li:after{content:'';position:absolute;left:113px;top:18px;width:12px;height:12px;border-radius:50%;background:var(--blue)}
+.tl li.af:after{background:var(--orisa)}
+.tl .when{font:700 .85rem/1.3 var(--mono);color:var(--muted);text-align:right;padding-top:4px}
+.tl h4{font-size:1.05rem}
+.tl p{margin:2px 0 0;font-size:.9rem;color:var(--muted)}
+.tl .place{font:700 .68rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--orisa);margin-left:6px}
+
+/* Ifa grid */
+.ifa{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px;margin-top:26px;align-items:start}
+.g16{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;direction:rtl}
+.g16 button{aspect-ratio:1;border:0;border-radius:3px;background:rgba(245,197,24,.22);cursor:pointer;padding:0}
+.g16 button:hover{background:rgba(245,197,24,.55)}
+.g16 button.meji{background:var(--blue)}
+.g16 button.dist{background:var(--orisa)}
+.g16 button.sel{outline:2px solid #fff;outline-offset:1px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.8rem;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.odu{display:flex;gap:18px;justify-content:center;margin:10px 0 14px}
+.leg{display:flex;flex-direction:column;align-items:center;gap:6px}
+.leg small{font:700 .66rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.mk{font:800 1.5rem/1 var(--mono);color:var(--gold);letter-spacing:.18em;height:1.5rem}
+.oduname{font:800 1.5rem/1.15 var(--head);text-align:center}
+.kind{display:block;text-align:center;font:700 .75rem/1.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-top:6px}
+.compose{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px 14px;align-items:center;justify-content:center;margin-top:8px}
+.compose select{background:var(--card2);color:var(--text);border:1px solid var(--border-md);border-radius:10px;padding:8px 10px;font:600 .9rem 'Noto Sans';width:100%;min-width:0}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 0}
+.fact{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px}
+.fact b{display:block;font:800 1.8rem/1.1 var(--head);color:var(--orisa)}
+.fact span{font-size:.85rem;color:var(--muted)}
+
+/* Orisa composer */
+.oc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:26px;align-items:start}
+.cw{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;direction:rtl;max-width:520px;margin:0 auto}
+.cw span{display:block;border-radius:50%;padding:2px}
+.cw span.a{box-shadow:0 0 0 3px var(--gold)}
+.cw span.b{box-shadow:0 0 0 3px var(--orisa)}
+.cw svg{display:block;width:100%;height:auto}
+.sl{display:grid;grid-template-columns:110px 1fr 48px;gap:10px;align-items:center;margin:10px 0}
+.sl label{font-weight:700;font-size:.9rem}
+.sl label.a{color:var(--gold)} .sl label.b{color:#ff8fbd}
+.sl output{font:700 1.1rem var(--mono);text-align:right}
+input[type=range]{width:100%;accent-color:var(--orisa)}
+.res{margin-top:16px;padding:16px;border-radius:var(--r-lg);border:1px solid var(--border-md);background:var(--card2)}
+.res .sum{font:800 1.4rem/1.25 var(--head)}
+.res .sum .a{color:var(--gold)} .res .sum .b{color:#ff8fbd}
+.res .badge{display:inline-block;margin-top:10px;font:700 .72rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:.45em .7em;border-radius:999px;background:var(--orisa);color:#fff}
+.res .badge.blue{background:var(--blue)} .res .badge.grey{background:#33405a}
+.res p{margin:10px 0 0;color:var(--muted);font-size:.9rem}
+
+/* four cards */
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+.fc{border-radius:var(--r-lg);padding:18px;border:1px solid rgba(233,73,138,.35);background:linear-gradient(160deg,rgba(233,73,138,.12),var(--card) 60%)}
+.fc .n{font:800 2.6rem/1 var(--mono);color:var(--orisa)}
+.fc .n .aeb{color:var(--gold);font-size:.9em;float:right}
+.fc h3{font-size:1.25rem;margin:8px 0 2px;color:var(--gold)}
+.fc .ifa-n{font-weight:700}
+.fc .row{display:flex;justify-content:space-between;gap:8px;font-size:.84rem;border-top:1px solid var(--border);padding:7px 0}
+.fc .row span:first-child{color:var(--dim)}
+.fc .row span:last-child{text-align:right}
+.fc .marks{display:flex;justify-content:center;gap:14px;margin:12px 0 6px}
+.fc .marks .mk{font-size:1.15rem;height:1.15rem}
+
+/* pairing table */
+.vs{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:18px}
+.vs th,.vs td{padding:11px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+.vs th{font:700 .72rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.vs td.big{font:800 1.4rem/1 var(--head);color:var(--gold)}
+.tbl{overflow-x:auto}
+.caveat{margin-top:22px;border-left:3px solid var(--gold);padding:12px 16px;background:var(--gold-dim);border-radius:0 var(--r) var(--r) 0;font-size:.92rem;color:#dfe5f1;max-width:900px}
+
+.sources{font-size:.88rem;color:var(--muted);columns:2;column-gap:30px;padding-left:18px}
+.sources li{margin-bottom:6px;break-inside:avoid}
+footer{padding:36px 0 50px;border-top:1px solid var(--border);color:var(--dim);font-size:.85rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+@media (max-width:960px){
+  .hero__grid,.ifa,.oc{grid-template-columns:minmax(0,1fr)}
+  .grid4,.four,.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  section{padding:48px 0}
+  .grid2{grid-template-columns:minmax(0,1fr)}
+  .four,.facts{grid-template-columns:minmax(0,1fr)}
+  .tl:before{left:8px} .tl li{grid-template-columns:1fr;gap:2px;padding-left:28px}
+  .tl li:after{left:3px} .tl .when{text-align:left}
+  .sources{columns:1}
+  .sl{grid-template-columns:90px 1fr 40px}
+  .g16{gap:2px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="https://ifainternet.org/orisa-computing/">Orisa Computing · <span>Composition Algebra</span></a>
+    <div class="nav__links">
+      <a href="#modern">Modern</a>
+      <a href="#history">Around the world</a>
+      <a href="#ifa">Ifá Dídá · 240 Amúlù</a>
+      <a href="#orisa">Òòṣà Dídá · The Four</a>
+      <a href="#pairing">Ifa-Orisa ⟷ Hurwitz</a>
+      <a href="https://ifainternet.org/orisa-computing/">Orisa Computing ↗</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero__grid">
+    <div>
+      <div class="crumb"><a href="https://ifainternet.org/">The IFA Internet</a> › <a href="https://ifainternet.org/orisa-computing/">Orisa Computing</a> › Composition Algebra</div>
+      <div class="tag">The Orisa Computer System · Àmúlù</div>
+      <h1>Ifa-Orisa Composition Algebra:<br><em>Ifá Dídá</em> and <em>Òòṣà Dídá</em></h1>
+      <div class="hero__aka" aria-label="Also known as">
+        <span>Ifa Algebra (Ifá Dídá)</span><span>Orisa Algebra (Òòṣà Dídá)</span><span>The African Origin of Algebra</span><span>Ifa Origin of Algebra</span><span>Amúlù: the Composition Law</span>
+      </div>
+      <p class="lead">To <b>compose</b> is to put two things together and get a third. A <b>composition algebra</b> is a number system where composing never breaks size: the size of a product is the product of the sizes. Modern mathematics found exactly four such systems. Long before, the Ifá and Òrìṣà systems were composing Odù: the <b>240 Amúlù Odù</b> are the <b>Ifa Composition Algebras</b>, and four Odù Òrìṣà form a <b>distinguished class of Orisa Composition Algebras</b>.</p>
+      <div class="hero__cta">
+        <a class="btn btn--orisa" href="#orisa">Compose the Odù Òrìṣà</a>
+        <a class="btn" href="#ifa">Explore the 240 Amúlù Odù</a>
+        <a class="btn btn--gold" href="#modern">Test a composition algebra</a>
+      </div>
+      <aside class="disclaimer" role="note" aria-label="Disclaimer"><span class="disclaimer__icon" aria-hidden="true">!</span><p><b>Disclaimer:</b> The Orisa Computing Platform is built strictly for educational, research, and technology development purposes. It is not designed or intended as a tool to train as an Ọlọ́rìṣà/Bàbá Òrìṣà. The study and practice of Òrìṣà divination as an Ọlọ́rìṣà requires direct initiation, mentorship, and transmission within the living Ifá/Òrìṣà tradition — something no digital platform can provide or replace.</p></aside>
+    </div>
+    <div class="hero__art">
+      <svg viewBox="0 0 380 300" role="img" aria-label="Ogbè (8) composed with Ìrosùn (4) gives Èjìlá Ṣẹ̀bọ̀ra (12)">
+        <g id="heroCw"></g>
+        <text x="190" y="250" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="20" fill="#f5c518">8 ∘ 4 = 12</text>
+        <text x="190" y="280" text-anchor="middle" font-family="Noto Sans,sans-serif" font-size="14" fill="#8a9ab6">Ogbè ∘ Ìrosùn = Èjìlá Ṣẹ̀bọ̀ra</text>
+      </svg>
+      <div class="eq">N(x·y) = N(x)·N(y)</div>
+    </div>
+  </div>
+</header>
+
+<!-- ── MODERN ─────────────────────────────────────────── -->
+<section id="modern">
+  <div class="wrap">
+    <div class="tag">Modern mathematics · Hurwitz's theorem (1898)</div>
+    <h2 class="h2">Composition algebra in modern mathematics</h2>
+    <p class="lead">A composition algebra has a <b>norm</b> N, a measure of size, that respects multiplication: <b>N(x·y) = N(x)·N(y)</b>. Adolf Hurwitz proved in 1898 that over the real numbers, with a positive norm, there are exactly <b>four</b>, in 1, 2, 4 and 8 dimensions. Each is built from the one before by <b>doubling</b> (the Cayley–Dickson construction): a new number is a pair (a, b) of old ones, and something is lost at every step.</p>
+    <div class="grid4" style="margin-top:24px">
+      <div class="hw"><b class="sym">ℝ</b><div class="dim">1 dimension · 2⁰</div><h3>Real numbers</h3><p>Ordered, commutative, associative. N(x) = x².</p></div>
+      <div class="hw"><b class="sym">ℂ</b><div class="dim">2 dimensions · 2¹</div><h3>Complex numbers</h3><p>A pair of reals. Loses <b>order</b>. Brahmagupta's two-square identity lives here.</p></div>
+      <div class="hw"><b class="sym">ℍ</b><div class="dim">4 dimensions · 2²</div><h3>Quaternions</h3><p>A pair of complex numbers (Hamilton, 1843). Loses <b>commutativity</b>: ab ≠ ba.</p></div>
+      <div class="hw"><b class="sym">𝕆</b><div class="dim">8 dimensions · 2³</div><h3>Octonions</h3><p>A pair of quaternions (Graves 1843, Cayley 1845). Loses <b>associativity</b>, but still composes.</p></div>
+    </div>
+    <div class="chain" aria-label="Doubling chain">Doubling: <b>ℝ</b> → <b>ℂ</b> → <b>ℍ</b> → <b>𝕆</b> → <span style="color:var(--bad)">𝕊 sedenions (16D): composition breaks</span></div>
+    <p class="note">There are also <b>split</b> forms in 2, 4 and 8 dimensions (split-complex, split-quaternions, split-octonions), where the norm can be zero or negative. Bhargava (2004) found new "higher composition laws" in number theory, extending Gauss's composition of 1801.</p>
+
+    <div class="card tester">
+      <h3 style="font-size:1.25rem;margin-bottom:6px">Composition tester</h3>
+      <p class="note" style="margin-bottom:12px">Pick an algebra. Two random whole-number elements x and y are multiplied by doubling, and their sizes are compared. In ℝ, ℂ, ℍ and 𝕆 the sizes always compose; in the 16D sedenions they almost always do not.</p>
+      <div class="tester__btns" id="tBtns">
+        <button class="btn btn--sm" data-n="1">ℝ · 1D</button>
+        <button class="btn btn--sm" data-n="2">ℂ · 2D</button>
+        <button class="btn btn--sm" data-n="4">ℍ · 4D</button>
+        <button class="btn btn--sm" data-n="8" aria-pressed="true">𝕆 · 8D</button>
+        <button class="btn btn--sm" data-n="16">𝕊 · 16D</button>
+        <button class="btn btn--sm btn--gold" id="tNew">New x, y</button>
+      </div>
+      <div class="vec" id="tOut"></div>
+      <div class="verdict" id="tVerdict" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HISTORY ───────────────────────────────────────── -->
+<section id="history">
+  <div class="wrap">
+    <div class="tag">Ancient systems · around the world</div>
+    <h2 class="h2">Composition through time and across the world</h2>
+    <p class="lead">Composing two things into a third is one of the oldest ideas in mathematics. Africa holds some of its oldest records, from Egyptian "aha" problems to the sixteen-figure divination systems, Ifá among them, where figures are composed mark by mark.</p>
+    <ul class="tl">
+      <li class="af"><div class="when">Ancient · living</div><div><h4>Ifá Dídá and Òòṣà Dídá <span class="place">Ilé-Ifẹ̀ · Yorùbá</span></h4><p>Odù are composed in pairs: a right leg and a left leg make one Odù Ifá, and counts of open cowries make the Odù Òrìṣà. Amúlù, composition, is the core law of IfaGebra. UNESCO inscribed the Ifá Divination System as Intangible Cultural Heritage in 2008.</p></div></li>
+      <li class="af"><div class="when">c. 1550 BCE</div><div><h4>The "aha" problems <span class="place">Egypt</span></h4><p>The Rhind Mathematical Papyrus, copied by the scribe Ahmes, solves for an unknown quantity, "aha": early African algebra.</p></div></li>
+      <li class="af"><div class="when">Centuries old</div><div><h4>Sikidy <span class="place">Madagascar</span></h4><p>A sixteen-figure system: new figures are composed from pairs, mark by mark. Identical marks give two seeds, different marks give one: addition mod 2 (XOR). Marcia Ascher (1997) proved the diviners' checks are mathematically valid.</p></div></li>
+      <li><div class="when">628 CE</div><div><h4>Brahmagupta's bhāvanā <span class="place">India</span></h4><p>"Bhāvanā" means composition: two solutions of Nx² + k = y² compose into a third. It holds the identity (x₁² − Ny₁²)(x₂² − Ny₂²) = (x₁x₂ + Ny₁y₂)² − N(x₁y₂ + x₂y₁)²: the norm multiplies.</p></div></li>
+      <li><div class="when">1748</div><div><h4>Euler's four-square identity <span class="place">Europe</span></h4><p>A product of two sums of four squares is again a sum of four squares: composition in 4 dimensions.</p></div></li>
+      <li><div class="when">1801</div><div><h4>Gauss's composition of forms <span class="place">Germany</span></h4><p>In the <i>Disquisitiones Arithmeticae</i>, Gauss composes binary quadratic forms, generalising Brahmagupta.</p></div></li>
+      <li><div class="when">1818</div><div><h4>Degen's eight-square identity <span class="place">Denmark</span></h4><p>The same for eight squares: composition in 8 dimensions.</p></div></li>
+      <li><div class="when">1843–1845</div><div><h4>Quaternions and octonions <span class="place">Ireland · England</span></h4><p>Hamilton finds the quaternions; Graves and Cayley the octonions.</p></div></li>
+      <li><div class="when">1898</div><div><h4>Hurwitz's theorem <span class="place">Switzerland</span></h4><p>Only 1, 2, 4 and 8 dimensions allow composition: ℝ, ℂ, ℍ, 𝕆.</p></div></li>
+      <li><div class="when">1999</div><div><h4>Octonions as binary algebra <span class="place">Portugal · UK</span></h4><p>Albuquerque and Majid show the octonions are a "twisted" group algebra on the eight 3-bit binary strings, the same kind of binary labels Ifá marks use.</p></div></li>
+      <li><div class="when">2004</div><div><h4>Higher composition laws <span class="place">USA</span></h4><p>Bhargava finds new composition laws, recovering Brahmagupta's and Gauss's (Fields Medal, 2014).</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ── IFA ───────────────────────────────────────────── -->
+<section id="ifa">
+  <div class="wrap">
+    <div class="tag">Ifá Dídá · Ifa Algebra</div>
+    <h2 class="h2">The 240 Amúlù Odù: the Ifa Composition Algebras</h2>
+    <p class="sub">Composing two legs into one Odù</p>
+    <p class="lead">Every Odù Ifá is composed of two legs, a right leg and a left leg, each one of the 16 principal Odù. When both legs are the same, the Odù is a <b>Méjì</b> (16 of them). When the legs differ, the Odù is an <b>Amúlù Odù</b>, a composed Odù. There are <b>16 × 15 = 240</b> of them: these are the <b>Ifa Composition Algebras</b>. The pair (right, left) has the same shape as the doubling pair (a, b) that builds ℂ, ℍ and 𝕆. Read more on <a href="https://ifainternet.org/ifa-mathematica/ifa-gebra/">IfaGebra</a> and the <a href="https://toe.cenproject.org/ifagebra-overview/">IfaGebra overview</a>.</p>
+    <div class="facts">
+      <div class="fact"><b>256</b><span>Odù Ifá = 16 × 16 pairs of legs</span></div>
+      <div class="fact"><b>16</b><span>Méjì: both legs the same</span></div>
+      <div class="fact"><b>240</b><span>Amúlù Odù: two different legs, 16 × 15</span></div>
+      <div class="fact"><b>240</b><span>Also the number of E8 roots, the lattice of the integral octonions</span></div>
+    </div>
+    <div class="ifa">
+      <div class="card">
+        <h3 style="font-size:1.15rem;margin-bottom:4px">The 256 Odù, right leg × left leg</h3>
+        <p class="note" style="margin-bottom:12px">Rows are the right leg, columns the left leg, both read from the right. Tap a square.</p>
+        <div class="g16" id="g16" role="grid" aria-label="256 Odù Ifá"></div>
+        <div class="legend"><span><i style="background:var(--blue)"></i>16 Méjì</span><span><i style="background:rgba(245,197,24,.4)"></i>240 Amúlù Odù</span><span><i style="background:var(--orisa)"></i>The 4 Ogbè Amúlù of the distinguished Orisa class</span></div>
+      </div>
+      <div class="card">
+        <div class="odu" id="oduMarks"></div>
+        <div class="oduname" id="oduName"></div>
+        <span class="kind" id="oduKind"></span>
+        <p class="note" id="oduNote" style="text-align:center;margin-top:10px"></p>
+        <hr style="border:0;border-top:1px solid var(--border);margin:18px 0">
+        <h3 style="font-size:1.05rem;margin-bottom:4px">Compose two Odù mark by mark</h3>
+        <p class="note">The sixteen-figure rule (as in sikidy): identical marks give a double mark, different marks give a single mark. Ọ̀yẹ̀kú Méjì, all double, changes nothing: it is the identity, the Orisa Nothing.</p>
+        <div class="compose">
+          <select id="cA" aria-label="First Odù"></select><span style="font:800 1.3rem var(--mono);color:var(--orisa)">∘</span><select id="cB" aria-label="Second Odù"></select>
+        </div>
+        <p style="text-align:center;margin:12px 0 0;font-weight:700" id="cOut" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ORISA ─────────────────────────────────────────── -->
+<section id="orisa">
+  <div class="wrap">
+    <div class="tag">Òòṣà Dídá · Orisa Algebra</div>
+    <h2 class="h2">The Orisa Composition Algebras</h2>
+    <p class="sub">A distinguished class of four: Èjìlá Ṣẹ̀bọ̀ra, Ẹ̀tàlá, Ẹ̀rìnlá, Márùnlá</p>
+    <p class="lead">In <span class="yo">Ẹẹ́rìndínlógún</span>, each Odù Òrìṣà is a count of open cowries. Two Odù Òrìṣà compose when the open shells of the second fall on shells the first left closed: the counts add. There are many Orisa Composition Algebras, but four are distinguished. Each is <b>Ogbè (8)</b> composed with one of <b>Ìròsùn (4), Ọ̀ṣẹ́ (5), Ọ̀bàrà (6), Òdí (7)</b>, and each represents an Amúlù Odù Ifá: Ogbè Ìrosùn, Ogbè Ọ̀ṣẹ́, Ogbè Ọ̀bàrà and Ogbè Òdí.</p>
+    <div class="four" id="four"></div>
+
+    <div class="oc">
+      <div class="card">
+        <h3 style="font-size:1.2rem;margin-bottom:10px">Compose two Odù Òrìṣà</h3>
+        <div class="sl"><label class="a" for="sA">First Odù</label><input type="range" id="sA" min="0" max="16" value="8"><output id="oA">8</output></div>
+        <div class="sl"><label class="b" for="sB">Second Odù</label><input type="range" id="sB" min="0" max="8" value="4"><output id="oB">4</output></div>
+        <div class="tester__btns" style="margin-top:12px">
+          <button class="btn btn--sm" data-p="8,4">8 ∘ 4</button><button class="btn btn--sm" data-p="8,5">8 ∘ 5</button><button class="btn btn--sm" data-p="8,6">8 ∘ 6</button><button class="btn btn--sm" data-p="8,7">8 ∘ 7</button><button class="btn btn--sm" data-p="8,8">8 ∘ 8</button>
+        </div>
+        <div class="res" aria-live="polite"><div class="sum" id="rSum"></div><div id="rBadge"></div><p id="rText"></p></div>
+      </div>
+      <div class="card">
+        <p class="note" style="margin-bottom:12px;text-align:center">Gold ring: the first Odù's open shells. Pink ring: the second's. Read from the right.</p>
+        <div class="cw" id="cw"></div>
+        <p class="note" style="margin-top:16px">The pattern carries on to 16: Ogbè ∘ Ogbè = 8 + 8 = <span class="yo">Mẹ́rìndínlógún</span>, the Orisa form of Ogbè Méjì. Being a Méjì, it stands outside the composed (Amúlù) set, just as the 16 Méjì stand outside Ifá's 240.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PAIRING ───────────────────────────────────────── -->
+<section id="pairing">
+  <div class="wrap">
+    <div class="tag">IFABOK model · Ifa-Orisa ⟷ Hurwitz</div>
+    <h2 class="h2">Four and four: the distinguished class beside Hurwitz's four</h2>
+    <p class="lead">Modern mathematics has exactly four composition algebras. The Orisa system has four distinguished composition algebras. In the IFABOK model they are paired in order. Notice the second Odù runs 4, 5, 6, 7 while the dimension doubles 1, 2, 4, 8: dimension = 2<sup>(second − 4)</sup>. In binary, 12 to 15 are 1100 to 1111, the four OrisaHex digits Ba, Ji, O and Gb.</p>
+    <div class="tbl">
+      <table class="vs">
+        <thead><tr><th>Orisa Composition Algebra</th><th>Composition</th><th>Amúlù Odù Ifá</th><th>OrisaHex</th><th>Binary</th><th>Hurwitz partner</th><th>Dimension</th></tr></thead>
+        <tbody id="pairBody"></tbody>
+      </table>
+    </div>
+    <div class="caveat"><b>How to read this.</b> Hurwitz's theorem is strict: no algebra of 16 or 256 dimensions can be a composition algebra in the modern sense. Ifá Dídá and Òòṣà Dídá use <b>Amúlù</b>, composition in IFABOK's broader sense: composing Odù into Odù. The pairings and the number 240 are structural parallels shown to help learning; they are not a claim about history. Different lineages also name the higher Odù Òrìṣà differently; this page follows the IFABOK model.</div>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="wrap">
+    <div class="grid2">
+      <div>
+        <div class="tag">Related</div>
+        <h2 class="h2" style="font-size:1.6rem">Read more on the IFA Internet</h2>
+        <p style="color:var(--muted)"><a href="https://ifainternet.org/orisa-computing/">Orisa Computing (ComputoN)</a>: the Orisa Computer, the 16 Orisa Matrix, OrisaHex and the Ifa-Orisa Bases.</p>
+        <p style="color:var(--muted)"><a href="https://ifainternet.org/ifa-mathematica/ifa-gebra/">IfaGebra</a> and the <a href="https://toe.cenproject.org/ifagebra-overview/">IfaGebra overview</a>: Amúlù, the Composition Law behind IfaTimes.</p>
+        <p style="color:var(--muted)"><a href="https://ifainternet.org/ifa-mathematics-toe-mathematics/">Ifa Mathematics</a> · <a href="https://ifainternet.org/ifa-computing/">Ifa Computing</a> · <a href="https://ifainternet.org/ifa-number/">Ifa Number</a></p>
+      </div>
+      <div>
+        <div class="tag">Sources</div>
+        <ul class="sources">
+          <li><a href="https://en.wikipedia.org/wiki/Hurwitz%27s_theorem_(composition_algebras)" target="_blank" rel="noopener">Hurwitz's theorem (composition algebras)</a>, Wikipedia</li>
+          <li><a href="https://ncatlab.org/nlab/show/split+composition+algebra" target="_blank" rel="noopener">Composition algebra</a>, nLab</li>
+          <li><a href="https://arxiv.org/abs/math/9802116" target="_blank" rel="noopener">Albuquerque &amp; Majid, Quasialgebra structure of the octonions</a></li>
+          <li><a href="https://math.ucr.edu/home/baez/octonions/integers/integers_3.html" target="_blank" rel="noopener">Baez, Integral Octonions</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/E8_lattice" target="_blank" rel="noopener">E8 lattice</a>, Wikipedia</li>
+          <li><a href="https://bhavana.org.in/the-bhavana-in-mathematics/" target="_blank" rel="noopener">The bhāvanā in Mathematics</a>, Bhāvanā</li>
+          <li><a href="https://en.wikipedia.org/wiki/Brahmagupta%E2%80%93Fibonacci_identity" target="_blank" rel="noopener">Brahmagupta–Fibonacci identity</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/Degen%27s_eight-square_identity" target="_blank" rel="noopener">Degen's eight-square identity</a></li>
+          <li><a href="https://en.wikipedia.org/wiki/Sikidy" target="_blank" rel="noopener">Sikidy</a>, Wikipedia</li>
+          <li><a href="https://en.wikipedia.org/wiki/Rhind_Mathematical_Papyrus" target="_blank" rel="noopener">Rhind Mathematical Papyrus</a>, Wikipedia</li>
+          <li><a href="https://ich.unesco.org/en/RL/ifa-divination-system-00146" target="_blank" rel="noopener">Ifa divination system</a>, UNESCO</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="margin-bottom:16px"><p style="margin:0;max-width:900px"><b>Disclaimer:</b> The Orisa Computing Platform is built strictly for educational, research, and technology development purposes. It is not designed or intended as a tool to train as an Ọlọ́rìṣà/Bàbá Òrìṣà. The study and practice of Òrìṣà divination as an Ọlọ́rìṣà requires direct initiation, mentorship, and transmission within the living Ifá/Òrìṣà tradition — something no digital platform can provide or replace.</p></div>
+  <div class="wrap">
+    <span>© CENProject · The IFA Internet · Ifa-Orisa Composition Algebra</span>
+    <span><a href="https://ifainternet.org/orisa-computing/">Orisa Computing</a> · <a href="https://ifainternet.org/ifa-computing/">Ifa Computing</a> · <a href="https://ifainternet.org/ifa-mathematica/ifa-gebra/">IfaGebra</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+function el(id){return document.getElementById(id)}
+// ── Odù Òrìṣà (same names as the Orisa Computing page) ──
+var ODU=['Òpìrá','Ọ̀kànràn','Èjìòkò','Ògúndá','Ìròsùn','Ọ̀ṣẹ́','Ọ̀bàrà','Òdí','Ogbè','Ọ̀sá','Òfún','Ọ̀wọ̀nrín','Èjìlá Ṣẹ̀bọ̀ra','Ẹ̀tàlá','Ẹ̀rìnlá','Márùnlá','Mẹ́rìndínlógún'];
+// ── principal Odù Ifá: marks top to bottom, 1 = single, 2 = double ──
+var OJU=[['Ogbè',[1,1,1,1]],['Ọ̀yẹ̀kú',[2,2,2,2]],['Ìwòrì',[2,1,1,2]],['Òdí',[1,2,2,1]],['Ìrosùn',[1,1,2,2]],['Ọ̀wọ́nrín',[2,2,1,1]],['Ọ̀bàrà',[1,2,2,2]],['Ọ̀kànràn',[2,2,2,1]],
+  ['Ògúndá',[1,1,1,2]],['Ọ̀sá',[2,1,1,1]],['Ìká',[2,1,2,2]],['Òtúrúpọ̀n',[2,2,1,2]],['Òtúrá',[1,2,1,1]],['Ìrẹtẹ̀',[1,1,2,1]],['Ọ̀ṣẹ́',[1,2,1,2]],['Òfún',[2,1,2,1]]];
+var AEB={'C':'\u0644\u0627','D':'\u062A','E':'\u062E','F':'\u0621'};
+var FOUR=[
+  {n:12,b:4,ifaL:4,short:'Ogbèrosùn',hex:'C',hexN:'Ba',hw:'ℝ',hwN:'Real numbers',dim:1},
+  {n:13,b:5,ifaL:14,short:'Ogbèṣẹ́',hex:'D',hexN:'Ji',hw:'ℂ',hwN:'Complex numbers',dim:2},
+  {n:14,b:6,ifaL:6,short:'Ogbèbàrà',hex:'E',hexN:'O',hw:'ℍ',hwN:'Quaternions',dim:4},
+  {n:15,b:7,ifaL:3,short:'Ogbèdí',hex:'F',hexN:'Gb',hw:'𝕆',hwN:'Octonions',dim:8}];
+function mk(m){return m===1?'I':'II'}
+function legHTML(marks,label){return '<div class="leg"><small>'+label+'</small>'+marks.map(function(m){return '<div class="mk">'+mk(m)+'</div>'}).join('')+'</div>'}
+function ifaName(r,l){return r===l?OJU[r][0]+' Méjì':OJU[r][0]+' '+OJU[l][0]}
+function cowrieSVG(open){
+  return open
+    ? '<svg viewBox="0 0 40 54" aria-hidden="true"><ellipse cx="20" cy="27" rx="18" ry="25" fill="#f4e8cf" stroke="#bfa47a" stroke-width="1.6"/><path d="M20 6 C14 17 14 37 20 48 C26 37 26 17 20 6Z" fill="#3b2a19"/>'+
+      [12,17,22,27,32,37,42].map(function(y){return '<path d="M15.5 '+y+'h3M21.5 '+y+'h3" stroke="#f4e8cf" stroke-width="1.6" stroke-linecap="round"/>'}).join('')+'</svg>'
+    : '<svg viewBox="0 0 40 54" aria-hidden="true"><ellipse cx="20" cy="27" rx="18" ry="25" fill="#ecdcbc" stroke="#bfa47a" stroke-width="1.6"/><ellipse cx="20" cy="25" rx="11" ry="16" fill="#dcc79c" opacity=".75"/><ellipse cx="16" cy="18" rx="4" ry="6" fill="#fff" opacity=".35"/></svg>';
+}
+
+// ── hero: 16 shells, 8 gold + 4 pink open ──
+(function(){
+  var s='';
+  for(var i=0;i<16;i++){
+    var row=Math.floor(i/8), col=i%8, x=340-col*42, y=40+row*80;
+    var open=i<12, ring=i<8?'#f5c518':(i<12?'#e9498a':'none');
+    s+='<g transform="translate('+(x-17)+','+(y-23)+') scale(.85)">'+(ring!=='none'?'<ellipse cx="20" cy="27" rx="21" ry="28" fill="none" stroke="'+ring+'" stroke-width="3"/>':'')+cowrieSVG(open).replace('<svg viewBox="0 0 40 54" aria-hidden="true">','').replace('</svg>','')+'</g>';
+  }
+  el('heroCw').innerHTML=s;
+})();
+
+// ── Composition tester (Cayley–Dickson doubling) ──
+function conj(x){return x.map(function(v,i){return i===0?v:-v})}
+function add(a,b){return a.map(function(v,i){return v+b[i]})}
+function sub(a,b){return a.map(function(v,i){return v-b[i]})}
+function mul(x,y){
+  var n=x.length; if(n===1)return [x[0]*y[0]];
+  var h=n/2, a=x.slice(0,h), b=x.slice(h), c=y.slice(0,h), d=y.slice(h);
+  // (a,b)(c,d) = (ac − d̄b, da + bc̄)
+  return sub(mul(a,c),mul(conj(d),b)).concat(add(mul(d,a),mul(b,conj(c))));
+}
+function norm(x){return x.reduce(function(s,v){return s+v*v},0)}
+function rnd(n){var v=[];for(var i=0;i<n;i++)v.push(Math.floor(Math.random()*7)-3);if(norm(v)===0)v[0]=1;return v}
+var tN=8, tX, tY;
+function tRun(){
+  var p=mul(tX,tY), nx=norm(tX), ny=norm(tY), np=norm(p), ok=np===nx*ny;
+  var fmt=function(v){return '('+v.join(', ')+')'};
+  el('tOut').innerHTML='<div><b>x =</b> '+fmt(tX)+'</div><div><b>y =</b> '+fmt(tY)+'</div><div><b>x·y =</b> '+fmt(p)+'</div>'+
+    '<div style="margin-top:8px"><b>N(x) =</b> '+nx+' · <b>N(y) =</b> '+ny+' · <b>N(x)·N(y) =</b> '+(nx*ny)+' · <b>N(x·y) =</b> '+np+'</div>';
+  var v=el('tVerdict'); v.className='verdict '+(ok?'ok':'bad');
+  v.textContent=ok?'Composes: N(x·y) = N(x)·N(y). This is a composition algebra.':'Breaks: N(x·y) ≠ N(x)·N(y). Past 8 dimensions, composition fails, as Hurwitz proved.';
+}
+function tNew(){tX=rnd(tN);tY=rnd(tN);tRun()}
+el('tBtns').addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b)return;
+  if(b.id==='tNew'){tNew();return}
+  tN=+b.dataset.n;
+  [].forEach.call(el('tBtns').querySelectorAll('[data-n]'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+  tNew();
+});
+tNew();
+
+// ── Ifá 16×16 grid ──
+var DIST={}; FOUR.forEach(function(f){DIST['0,'+f.ifaL]=f});
+var g=el('g16'), gh='';
+for(var r=0;r<16;r++)for(var l=0;l<16;l++){
+  var cls=r===l?'meji':(DIST[r+','+l]?'dist':'');
+  gh+='<button class="'+cls+'" data-r="'+r+'" data-l="'+l+'" aria-label="'+ifaName(r,l)+'"></button>';
+}
+g.innerHTML=gh;
+function showOdu(r,l){
+  [].forEach.call(g.querySelectorAll('.sel'),function(x){x.classList.remove('sel')});
+  var btn=g.querySelector('[data-r="'+r+'"][data-l="'+l+'"]'); if(btn)btn.classList.add('sel');
+  el('oduMarks').innerHTML=legHTML(OJU[l][1],'Left leg')+legHTML(OJU[r][1],'Right leg');
+  var f=DIST[r+','+l];
+  el('oduName').textContent=ifaName(r,l)+(r===0&&l===0?' (Èjìogbè)':'')+(f?' ('+f.short+')':'');
+  var k=el('oduKind');
+  if(r===l){k.textContent='Méjì · one of 16';k.style.color='var(--blue)'}
+  else{k.textContent='Amúlù Odù · Ifa Composition Algebra · one of 240';k.style.color=f?'var(--orisa)':'var(--gold)'}
+  el('oduNote').innerHTML=f?'Represented in Ẹẹ́rìndínlógún by <span class="yo">'+ODU[f.n]+'</span> ('+f.n+' = 8 + '+f.b+'), a distinguished Orisa Composition Algebra.':(r===l?'Both legs are '+OJU[r][0]+'.':'Composed of '+OJU[r][0]+' (right) and '+OJU[l][0]+' (left).');
+}
+g.addEventListener('click',function(e){var b=e.target.closest('button');if(b)showOdu(+b.dataset.r,+b.dataset.l)});
+showOdu(0,4);
+
+// ── mark-by-mark composition (sikidy rule) ──
+var opts=''; for(var r2=0;r2<16;r2++)for(var l2=0;l2<16;l2++)opts+='<option value="'+r2+','+l2+'">'+ifaName(r2,l2)+'</option>';
+el('cA').innerHTML=opts; el('cB').innerHTML=opts; el('cA').value='1,1'; el('cB').value='0,4';
+function legIdx(m){var k=m.join('');for(var i=0;i<16;i++)if(OJU[i][1].join('')===k)return i;return -1}
+function comp(){
+  var a=el('cA').value.split(',').map(Number), b=el('cB').value.split(',').map(Number);
+  var leg=function(x,y){return OJU[x][1].map(function(m,i){return m===OJU[y][1][i]?2:1})};
+  var R=legIdx(leg(a[0],b[0])), L=legIdx(leg(a[1],b[1]));
+  el('cOut').innerHTML='= <span class="yo">'+ifaName(R,L)+'</span>'+(R===L?' <span class="note">(Méjì)</span>':' <span class="note">(Amúlù Odù)</span>');
+}
+el('cA').addEventListener('change',comp); el('cB').addEventListener('change',comp); comp();
+
+// ── the four cards + pairing table ──
+el('four').innerHTML=FOUR.map(function(f){
+  return '<div class="fc"><div class="n">'+f.n+'<span class="aeb" title="OrisaHex '+f.hexN+'">'+AEB[f.hex]+'</span></div>'+
+    '<h3>'+ODU[f.n]+'</h3><div class="ifa-n">Ogbè '+OJU[f.ifaL][0]+' <span class="note">('+f.short+')</span></div>'+
+    '<div class="marks">'+legHTML(OJU[f.ifaL][1],'Left')+legHTML(OJU[0][1],'Right')+'</div>'+
+    '<div class="row"><span>Composition</span><span>Ogbè (8) ∘ '+ODU[f.b]+' ('+f.b+')</span></div>'+
+    '<div class="row"><span>Hurwitz partner</span><span>'+f.hw+' · '+f.dim+'D</span></div></div>';
+}).join('');
+el('pairBody').innerHTML=FOUR.map(function(f){
+  return '<tr><td><b class="yo">'+ODU[f.n]+'</b> ('+f.n+')</td><td>Ogbè (8) ∘ '+ODU[f.b]+' ('+f.b+')</td><td>Ogbè '+OJU[f.ifaL][0]+' ('+f.short+')</td>'+
+    '<td><span class="aeb" style="color:var(--gold)">'+AEB[f.hex]+'</span> '+f.hexN+'</td><td class="mono">'+f.n.toString(2)+'</td>'+
+    '<td class="big">'+f.hw+' <span style="font:500 .85rem \'Noto Sans\';color:var(--muted)">'+f.hwN+'</span></td><td>'+f.dim+' = 2<sup>'+(f.b-4)+'</sup></td></tr>';
+}).join('');
+
+// ── Orisa composer ──
+var sA=el('sA'), sB=el('sB');
+function oc(){
+  var a=+sA.value; sB.max=16-a; if(+sB.value>16-a)sB.value=16-a;
+  var b=+sB.value, n=a+b;
+  el('oA').textContent=a; el('oB').textContent=b;
+  var h=''; for(var i=0;i<16;i++)h+='<span class="'+(i<a?'a':(i<n?'b':''))+'">'+cowrieSVG(i<n)+'</span>';
+  el('cw').innerHTML=h;
+  el('rSum').innerHTML='<span class="a">'+ODU[a]+' ('+a+')</span> ∘ <span class="b">'+ODU[b]+' ('+b+')</span> = '+ODU[n]+' ('+n+')';
+  var f=null; FOUR.forEach(function(x){if(a===8&&b===x.b)f=x});
+  var badge='', txt='';
+  if(f){badge='<span class="badge">Distinguished Orisa Composition Algebra</span>';
+    txt=ODU[n]+' represents the Amúlù Odù Ifá <b>Ogbè '+OJU[f.ifaL][0]+'</b> ('+f.short+'). In the IFABOK pairing its Hurwitz partner is <b>'+f.hw+'</b>, the '+f.hwN.toLowerCase()+' ('+f.dim+'D).';}
+  else if(a===8&&b===8){badge='<span class="badge blue">Méjì</span>';txt='Ogbè ∘ Ogbè = Mẹ́rìndínlógún: the Orisa form of Ogbè Méjì (Èjìogbè), outside the composed (Amúlù) set.';}
+  else if(a===0||b===0){badge='<span class="badge grey">Identity</span>';txt='Òpìrá (0), Nothing, changes nothing: it is the identity of Orisa composition, the OrisaBasis.';}
+  else{badge='<span class="badge grey">Orisa composition</span>';txt='One of the many Orisa Composition Algebras. The distinguished four are Ogbè (8) composed with 4, 5, 6 or 7.';}
+  el('rBadge').innerHTML=badge; el('rText').innerHTML=txt;
+}
+sA.addEventListener('input',oc); sB.addEventListener('input',oc);
+document.querySelector('#orisa .tester__btns').addEventListener('click',function(e){
+  var b=e.target.closest('button'); if(!b)return; var p=b.dataset.p.split(',');
+  sA.value=p[0]; oc(); sB.value=p[1]; oc();
+});
+oc();
+})();
+</script>
+</body>
+</html>
