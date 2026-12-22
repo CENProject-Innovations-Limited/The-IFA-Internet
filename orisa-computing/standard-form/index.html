@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ifa-Orisa Standard Form: Ètò Òǹkà Agbára Mẹ́wàá | The IFA Internet</title>
+<meta name="description" content="The Yorùbá Indigenous Standard Form (Ifa-Orisa Standard Form), Ètò Òǹkà Agbára Mẹ́wàá (Odù Ifá-Òrìṣà Ìkẹwàá): numbers written as a × 10ⁿ with Yorùbá power-of-ten names (ẹ̀wá, ẹ̀wáwàá, ẹgbẹ̀rún, ẹgbẹ̀wá, ẹgbẹ̀lẹ́gbẹ̀ …), Aebajiogbe numerals, and a converter. IfaBase Ọ̀sá, OrisaBase Òfún." />
+<meta name="keywords" content="Yoruba standard form, Ifa-Orisa Standard Form, Ètò Òǹkà Agbára Mẹ́wàá, Odù Ifá-Òrìṣà Ìkẹwàá, scientific notation Yoruba, Yoruba numerals, ẹ̀wájì, ẹ̀wáwàá, ẹgbẹ̀rún, ẹgbẹ̀wá, ẹgbẹ̀lẹ́gbẹ̀, Aebajiogbe, Ọ̀sá, Òfún, Orisa Computing, African mathematics, Isese Mathematics" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://ifainternet.org/orisa-computing/standard-form/" />
+<meta name="theme-color" content="#06080e" />
+<link rel="icon" type="image/png" href="../../src/assets/itoe_favicon.png" />
+<link rel="apple-touch-icon" href="../../src/assets/itoe_favicon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://ifainternet.org/orisa-computing/standard-form/" />
+<meta property="og:title" content="Ifa-Orisa Standard Form: Ètò Òǹkà Agbára Mẹ́wàá | The IFA Internet" />
+<meta property="og:description" content="The Yorùbá Indigenous Standard Form: a × 10ⁿ with Yorùbá power-of-ten names and Aebajiogbe numerals." />
+<meta property="og:site_name" content="The IFA Internet" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Ifa-Orisa Standard Form | The IFA Internet" />
+<meta name="twitter:description" content="Ètò Òǹkà Agbára Mẹ́wàá (Odù Ifá-Òrìṣà Ìkẹwàá): the Yorùbá Indigenous Standard Form." />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Ifa-Orisa Standard Form: Ètò Òǹkà Agbára Mẹ́wàá (Odù Ifá-Òrìṣà Ìkẹwàá)","url":"https://ifainternet.org/orisa-computing/standard-form/","description":"The Yorùbá Indigenous Standard Form: numbers written as a × 10ⁿ with Yorùbá power-of-ten names, Aebajiogbe numerals and a converter.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"The IFA Internet","url":"https://ifainternet.org/"},"publisher":{"@type":"Organization","name":"CENProject","url":"https://cenproject.org/"},"about":["Standard form","Scientific notation","Yorùbá numerals","African mathematics"],"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"The IFA Internet","item":"https://ifainternet.org/"},{"@type":"ListItem","position":2,"name":"Orisa Computing","item":"https://ifainternet.org/orisa-computing/"},{"@type":"ListItem","position":3,"name":"Ifa-Orisa Standard Form","item":"https://ifainternet.org/orisa-computing/standard-form/"}]}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Noto+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#06080e; --card:#0c1220; --card2:#101828;
+  --border:rgba(255,255,255,.08); --border-md:rgba(255,255,255,.14);
+  --text:#e8ecf5; --muted:#8a9ab6; --dim:#5d6b85;
+  --orisa:#e9498a; --orisa-dim:rgba(233,73,138,.12); --gold:#f5c518; --gold-dim:rgba(245,197,24,.12);
+  --teal:#00d9b8; --blue:#4c8dff; --ok:#4cc38a; --bad:#ff6b6b;
+  --r:12px; --r-lg:18px;
+  --mono:'JetBrains Mono',ui-monospace,monospace; --head:'Baloo 2',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 'Noto Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--teal)} a:hover{color:#5ff0d8}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.15;margin:0}
+p{margin:0 0 .9em}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+section{padding:64px 0;border-top:1px solid var(--border)}
+.tag{display:inline-block;font:700 .72rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--orisa);margin-bottom:12px}
+.h2{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;margin-bottom:14px}
+.sub{font:700 1.02rem/1.4 'Noto Sans',sans-serif;color:var(--gold);margin:-4px 0 14px}
+.lead{color:var(--muted);font-size:1.05rem;max-width:780px}
+.yo{color:var(--gold);font-weight:600}
+.note{font-size:.84rem;color:var(--dim)}
+.btn{display:inline-flex;align-items:center;gap:.45em;padding:.62em 1.1em;border-radius:999px;border:1px solid var(--border-md);background:transparent;color:var(--text);font:700 .9rem/1 'Noto Sans',sans-serif;cursor:pointer;text-decoration:none;transition:.18s}
+.btn:hover{border-color:var(--orisa);color:var(--text)}
+.btn--orisa{background:var(--orisa);border-color:var(--orisa);color:#fff}
+.btn--orisa:hover{background:#ff5c9d;color:#fff}
+.btn--gold{border-color:rgba(245,197,24,.5);color:var(--gold)}
+.btn--sm{padding:.45em .85em;font-size:.8rem}
+.btn[aria-pressed="true"]{background:var(--orisa-dim);border-color:var(--orisa);color:#fff}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:22px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@font-face{font-family:'Aebajiogbe Oduduwa';src:url('../fonts/Aebajiogbe_oduduwa_font-Regular.woff') format('woff');font-display:block}
+.aeb{display:inline-block;font-family:'Aebajiogbe Oduduwa',serif;font-weight:400;font-size:1.5em;line-height:1;direction:rtl;unicode-bidi:isolate;vertical-align:-.12em;padding:0 .14em}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(6,8,14,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:58px}
+.brand{font:800 1.05rem/1 var(--head);color:var(--text);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--orisa)}
+.nav__links{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.nav__links::-webkit-scrollbar{display:none}
+.nav__links a{color:var(--muted);text-decoration:none;font-size:.85rem;white-space:nowrap}
+.nav__links a:hover{color:var(--text)}
+
+/* hero */
+.hero{padding:76px 0 60px;border-top:0;background:radial-gradient(70% 90% at 85% 10%,rgba(233,73,138,.16),transparent 60%),radial-gradient(60% 70% at 0% 100%,rgba(245,197,24,.07),transparent 60%)}
+.crumb{font-size:.82rem;color:var(--dim);margin-bottom:14px}
+.crumb a{color:var(--muted)}
+.hero__grid{display:grid;grid-template-columns:1.3fr .85fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.2rem,5.4vw,3.7rem);font-weight:800;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--orisa)}
+.hero__aka{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.hero__aka span{font-size:.8rem;padding:.35em .75em;border-radius:999px;background:var(--orisa-dim);color:#ffb3d1;border:1px solid rgba(233,73,138,.3)}
+.hero__cta{display:flex;flex-wrap:wrap;gap:10px}
+.hero__art{max-width:380px;width:100%;justify-self:center}
+.eq{font:700 clamp(1.1rem,2.4vw,1.5rem)/1.3 var(--mono);color:var(--gold);text-align:center;margin-top:14px}
+.disclaimer{display:flex;gap:14px;align-items:flex-start;margin-top:30px;padding:16px 18px;border-radius:var(--r);background:rgba(245,197,24,.06);border:1px solid rgba(245,197,24,.3);max-width:860px}
+.disclaimer__icon{flex-shrink:0;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 .95rem/1 var(--head);color:#1a1300;background:var(--gold)}
+.disclaimer p{margin:0;font-size:.9rem;color:#d6dcea}
+.disclaimer b{color:var(--gold)}
+
+
+.h3{font:700 1.2rem/1.35 'Noto Sans',sans-serif;margin:30px 0 10px}
+.ttl-yo{font:700 clamp(1.05rem,2.4vw,1.35rem)/1.4 'Noto Sans',sans-serif;color:var(--gold);margin:6px 0 0}
+.big-eq{font:700 clamp(2rem,6vw,3.4rem)/1.1 var(--mono);color:var(--gold);text-align:center}
+.big-eq sup{font-size:.55em}
+.bases2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;direction:rtl;margin-top:24px}
+.bases2 > *{direction:ltr}
+.bcard{border-radius:var(--r-lg);padding:22px;border:1px solid;text-align:center}
+.bcard.or{background:linear-gradient(160deg,rgba(233,73,138,.12),var(--card) 60%);border-color:rgba(233,73,138,.4)}
+.bcard.if{background:linear-gradient(160deg,rgba(245,197,24,.10),var(--card) 60%);border-color:rgba(245,197,24,.35)}
+.bcard .lbl{font:700 .72rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px}
+.bcard.or .lbl{color:var(--orisa)} .bcard.if .lbl{color:var(--gold)}
+.bcard h3{font:700 1.35rem/1.35 'Noto Sans',sans-serif;color:var(--gold);margin:12px 0 4px}
+.bcard p{font-size:.88rem;color:var(--muted);margin:0}
+.cw16{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;direction:rtl;width:min(150px,60%);margin:0 auto}
+.cw16 svg{display:block;width:100%;height:auto}
+.legs{display:flex;gap:22px;justify-content:center}
+.legs div{display:flex;flex-direction:column;gap:8px;align-items:center}
+.legs span{display:block;font:800 1.5rem/1 var(--mono);color:var(--gold);height:1.4rem;letter-spacing:.12em}
+.legs small{font:700 .66rem/1 var(--mono);letter-spacing:.1em;color:var(--dim);margin-bottom:2px}
+.tbl{overflow-x:auto;margin-top:12px;border:1px solid var(--border);border-radius:var(--r-lg)}
+.st{width:100%;border-collapse:collapse;font-size:.9rem;direction:rtl;min-width:640px}
+.st th,.st td{direction:ltr;padding:10px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle}
+.st th{font:700 .7rem/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);background:var(--card2)}
+.st td.n{font:800 1.05rem/1 var(--mono);color:var(--orisa);white-space:nowrap}
+.st td.n sup{font-size:.65em}
+.st .yo{font-weight:700}
+.st td.aebc{text-align:right;white-space:nowrap}
+.st td.aebc .aeb{color:var(--gold);font-size:1.6em}
+.st tr:last-child td{border-bottom:0}
+.conv{margin-top:20px}
+.conv input{width:100%;background:var(--card2);color:var(--text);border:1px solid var(--border-md);border-radius:12px;padding:12px 14px;font:600 1.1rem var(--mono)}
+.conv .ex{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.out{display:grid;gap:10px;margin-top:16px}
+.orow{display:grid;grid-template-columns:220px minmax(0,1fr);gap:14px;align-items:center;padding:12px 16px;border:1px solid var(--border);border-radius:14px;background:var(--card2)}
+.orow > span:first-child{font:700 .72rem/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.orow .v{font:600 1.05rem/1.5 'Noto Sans',sans-serif;word-break:break-word}
+.orow .v.m{font-family:var(--mono)}
+.orow .v sup{font-size:.7em}
+.orow .v .yo{font-weight:700}
+.aebx{display:inline-flex;direction:rtl;align-items:center;gap:.35em;color:var(--gold)}
+.aebx .aeb{font-size:1.7em}
+.aebx .op{font:700 1rem var(--mono);color:var(--muted)}
+.aebx .sup{position:relative;top:-.7em;font-size:.75em}
+.err{color:var(--bad);font-weight:700}
+.chipsx{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chipsx span{font:600 .85rem/1 'Noto Sans';padding:.5em .8em;border-radius:999px;border:1px solid var(--border-md);color:var(--muted)}
+.chipsx b{color:var(--gold)}
+.review{margin-top:22px;border-left:3px solid var(--gold);padding:12px 16px;background:var(--gold-dim);border-radius:0 var(--r) var(--r) 0;font-size:.9rem;color:#dfe5f1;max-width:900px}
+@media (max-width:640px){.bases2{grid-template-columns:minmax(0,1fr)}.orow{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="https://ifainternet.org/orisa-computing/">Orisa Computing · <span>Standard Form</span></a>
+    <div class="nav__links">
+      <a href="#bases">Òfún · Ọ̀sá</a>
+      <a href="#what">What is standard form?</a>
+      <a href="#tens">11–99</a>
+      <a href="#powers">Powers of ten</a>
+      <a href="#converter">Converter</a>
+      <a href="https://ifainternet.org/orisa-computing/">Orisa Computing ↗</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero__grid">
+    <div>
+      <div class="crumb"><a href="https://ifainternet.org/">The IFA Internet</a> › <a href="https://ifainternet.org/orisa-computing/">Orisa Computing</a> › Standard Form</div>
+      <div class="tag">Yorùbá Indigenous Standard Form</div>
+      <h1>Ifa-Orisa<br><em>Standard Form</em></h1>
+      <p class="ttl-yo">Ètò Òǹkà Agbára Mẹ́wàá (Odù Ifá-Òrìṣà Ìkẹwàá)</p>
+      <div class="hero__aka" aria-label="Also known as">
+        <span>Standard form in Yorùbá</span><span>Scientific notation</span><span>a × 10ⁿ</span><span>IfaBase Ọ̀sá</span><span>OrisaBase Òfún</span>
+      </div>
+      <p class="lead">Standard form writes any number as <b>a × 10ⁿ</b>: a number <b>a</b> from 1 to under 10, times a power of ten. The Ifa-Orisa Standard Form gives every power of ten a Yorùbá name, from <span class="yo">ẹ̀wá</span> (10) and <span class="yo">ẹ̀wáwàá</span> (100) to <span class="yo">ẹgbẹ̀rún</span> (1,000), <span class="yo">ẹgbẹ̀lẹ́gbẹ̀</span> (a million) and beyond, and writes the digits in Aebajiogbe numerals, right to left.</p>
+      <div class="hero__cta">
+        <a class="btn btn--orisa" href="#converter">Open the converter</a>
+        <a class="btn" href="#powers">See the powers of ten</a>
+        <a class="btn btn--gold" href="https://ifainternet.org/orisa-computing/#bases">Ifa-Orisa Bases ↗</a>
+      </div>
+      <aside class="disclaimer" role="note" aria-label="Disclaimer"><span class="disclaimer__icon" aria-hidden="true">!</span><p><b>Disclaimer:</b> The Orisa Computing Platform is built strictly for educational, research, and technology development purposes. It is not designed or intended as a tool to train as an Ọlọ́rìṣà/Bàbá Òrìṣà. The study and practice of Òrìṣà divination as an Ọlọ́rìṣà requires direct initiation, mentorship, and transmission within the living Ifá/Òrìṣà tradition — something no digital platform can provide or replace.</p></aside>
+    </div>
+    <div class="hero__art">
+      <div class="cw16" id="heroCw" style="width:min(220px,70%)"></div>
+      <div class="big-eq" style="margin-top:22px">a × 10<sup>n</sup></div>
+      <div class="eq" style="font-size:1rem;color:var(--muted)">Òfún · 10 cowries open</div>
+    </div>
+  </div>
+</header>
+
+<section id="bases">
+  <div class="wrap">
+    <div class="tag">The base of the Standard Form · Ìkẹwàá</div>
+    <h2 class="h2">Òfún and Ọ̀sá: the bases of ten</h2>
+    <p class="lead">Standard form is built on ten. Its <b>OrisaBase</b> is <span class="yo">Òfún</span>, Odù Òrìṣà number 10 (ten cowries open), or the Odù Òrìṣà numbered 10 in other Ẹẹ́rìndínlógún arrangements. Its <b>IfaBase</b> is <span class="yo">Ọ̀sá</span>, the tenth Odù Ifá in the traditional order, or the Odù Ifá numbered 10 in other arrangements. That is why it is called <span class="yo">Odù Ifá-Òrìṣà Ìkẹwàá</span>, the Tenth Odù of Ifá and Òrìṣà.</p>
+    <div class="bases2">
+      <div class="bcard or"><div class="lbl">OrisaBase of the Standard Form</div><div class="cw16" id="ofunCw"></div><h3>Òfún</h3><p>Odù Òrìṣà 10 · ten of sixteen cowries open · ìpìlòǹkà ẹ̀wá (base ten)</p></div>
+      <div class="bcard if"><div class="lbl">IfaBase of the Standard Form</div><div class="legs" id="osaLegs"></div><h3>Ọ̀sá</h3><p>The tenth Odù Ifá · Ọ̀sá Méjì shown · Ifá's Odù of ten</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="what">
+  <div class="wrap">
+    <div class="tag">Standard form · Ètò Òǹkà Agbára Mẹ́wàá</div>
+    <h2 class="h2">What is standard form?</h2>
+    <p class="lead">In standard form (scientific notation), a number is written as <b>a × 10ⁿ</b>, where <b>1 ≤ a &lt; 10</b> and <b>n</b> is a whole number, the power of ten. It makes very large and very small numbers short and easy to compare. In Yorùbá, "×" is read <span class="yo">lọ́nà</span>, as in <span class="yo">ẹgbẹ̀rún lọ́nà ẹgbẹ̀rún</span> (1,000 × 1,000 = a million).</p>
+    <div class="grid2" style="margin-top:22px">
+      <div class="card"><h3 class="h3" style="margin-top:0">Every ten is a power</h3><p style="color:var(--muted);font-size:.93rem">10 = 1 × 10¹ is <span class="yo">ẹ̀wá</span>. 20 = 2 × 10 is <span class="yo">ẹ̀wájì</span> (ẹ̀wá méjì), 30 = 3 × 10 is <span class="yo">ẹ̀wáta</span>, 40 = 4 × 10 is <span class="yo">ẹ̀wánrin</span>. 100 = 10 × 10 = 10² is <span class="yo">ẹ̀wáwàá</span> (ẹ̀wá mẹ́wàá), and 1,000 = 10³ is <span class="yo">ọgọ́rùn mẹ́wàá</span> (<span class="yo">ọgẹ́wá</span>), or <span class="yo">ẹgbẹ̀rún</span>.</p></div>
+      <div class="card"><h3 class="h3" style="margin-top:0">Examples</h3><div class="chipsx" id="exChips"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="tens">
+  <div class="wrap">
+    <div class="tag">Àwọn òǹkà nlá · 11 to 99</div>
+    <h2 class="h2">Counting by ten: 11 to 99</h2>
+    <p class="lead">From 11 to 19, each number is a unit plus ten: <span class="yo">ọ̀kànlá</span> is 1 + 10 (ọ̀kan nlá). Each multiple of ten is <span class="yo">ẹ̀wá</span> with its count: 20 is <span class="yo">ẹ̀wájì</span> (2 × 10). Units are added with <span class="yo">lé</span>: 21 is <span class="yo">ẹ̀wájìlékan</span> (2 × 10 + 1). The tables read right to left.</p>
+    <div class="grid2" style="margin-top:20px;align-items:start">
+      <div><h3 class="h3" style="margin-top:0">Ten times: 10 to 90</h3><div class="tbl"><table class="st" id="tensT" style="min-width:520px"><thead><tr><th>Number</th><th>Standard form</th><th>Ifa-Orisa name</th><th>Traditional name</th></tr></thead><tbody></tbody></table></div></div>
+      <div><h3 class="h3" style="margin-top:0">Unit plus ten: 11 to 19</h3><div class="tbl"><table class="st" id="nlaT" style="min-width:420px"><thead><tr><th>Number</th><th>Built as</th><th>Ifa-Orisa name</th></tr></thead><tbody></tbody></table></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="powers">
+  <div class="wrap">
+    <div class="tag">Agbára Mẹ́wàá · Powers of ten</div>
+    <h2 class="h2">The Yorùbá powers of ten</h2>
+    <p class="lead">Each power of ten has a Yorùbá name. From a million upward, the names follow the Adeniyan-Adebayo Yorùbá numbering system: <span class="yo">ẹgbẹ̀lẹ́gbẹ̀</span> (10⁶), then <span class="yo">ẹgbẹ̀lẹ́gbèjì</span> (10⁹), <span class="yo">ẹgbẹ̀lẹ́gbẹ̀ta</span> (10¹²) and on, each step a thousand times bigger. The table reads right to left.</p>
+    <div class="tbl"><table class="st" id="powT"><thead><tr><th>Power</th><th>Aebajiogbe</th><th>Hindu-Arabic</th><th>Yorùbá name</th><th>Built as</th></tr></thead><tbody></tbody></table></div>
+    <p class="note" style="margin-top:10px"><span class="yo">Ọ̀kẹ́</span>, the traditional 20,000, is 2 × 10⁴: <span class="yo">ẹgbẹ̀wá méjì</span> (ẹ̀wáwàágọ́rùn méjì).</p>
+  </div>
+</section>
+
+<section id="converter">
+  <div class="wrap">
+    <div class="tag">Interactive · Ìyípadà</div>
+    <h2 class="h2">The Ifa-Orisa Standard Form converter</h2>
+    <p class="lead">Type any number: a whole number (2026), a decimal (0.0035), or one already in standard form (6.02e23). The converter writes it as a × 10ⁿ, in Aebajiogbe numerals, and reads it in Yorùbá.</p>
+    <div class="card conv">
+      <label for="num" class="note" style="display:block;margin-bottom:8px">Number</label>
+      <input id="num" type="text" inputmode="decimal" autocomplete="off" value="2026" />
+      <div class="ex" id="exBtns"></div>
+      <div class="out" id="out" aria-live="polite"></div>
+    </div>
+    <div class="review"><b>For review.</b> The reading of the decimal point as <span class="yo">ààmì</span>, of negative powers as <span class="yo">ìdá</span> (a part of), the joined forms such as <span class="yo">ẹ̀wátalémẹ́rin</span>, and the compound names for 10⁷ and 10⁸ (<span class="yo">ẹ̀wá ẹgbẹ̀lẹ́gbẹ̀</span>, <span class="yo">ẹ̀wáwàá ẹgbẹ̀lẹ́gbẹ̀</span>) are proposals built from the pattern above.</div>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="wrap">
+    <div class="grid2">
+      <div>
+        <div class="tag">Related</div>
+        <h2 class="h2" style="font-size:1.6rem">Read more on the IFA Internet</h2>
+        <p style="color:var(--muted)"><a href="https://ifainternet.org/orisa-computing/#bases">Ifa-Orisa Bases</a>: the 256 IfaBases and 16 OrisaBases, and Yorùbá counting from 11 to 19 (àwọn òǹkà nlá).</p>
+        <p style="color:var(--muted)"><a href="https://ifainternet.org/orisa-computing/">Orisa Computing (ComputoN)</a> · <a href="https://ifainternet.org/orisa-computing/composition-algebra/">Ifa-Orisa Composition Algebra</a> · <a href="https://ifainternet.org/ifa-mathematics-toe-mathematics/">Ifa Mathematics</a></p>
+      </div>
+      <div>
+        <div class="tag">Sources</div>
+        <ul class="sources">
+          <li><a href="https://adebayoads.pyscriptapps.com/new-yoruba-numeral-system-2/latest/" target="_blank" rel="noopener">The New Adeniyan-Adebayo Yoruba Numbering System</a>, Hakeem Adeniyan and Taofeeq Adebayo (names for 10⁶ and above)</li>
+          <li><a href="https://en.wikipedia.org/wiki/Scientific_notation" target="_blank" rel="noopener">Scientific notation</a>, Wikipedia</li>
+          <li><a href="https://en.wikipedia.org/wiki/Yoruba_numerals" target="_blank" rel="noopener">Yoruba numerals</a>, Wikipedia</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="margin-bottom:16px"><p style="margin:0;max-width:900px"><b>Disclaimer:</b> The Orisa Computing Platform is built strictly for educational, research, and technology development purposes. It is not designed or intended as a tool to train as an Ọlọ́rìṣà/Bàbá Òrìṣà. The study and practice of Òrìṣà divination as an Ọlọ́rìṣà requires direct initiation, mentorship, and transmission within the living Ifá/Òrìṣà tradition — something no digital platform can provide or replace.</p></div>
+  <div class="wrap">
+    <span>© CENProject · The IFA Internet · Ifa-Orisa Standard Form</span>
+    <span><a href="https://ifainternet.org/orisa-computing/">Orisa Computing</a> · <a href="https://ifainternet.org/orisa-computing/composition-algebra/">Composition Algebra</a> · <a href="https://ifainternet.org/ifa-computing/">Ifa Computing</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+'use strict';
+function el(id){return document.getElementById(id)}
+function cowrieSVG(open){
+  return open
+    ? '<svg viewBox="0 0 40 54" aria-hidden="true"><ellipse cx="20" cy="27" rx="18" ry="25" fill="#f4e8cf" stroke="#bfa47a" stroke-width="1.6"/><path d="M20 6 C14 17 14 37 20 48 C26 37 26 17 20 6Z" fill="#3b2a19"/>'+
+      [12,17,22,27,32,37,42].map(function(y){return '<path d="M15.5 '+y+'h3M21.5 '+y+'h3" stroke="#f4e8cf" stroke-width="1.6" stroke-linecap="round"/>'}).join('')+'</svg>'
+    : '<svg viewBox="0 0 40 54" aria-hidden="true"><ellipse cx="20" cy="27" rx="18" ry="25" fill="#ecdcbc" stroke="#bfa47a" stroke-width="1.6"/><ellipse cx="20" cy="25" rx="11" ry="16" fill="#dcc79c" opacity=".75"/><ellipse cx="16" cy="18" rx="4" ry="6" fill="#fff" opacity=".35"/></svg>';
+}
+function cw(n){var c='';for(var i=0;i<16;i++)c+=cowrieSVG(i<n);return c}
+el('heroCw').innerHTML=cw(10); el('ofunCw').innerHTML=cw(10);
+// Ọ̀sá: double, single, single, single (top to bottom); Ọ̀sá Méjì = both legs
+var OSA=[2,1,1,1];
+function leg(lbl){return '<div><small>'+lbl+'</small>'+OSA.map(function(m){return '<span>'+(m===1?'|':'||')+'</span>'}).join('')+'</div>'}
+el('osaLegs').innerHTML=leg('LEFT')+leg('RIGHT');
+
+// ── words ──
+var DIG=['òdo','ení','èjì','ẹ̀ta','ẹ̀rin','àrún','ẹ̀fà','èje','ẹ̀jọ','ẹ̀sán'];
+var CNT=['','kan','méjì','mẹ́ta','mẹ́rin','márùn-ún','mẹ́fà','méje','mẹ́jọ','mẹ́sàn-án'];
+var NLA=['ẹ̀wá','ọ̀kànlá','èjìlá','ẹ̀tàlá','ẹ̀rìnlá','àrúnlá','ẹ̀fàlá','èjelá','ẹ̀jọlá','ẹ̀sànlá'];
+var TEN=['','ẹ̀wá','ẹ̀wájì','ẹ̀wáta','ẹ̀wánrin','ẹ̀wárún','ẹ̀wáfà','ẹ̀wáje','ẹ̀wájọ','ẹ̀wásán'];
+var TRAD=['','ẹ̀wá','ogún','ọgbọ̀n','ogójì','àádọ́ta','ọgọ́ta','àádọ́rin','ọgọ́rin','àádọ́rùn-ún'];
+var POW={0:'ení',1:'ẹ̀wá',2:'ẹ̀wáwàá',3:'ẹgbẹ̀rún',4:'ẹgbẹ̀wá',5:'ẹgbẹ̀wáwàá',6:'ẹgbẹ̀lẹ́gbẹ̀',9:'ẹgbẹ̀lẹ́gbèjì',12:'ẹgbẹ̀lẹ́gbẹ̀ta',15:'ẹgbẹ̀lẹ́gbẹ̀rin',18:'ẹgbẹ̀lẹ́gbàrún',21:'ẹgbẹ̀lẹ́gbẹ̀fà',24:'ẹgbẹ̀lẹ́gbèje',27:'ẹgbẹ̀lẹ́gbẹ̀jọ',30:'ẹgbẹ̀lẹ́gbẹ̀sán',33:'ẹgbẹ̀lẹ́gbẹ̀wá'};
+var BUILT={1:'1 × 10',2:'ẹ̀wá mẹ́wàá · 10 × 10',3:'ọgọ́rùn mẹ́wàá (ọgẹ́wá) · 100 × 10',4:'ẹ̀wáwàá ọgọ́rùn (ẹ̀wáwàágọ́rùn) · 100 × 100',5:'ẹgbẹ̀wá mẹ́wàá · ọgọ́rùn kan ẹgbẹ̀rún',6:'ẹgbẹ̀rún lọ́nà ẹgbẹ̀rún · 10³ × 10³',9:'10³ × 10³ × 10³',12:'10³ × 10⁹'};
+function P(n){
+  if(n<0){var q=P(-n);return q?'ìdá '+q:null}
+  if(POW[n])return POW[n];
+  if(n>35)return null;
+  var r=n%3,b=n-r; return (r===1?'ẹ̀wá ':'ẹ̀wáwàá ')+POW[b];
+}
+var SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';
+function sup(n){return (n<0?'⁻':'')+String(Math.abs(n)).split('').map(function(d){return SUP[+d]}).join('')}
+function aeb(s){return String(s).split('').map(function(c){return c==='.'?'<span class="op">·</span>':'<span class="aeb">'+c+'</span>'}).join('')}
+
+// ── tables ──
+var tb='';for(var d=1;d<=9;d++)tb+='<tr><td class="n">'+(d*10)+'</td><td class="m">'+d+' × 10</td><td><span class="yo">'+TEN[d]+'</span>'+(d>1?'<br><span class="note">ẹ̀wá '+CNT[d]+'</span>':'')+'</td><td>'+TRAD[d]+'</td></tr>';
+el('tensT').tBodies[0].innerHTML=tb;
+var nb='';for(var u=1;u<=9;u++)nb+='<tr><td class="n">'+(10+u)+'</td><td class="m">'+u+' + 10</td><td><span class="yo">'+NLA[u]+'</span><br><span class="note">'+DIG[u]+' nlá</span></td></tr>';
+el('nlaT').tBodies[0].innerHTML=nb;
+var pw='';[0,1,2,3,4,5,6,7,8,9,12,15,18,21,24,27,30,33].forEach(function(n){
+  var ha=n<=12?Number('1e'+n).toLocaleString('en-US'):'1 followed by '+n+' zeros';
+  var ab=n<=12?'<span class="aebx">'+aeb('1'+'0'.repeat(n))+'</span>':'<span class="aebx">'+aeb('10')+'<span class="sup">'+aeb(String(n))+'</span></span>';
+  pw+='<tr><td class="n">10<sup>'+n+'</sup></td><td class="aebc">'+ab+'</td><td class="m">'+ha+'</td><td><span class="yo">'+P(n)+'</span></td><td class="note">'+(n===0?'one, the unit':BUILT[n]||(n%3?'compound':'Adeniyan-Adebayo name'))+'</td></tr>';
+});
+el('powT').tBodies[0].innerHTML=pw;
+
+// ── converter ──
+function parse(raw){
+  var s=String(raw).trim().replace(/[,\s_]/g,'').replace(/×10\^?/,'e').replace(/x10\^?/i,'e');
+  var m=s.match(/^([+-]?)(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$/);
+  if(!m||(m[2]+(m[3]||'')).length===0)return null;
+  var ip=m[2]||'',fp=m[3]||'',e=m[4]?parseInt(m[4],10):0,all=ip+fp,pos=ip.length+e;
+  var z=0;while(z<all.length&&all[z]==='0')z++;
+  if(z===all.length)return {zero:true};
+  var dg=all.slice(z).replace(/0+$/,'');
+  return {neg:m[1]==='-',digits:dg,n:pos-z-1};
+}
+function nlaPair(t,u){ // tens digit t, units digit u
+  if(t===0)return u?DIG[u]:'';
+  if(t===1)return NLA[u];
+  return u?TEN[t]+'lé'+CNT[u]:TEN[t];
+}
+function spokenWhole(dg,n){ // number is dg × 10^(n-len+1); spoken place by place
+  var parts=[],len=dg.length,i;
+  var places={};for(i=0;i<len;i++){var k=n-i,d=+dg[i];if(d)places[k]=d}
+  var ks=Object.keys(places).map(Number).sort(function(a,b){return b-a});
+  var done={};
+  ks.forEach(function(k){
+    if(done[k])return;var d=places[k];
+    if(k===1){var u=places[0]||0;parts.push(nlaPair(d,u));done[0]=1;return}
+    if(k===0){parts.push(DIG[d]);return}
+    if(k<0){var q=P(k);parts.push(q?q+' '+CNT[d]:d+' × 10'+sup(k));return}
+    var p=P(k);parts.push(p?(d===1?p:p+' '+CNT[d]):d+' × 10'+sup(k));
+  });
+  return parts.join(', ');
+}
+function run(){
+  var r=parse(el('num').value),o=el('out');
+  if(!r){o.innerHTML='<div class="orow"><span>Result</span><span class="v err">Enter a number, such as 2026, 0.0035 or 6.02e23.</span></div>';return}
+  if(r.zero){o.innerHTML='<div class="orow"><span>Standard form</span><span class="v m">0</span></div><div class="orow"><span>Yorùbá</span><span class="v"><span class="yo">òdo</span> · zero has no standard form</span></div>';return}
+  var a=r.digits[0]+(r.digits.length>1?'.'+r.digits.slice(1):''), n=r.n, sg=r.neg?'−':'';
+  var aWords=r.digits.split('').map(function(c,i){return (i===1?'ààmì ':'')+DIG[+c]}).join(' ');
+  var p=P(n), rows=[];
+  rows.push(['Standard form','<span class="v m">'+sg+a+' × 10'+sup(n)+'</span>']);
+  rows.push(['Aebajiogbe (right to left)','<span class="v"><span class="aebx">'+(r.neg?'<span class="op">−</span>':'')+aeb(a)+'<span class="op">×</span>'+aeb('10')+'<span class="sup">'+(n<0?'<span class="op">−</span>':'')+aeb(String(Math.abs(n)))+'</span></span></span>']);
+  rows.push(['Power of ten','<span class="v">10'+sup(n)+' = <span class="yo">'+(p||'10'+sup(n))+'</span>'+(n===3?' · <span class="yo">ọgọ́rùn mẹ́wàá</span> (<span class="yo">ọgẹ́wá</span>)':'')+'</span>']);
+  rows.push(['Yorùbá reading','<span class="v">'+(r.neg?'òdì ':'')+'<span class="yo">'+aWords+'</span>'+(n!==0?' lọ́nà <span class="yo">'+(p||'10'+sup(n))+'</span>':'')+'</span>']);
+  if(r.digits.length===1&&n>=1&&p)rows.push(['Count form','<span class="v"><span class="yo">'+(n===1?TEN[+r.digits]:p+(r.digits==='1'?'':' '+CNT[+r.digits]))+'</span>'+(n===4&&r.digits==='2'?' · also <span class="yo">ọ̀kẹ́</span> (20,000)':'')+'</span>']);
+  if(r.digits.length<=24&&Math.abs(n)<=35){
+    var exp=[],len=r.digits.length;for(var i=0;i<len;i++){var d=+r.digits[i];if(d)exp.push(d+' × 10'+sup(n-i))}
+    rows.push(['Expanded form','<span class="v m">'+sg+exp.join(' + ')+'</span>']);
+    rows.push(['Spoken, place by place','<span class="v">'+(r.neg?'òdì ':'')+'<span class="yo">'+spokenWhole(r.digits,n)+'</span></span>']);
+  }
+  o.innerHTML=rows.map(function(x){return '<div class="orow"><span>'+x[0]+'</span>'+x[1]+'</div>'}).join('');
+}
+el('num').addEventListener('input',run);
+var EX=['20','21','100','1000','20000','100000','2026','1000000','6.02e23','0.0035'];
+el('exBtns').innerHTML=EX.map(function(x){return '<button type="button" class="btn btn--sm" data-x="'+x+'">'+x+'</button>'}).join('');
+el('exBtns').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;el('num').value=b.dataset.x;run()});
+el('exChips').innerHTML=[['20','2 × 10¹','ẹ̀wájì'],['21','2 × 10¹ + 1','ẹ̀wájìlékan'],['100','1 × 10²','ẹ̀wáwàá'],['1,000','1 × 10³','ọgẹ́wá · ẹgbẹ̀rún'],['20,000','2 × 10⁴','ọ̀kẹ́ · ẹgbẹ̀wá méjì'],['1,000,000','1 × 10⁶','ẹgbẹ̀lẹ́gbẹ̀']].map(function(x){return '<span>'+x[0]+' = '+x[1]+' · <b>'+x[2]+'</b></span>'}).join('');
+run();
+})();
+</script>
+</body>
+</html>
