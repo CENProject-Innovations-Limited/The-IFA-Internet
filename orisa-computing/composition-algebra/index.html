@@ -532,7 +532,7 @@ el('four').innerHTML=FOUR.map(function(f){
 }).join('');
 el('pairBody').innerHTML=FOUR.map(function(f){
   return '<tr><td><b class="yo">'+ODU[f.n]+'</b>'+(f.alt?' <span class="yo">('+f.alt+')</span>':'')+' ('+f.n+')</td><td>Ogbè (8) ∘ '+ODU[f.b]+' ('+f.b+')</td><td>Ogbè '+OJU[f.ifaL][0]+' ('+f.short+')</td>'+
-    '<td><span class="aeb" style="color:var(--gold)">'+AEB[f.hex]+'</span> '+f.hexN+'</td><td class="mono">'+f.n.toString(2)+'</td>'+
+    '<td style="white-space:nowrap">'+f.hexN+' <span class="aeb" style="color:var(--gold)">'+AEB[f.hex]+'</span></td><td class="mono">'+f.n.toString(2)+'</td>'+
     '<td class="big">'+f.hw+' <span style="font:500 .85rem \'Noto Sans\';color:var(--muted)">'+f.hwN+'</span></td><td>'+f.dim+' = 2<sup>'+(f.b-4)+'</sup></td></tr>';
 }).join('');
 
