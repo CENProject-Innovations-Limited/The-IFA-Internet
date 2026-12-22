@@ -241,6 +241,9 @@ section{padding:64px 0;border-top:1px solid var(--border)}
 .bmc span{font-size:.8rem;font-weight:600;color:var(--gold);text-align:center;line-height:1.2}
 .bm__head .bmc{width:calc((min(760px,100%) - 30px)/4)}
 .bm__head .bmc b{color:var(--orisa)}
+.view-sw{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;justify-content:center}
+.view-sw span{font-size:.85rem;color:var(--muted);margin-right:4px}
+.btn[aria-pressed="true"]{background:var(--orisa-dim);border-color:var(--orisa);color:#fff}
 .obm{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:10px;direction:rtl;max-width:620px;margin:14px auto 0;align-items:stretch}
 .obm > *{direction:ltr}
 .obm__h{text-align:center;font:800 .95rem/1.25 var(--head);padding:6px 4px}
@@ -821,13 +824,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
 
     <h3 style="font-size:1.15rem;margin-top:30px">The Ifa-Orisa Number Base table</h3>
     <p class="note" style="margin:0 0 10px">The table reads right to left, starting with African Mathematics on the right. Each OrisaBase is drawn as its cast (open cowries = the base). Tap a row to explore that base below. Digit ranges are shown in Hindu-Arabic, Aebajiogbe (read right to left) and Yorùbá forms.</p>
+    <h3 style="font-size:1.15rem;margin-top:6px;margin-bottom:10px;color:var(--gold)">Ifa-Orisa Bases Matrix</h3>
     <div class="bm" id="baseMatrix">
       <h4>The 17 Odù Ẹẹ́rìndínlógún as a 4 × 4 Orisa Matrix</h4>
       <p class="note" style="margin:0">Òpìrá (0), Nothing, stands at the head. Below it, OrisaBases 1 to 16 form the 4 × 4 Orisa Matrix, read right to left. Tap an Odù to explore that base.</p>
       <div class="bm__head" id="bmHead"></div>
       <div class="bm__grid" id="bmGrid"></div>
       <h4 style="margin-top:26px">The OrisaBasis Matrix</h4>
-      <p class="note" style="margin:0">Ọ̀yẹ̀kú is the Dual of Ogbè. In the Orisa Matrix, Òpìrá (all cowries closed) is Èjìọ̀yẹ̀kú, and Mẹ́rìndínlógún (all cowries open) is Èjìogbè, its Dual. Read right to left, starting from the OrisaBasis, Ọ̀yẹ̀kú.</p>
+      <p class="note" style="margin:0">In the Orisa Matrix of Ẹẹ́rìndínlógún, Òpìrá (all sixteen cowries closed) is Èjìọ̀yẹ̀kú, and Mẹ́rìndínlógún (all sixteen open) is Èjìogbè, its Dual. Ọ̀yẹ̀kú (4 closed, 4 open) is the Dual of Ogbè (4 open, 4 closed): every cowrie flips. Read right to left, starting from the OrisaBasis, Ọ̀yẹ̀kú.</p>
+      <div class="view-sw" id="obmSw" role="group" aria-label="Show the OrisaBasis Matrix as"><span>Show as:</span><button type="button" class="btn btn--sm" data-v="cw" aria-pressed="true">Ẹẹ́rìndínlógún (cowries)</button><button type="button" class="btn btn--sm" data-v="ifa" aria-pressed="false">Ifá Bases (marks)</button></div>
       <div class="obm" id="obm"></div>
     </div>
     <div class="tbl-scroll tbl-scroll--rtl">
@@ -1492,17 +1497,35 @@ function rangeCell(b,form){
   el('bmHead').innerHTML=bmCell(0);
   var gm='';for(var k=1;k<=16;k++)gm+=bmCell(k);el('bmGrid').innerHTML=gm;
   (function(){
-    function cw(n){var c='';for(var i=0;i<16;i++)c+=cowrieSVG(i<n);return '<div class="cw16">'+c+'</div>'}
-    function legs(m){var l='';for(var i=0;i<4;i++)l+='<span>'+m+'</span>';return '<div class="legs"><div>'+l+'</div><div>'+l+'</div></div>'}
-    el('obm').innerHTML=
-      '<div></div><div class="obm__h oy">Ọ̀yẹ̀kú<small>OrisaBasis · Anergy · IfaCircle (0)</small></div><div class="obm__h og">Ogbè<small>IfaBasis · Energy · IfaLine (1)</small></div>'+
-      '<div class="obm__r">Ẹẹ́rìndínlógún</div>'+
-      '<div class="obc oy">'+cw(0)+'<b>Òpìrá</b><span>OrisaBase 0 · all 16 cowries closed · Total Zero</span></div>'+
-      '<div class="obc og">'+cw(16)+'<b>Mẹ́rìndínlógún</b><span>OrisaBase 16 · all 16 cowries open</span></div>'+
-      '<div class="obm__r">Odù Ifá</div>'+
-      '<div class="obc oy">'+legs('||')+'<b>Èjìọ̀yẹ̀kú</b><span>Ọ̀yẹ̀kú Méjì · all double marks</span></div>'+
-      '<div class="obc og">'+legs('|')+'<b>Èjìogbè</b><span>Ogbè Méjì · all single marks · Total One</span></div>'+
-      '<div></div><div class="obm__dual">Ọ̀yẹ̀kú ⟷ Ogbè · DUAL</div>';
+    function cwp(f){var c='';for(var i=0;i<16;i++)c+=cowrieSVG(f(i));return '<div class="cw16">'+c+'</div>'}
+    function legs(m,n){var l='';for(var i=0;i<4;i++)l+='<span>'+m+'</span>';var d='<div>'+l+'</div>';return '<div class="legs">'+(n===2?d+d:d)+'</div>'}
+    var OG=function(i){return Math.floor(i/4)%2===0}, OY=function(i){return Math.floor(i/4)%2===1};
+    var cells={
+      cw:{
+        h:['Ọ̀yẹ̀kú','OrisaBasis · Anergy · IfaCircle (0)','Ogbè','IfaBasis · Energy · IfaLine (1)'],
+        r:['Principal','Méjì'],
+        c:[[cwp(OY),'Ọ̀yẹ̀kú','4 closed, 4 open · the Dual of Ogbè'],[cwp(OG),'Ogbè','4 open, 4 closed'],
+           [cwp(function(){return false}),'Èjìọ̀yẹ̀kú','Òpìrá · OrisaBase 0 · all 16 closed · Total Zero'],[cwp(function(){return true}),'Èjìogbè','Mẹ́rìndínlógún · OrisaBase 16 · all 16 open']]},
+      ifa:{
+        h:['Ọ̀yẹ̀kú','IfaBase 1 · all double marks','Ogbè','IfaBase 0 · all single marks'],
+        r:['Principal','Méjì'],
+        c:[[legs('||',1),'Ọ̀yẹ̀kú','One leg · four double marks'],[legs('|',1),'Ogbè','One leg · four single marks'],
+           [legs('||',2),'Ọ̀yẹ̀kú Méjì','Èjìọ̀yẹ̀kú · both legs Ọ̀yẹ̀kú'],[legs('|',2),'Èjìogbè','Ogbè Méjì · both legs Ogbè']]}
+    };
+    function draw(v){var d=cells[v],c=d.c;
+      el('obm').innerHTML=
+        '<div></div><div class="obm__h oy">'+d.h[0]+'<small>'+d.h[1]+'</small></div><div class="obm__h og">'+d.h[2]+'<small>'+d.h[3]+'</small></div>'+
+        '<div class="obm__r">'+d.r[0]+'</div>'+
+        '<div class="obc oy">'+c[0][0]+'<b>'+c[0][1]+'</b><span>'+c[0][2]+'</span></div>'+
+        '<div class="obc og">'+c[1][0]+'<b>'+c[1][1]+'</b><span>'+c[1][2]+'</span></div>'+
+        '<div class="obm__r">'+d.r[1]+'</div>'+
+        '<div class="obc oy">'+c[2][0]+'<b>'+c[2][1]+'</b><span>'+c[2][2]+'</span></div>'+
+        '<div class="obc og">'+c[3][0]+'<b>'+c[3][1]+'</b><span>'+c[3][2]+'</span></div>'+
+        '<div></div><div class="obm__dual">Ọ̀yẹ̀kú ⟷ Ogbè · DUAL</div>';
+    }
+    draw('cw');
+    el('obmSw').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;draw(b.dataset.v);
+      [].forEach.call(el('obmSw').querySelectorAll('button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})});
   })();
   el('baseMatrix').addEventListener('click',function(e){var c=e.target.closest('.bmc');if(c)pick(c)});
   el('bxBase').innerHTML=ODU.map(function(o,b){return '<option value="'+b+'"'+(b===16?' selected':'')+'>'+b+' · '+o.yo+' ('+BASE_NAME[b]+')</option>'}).join('');
