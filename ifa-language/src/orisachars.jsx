@@ -203,7 +203,7 @@
               <div className="oc-row"><span>IfaBin as O / I</span><code className="oc-mono">{bin.map(d => (d ? 'I' : 'O')).join('')}</code></div>
               <div className="oc-row"><span>Hexadecimal</span><code className="oc-mono">0x{digitsText(hex, 16)}</code></div>
               <div className="oc-row oc-row--orisa"><span>OrisaHex · OrisaLang</span><span className="oc-code"><OrisaPrefix b={16} /><code className="oc-mono">{digitsText(hex, 16)}</code></span></div>
-              <div className="oc-row"><span>OrisaHex in Orisachars</span><span className="oc-code" dir="ltr"><OrisaPrefix b={16} size="sm" /><span className="oc-digits">{hex.map((d, i) => <Orisachar key={i} n={d} h={26} />)}</span></span></div>
+              <div className="oc-row"><span>OrisaHex in Orisachars</span><span className="oc-code" dir="rtl"><OrisaPrefix b={16} size="sm" /><span className="oc-digits">{hex.map((d, i) => <Orisachar key={i} n={d} h={26} />)}</span></span></div>
               <div className="oc-row"><span>Plain text</span><code className="oc-mono">{')]' + braille(16) + '[(' + digitsText(hex, 16)}</code></div>
             </div>
           )}
