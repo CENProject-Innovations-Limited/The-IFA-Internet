@@ -268,6 +268,33 @@
     );
   }
 
+  // ── 06 · Downloads
+  const OC_SHEETS = [
+    ['orisalang-characters-rtl.jpg', 'The 17 Characters · right to left'],
+    ['orisalang-characters-ltr.jpg', 'The 17 Characters · left to right'],
+    ['orisalang-symbols-cowries.jpg', 'OrisaLang symbols · cowries'],
+    ['orisalang-symbols-dots.jpg', 'OrisaLang symbols · dots'],
+  ];
+  function Downloads() {
+    return (
+      <section className="ilc-sec ilc-sec--alt" id="oc-downloads">
+        <div className="ilc-sec__head">
+          <span className="ilc-kicker">06 · Downloads</span>
+          <h2>The design sheets</h2>
+        </div>
+        <div className="ilc-sheets">
+          {OC_SHEETS.map(([f, t]) => (
+            <a key={f} className="ilc-sheet" href={'./images/characters/' + f} download>
+              <img src={'./images/characters/thumb-' + f} alt={t} loading="lazy" />
+              <span>{t}</span><small>JPG · download</small>
+            </a>
+          ))}
+        </div>
+        <p className="ilc-keywords"><span>Keywords</span> Ifa-Orisa Metacharacter · Orisachar · OrisaLang · OrisaHex · Ẹẹ́rìndínlógún</p>
+      </section>
+    );
+  }
+
   // ── The lab
   function OrisaCharactersLab() {
     const [dir, setDir] = useState(() => store.get('dir', 'rtl'));
@@ -304,7 +331,7 @@
         </header>
         <div className="ilc-bar">
           <nav className="ilc-bar__nav">
-            {[['all', 'All 17'], ['args', 'Ifachar · Orisachar'], ['binhex', 'IfaBin · OrisaHex'], ['notation', 'Any base'], ['text', 'Text form']].map(([id, t]) => (
+            {[['all', 'All 17'], ['args', 'Ifachar · Orisachar'], ['binhex', 'IfaBin · OrisaHex'], ['notation', 'Any base'], ['text', 'Text form'], ['downloads', 'Downloads']].map(([id, t]) => (
               <a key={id} href={'#oc-' + id} onClick={e => { e.preventDefault(); go(id); }}>{t}</a>
             ))}
           </nav>
@@ -319,7 +346,8 @@
         <BinHex />
         <AnyBase />
         <TextForm />
-        <section className="ilc-sec ilc-sec--alt">
+        <Downloads />
+        <section className="ilc-sec">
           <div className="ilc-disclaimer">
             <span className="ilc-disclaimer__label">Disclaimer</span>
             <p>The Orisa Characters are built strictly for educational, research, and technology development purposes. They are not designed or intended as a tool to train as an Ọlọ́rìṣà/Bàbá Òrìṣà. The study and practice of Òrìṣà divination as an Ọlọ́rìṣà requires direct initiation, mentorship, and transmission within the living Ifá/Òrìṣà tradition — something no digital platform can provide or replace.</p>
