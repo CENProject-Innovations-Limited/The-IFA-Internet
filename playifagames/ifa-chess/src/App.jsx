@@ -3,22 +3,22 @@ const { useState, useEffect, useRef, useCallback, useMemo } = React;
 // ─── DATA ────────────────────────────────────────────────────────────────────
 
 const ODU = [
-  { id:'ogbe',     num:1,  name:'Ogbe',     yoruba:'Ẹ̀jì Ogbè',       color:'#f0c840', field:'Physics & Energy' },
-  { id:'oyeku',    num:2,  name:'Oyeku',    yoruba:'Oyẹkú Mẹ́jì',     color:'#8892a4', field:'Mathematics' },
-  { id:'iwori',    num:3,  name:'Iwori',    yoruba:'Ìwòrì Mẹ́jì',     color:'#a855f7', field:'Neuroscience' },
-  { id:'odi',      num:4,  name:'Odi',      yoruba:'Odí Mẹ́jì',       color:'#00c87c', field:'Biology' },
-  { id:'irosun',   num:5,  name:'Irosun',   yoruba:'Ìrosùn Mẹ́jì',    color:'#e9498a', field:'Chemistry' },
-  { id:'owonrin',  num:6,  name:'Owonrin',  yoruba:'Òwọ́nrín Mẹ́jì',  color:'#00d9b8', field:'Engineering' },
-  { id:'obara',    num:7,  name:'Obara',    yoruba:'Òbàrà Mẹ́jì',     color:'#f5c518', field:'Arts' },
-  { id:'okanran',  num:8,  name:'Okanran',  yoruba:'Òkànràn Mẹ́jì',   color:'#4aa3ff', field:'Technology' },
-  { id:'ogunda',   num:9,  name:'Ogunda',   yoruba:'Ògúndá Mẹ́jì',    color:'#e8772a', field:'Law' },
-  { id:'osa',      num:10, name:'Osa',      yoruba:'Òsá Mẹ́jì',       color:'#ff4d6d', field:'Education' },
-  { id:'ika',      num:11, name:'Ika',      yoruba:'Ìká Mẹ́jì',       color:'#00b4a6', field:'Economics' },
-  { id:'oturupon', num:12, name:'Oturupon', yoruba:'Òtúrúpọ̀n Mẹ́jì', color:'#6b7280', field:'Earth Science' },
-  { id:'otura',    num:13, name:'Otura',    yoruba:'Òtúrá Mẹ́jì',     color:'#c084fc', field:'Philosophy' },
-  { id:'irete',    num:14, name:'Irete',    yoruba:'Ìrẹ̀tẹ̀ Mẹ́jì',   color:'#34d399', field:'Medicine' },
-  { id:'ose',      num:15, name:'Ose',      yoruba:'Òsẹ́ Mẹ́jì',      color:'#fb923c', field:'Language' },
-  { id:'ofun',     num:16, name:'Ofun',     yoruba:'Òfún Mẹ́jì',      color:'#818cf8', field:'Cosmos' },
+  { id:'ogbe',     num:1,  name:'Ogbe',     yoruba:'Èjì Ogbè',       short:'Ogbè', color:'#f0c840', field:'Physics & Energy' },
+  { id:'oyeku',    num:2,  name:'Oyeku',    yoruba:'Ọ̀yẹ̀kú Méjì',     short:'Ọ̀yẹ̀kú', color:'#8892a4', field:'Mathematics' },
+  { id:'iwori',    num:3,  name:'Iwori',    yoruba:'Ìwòrì Méjì',     short:'Ìwòrì', color:'#a855f7', field:'Neuroscience' },
+  { id:'odi',      num:4,  name:'Odi',      yoruba:'Òdí Méjì',       short:'Òdí', color:'#00c87c', field:'Biology' },
+  { id:'irosun',   num:5,  name:'Irosun',   yoruba:'Ìrosùn Méjì',    short:'Ìrosùn', color:'#e9498a', field:'Chemistry' },
+  { id:'owonrin',  num:6,  name:'Owonrin',  yoruba:'Ọ̀wọ́nrín Méjì',  short:'Ọ̀wọ́nrín', color:'#00d9b8', field:'Engineering' },
+  { id:'obara',    num:7,  name:'Obara',    yoruba:'Ọ̀bàrà Méjì',     short:'Ọ̀bàrà', color:'#f5c518', field:'Arts' },
+  { id:'okanran',  num:8,  name:'Okanran',  yoruba:'Ọ̀kànràn Méjì',   short:'Ọ̀kànràn', color:'#4aa3ff', field:'Technology' },
+  { id:'ogunda',   num:9,  name:'Ogunda',   yoruba:'Ògúndá Méjì',    short:'Ògúndá', color:'#e8772a', field:'Law' },
+  { id:'osa',      num:10, name:'Osa',      yoruba:'Ọ̀sá Méjì',       short:'Ọ̀sá', color:'#ff4d6d', field:'Education' },
+  { id:'ika',      num:11, name:'Ika',      yoruba:'Ìká Méjì',       short:'Ìká', color:'#00b4a6', field:'Economics' },
+  { id:'oturupon', num:12, name:'Oturupon', yoruba:'Òtúúrúpọ̀n Méjì', short:'Òtúúrúpọ̀n', color:'#6b7280', field:'Earth Science' },
+  { id:'otura',    num:13, name:'Otura',    yoruba:'Òtúrá Méjì',     short:'Òtúrá', color:'#c084fc', field:'Philosophy' },
+  { id:'irete',    num:14, name:'Irete',    yoruba:'Ìrẹtẹ̀ Méjì',   short:'Ìrẹtẹ̀', color:'#34d399', field:'Medicine' },
+  { id:'ose',      num:15, name:'Ose',      yoruba:'Ọ̀ṣẹ́ Méjì',      short:'Ọ̀ṣẹ́', color:'#fb923c', field:'Language' },
+  { id:'ofun',     num:16, name:'Ofun',     yoruba:'Òfún Méjì',      short:'Òfún', color:'#818cf8', field:'Cosmos' },
 ];
 
 const PIECES = {
@@ -716,7 +716,7 @@ const OPON_NO_STRIP_BELOW = 470;       // on short screens (phone landscape) the
 const OPON_PREF_KEY    = 'ifachess.opon';
 
 function oduShortName(odu) {
-  return odu.yoruba.replace(/\s*M[ẹe]́?j[ìi]̀?$/u, '').replace(/^Ẹ̀jì\s+/u, '');
+  return odu.short;
 }
 
 // Ayò's signature seed layout: up to 8 seeds in 2 columns × 4 rows (the Odù mark grid),
